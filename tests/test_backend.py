@@ -338,27 +338,33 @@ class TestBackendSecurityAndFeatures(unittest.TestCase):
         self.assertEqual(promote_resp.status_code, 200)
         self.assertEqual(promote_resp.json()["data"]["role"], "dokter")
 
-    def test_doctor_can_only_access_explicitly_authorized_patients(self):
-        # GET /api/users/patients for doctor_1 should only return patient_1 (not patient_2)
+    def test_doctor_can_access_all_patients_but_not_admin_or_edit_profiles(self):
+        # GET /api/users/patients for doctor_1 should return all patients (both patient_1 and patient_2)
         resp = self.client.get("/api/users/patients", headers=self._headers(self.token_doc1))
         self.assertEqual(resp.status_code, 200)
         patients = resp.json()["data"]
-        returned_uids = [p["uid"] for p in patients]
-        self.assertEqual(returned_uids, ["patient_1"])
+        returned_uids = sorted(p["uid"] for p in patients)
+        self.assertEqual(returned_uids, ["patient_1", "patient_2"])
 
-        # Doctor can view authorized patient_1's daily report
-        rep_ok = self.client.get(
+        # Doctor can view both patient_1's and patient_2's daily reports (without explicit assignment)
+        rep_p1 = self.client.get(
             "/api/users/patient_1/daily-report?date=2026-11-09",
             headers=self._headers(self.token_doc1),
         )
-        self.assertEqual(rep_ok.status_code, 200)
+        self.assertEqual(rep_p1.status_code, 200)
 
-        # Doctor CANNOT view unauthorized patient_2's daily report or profile
-        rep_forbidden = self.client.get(
+        rep_p2 = self.client.get(
             "/api/users/patient_2/daily-report?date=2026-11-09",
             headers=self._headers(self.token_doc1),
         )
-        self.assertEqual(rep_forbidden.status_code, 403)
+        self.assertEqual(rep_p2.status_code, 200)
+
+        # Doctor CANNOT view non-patient (admin) account info or daily report
+        rep_admin_forbidden = self.client.get(
+            "/api/users/admin_1/daily-report?date=2026-11-09",
+            headers=self._headers(self.token_doc1),
+        )
+        self.assertEqual(rep_admin_forbidden.status_code, 403)
 
         # Doctor CANNOT edit patient_1's personal account info
         edit_forbidden = self.client.put(
@@ -864,11 +870,11 @@ class TestBackendSecurityAndFeatures(unittest.TestCase):
         )
         self.assertEqual(forbidden_p2.status_code, 403)
 
-        forbidden_doc = self.client.get(
-            "/api/dashboard/yesterday-ai-summary?user_id=patient_2&date=2026-11-09",
+        forbidden_doc_admin = self.client.get(
+            "/api/dashboard/yesterday-ai-summary?user_id=admin_1&date=2026-11-09",
             headers=self._headers(self.token_doc1),
         )
-        self.assertEqual(forbidden_doc.status_code, 403)
+        self.assertEqual(forbidden_doc_admin.status_code, 403)
 
         # 2. Missing smoking data vs real zero: when no smoke doc exists on 2026-11-08,
         # smoke_recorded must be False, smoke_count_total must be None, and fallback/AI must NEVER congratulate for 0 cigarettes

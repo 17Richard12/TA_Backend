@@ -291,8 +291,7 @@ def get_all_users() -> list:
 def get_patients(current_user: Optional[Dict[str, Any]] = None) -> list:
     """
     Mengambil data pasien (role 'user').
-    - Admin: dapat melihat seluruh pasien.
-    - Dokter: HANYA dapat mengakses pasien yang secara eksplisit diotorisasi untuk dikelola dokter tersebut.
+    - Admin dan Dokter: dapat melihat seluruh pasien.
     """
     docs = (
         db.collection(ACCOUNTS_COL)

@@ -242,14 +242,9 @@ def is_doctor_authorized_for_patient(
     patient_data: Optional[Dict[str, Any]] = None,
 ) -> bool:
     """
-    Checks whether a doctor is explicitly authorized to manage a specific patient.
-    Authorization is granted ONLY if:
-    1. The patient has role 'user'/'patient', AND
-    2. Either:
-       - The patient document explicitly lists the doctor's UID in
-         `assigned_doctor_uid`, `doctor_uid`, `authorized_doctors`, or `assigned_doctors`, OR
-       - The doctor document explicitly lists the patient's UID in
-         `assigned_patients` or `authorized_patients`.
+    Checks whether a doctor is authorized to access a specific patient.
+    Any doctor (`dokter` / `doctor`) is authorized to access any account with
+    a patient role (`user` / `patient`), but NOT other doctors or admins.
     """
     doctor_uid = doctor_user.get("uid")
     if not doctor_uid or not is_doctor(doctor_user):
@@ -262,29 +257,7 @@ def is_doctor_authorized_for_patient(
         patient_data = patient_doc.to_dict() or {}
 
     patient_role = str(patient_data.get("role", "user")).lower().strip()
-    if patient_role not in PATIENT_ROLES:
-        return False
-
-    # Check doctor's explicit patient list
-    doctor_patients = doctor_user.get("assigned_patients") or []
-    if isinstance(doctor_patients, list) and patient_uid in doctor_patients:
-        return True
-
-    # Check patient's explicit doctor fields
-    if patient_data.get("assigned_doctor_uid") == doctor_uid:
-        return True
-    if patient_data.get("doctor_uid") == doctor_uid:
-        return True
-
-    auth_doctors = (
-        patient_data.get("authorized_doctors")
-        or patient_data.get("assigned_doctors")
-        or []
-    )
-    if isinstance(auth_doctors, list) and doctor_uid in auth_doctors:
-        return True
-
-    return False
+    return patient_role in PATIENT_ROLES
 
 
 def assert_self_access(current_user: Dict[str, Any], target_uid: str) -> None:
@@ -313,7 +286,7 @@ def assert_patient_access(
     Enforces that `target_uid` can only be accessed by:
     - The user themselves (`current_user['uid'] == target_uid`)
     - An Admin (`master` / `admin`)
-    - A Doctor (`dokter` / `doctor`) who is explicitly authorized to manage `target_uid`
+    - A Doctor (`dokter` / `doctor`) accessing a patient (`user` / `patient`) account
     """
     if current_user.get("uid") == target_uid:
         return
