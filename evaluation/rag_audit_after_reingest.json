@@ -1,0 +1,573 @@
+{
+  "generated_at": "2026-12-11T15:21:01",
+  "data_dir": "/Users/17richard/Documents/Kuliah/TA/TA_Backend/data",
+  "collection_name": "medical_journals",
+  "distance_metric": "l2",
+  "embedding_max_tokens": 256,
+  "counts": {
+    "pdfs_on_disk": 80,
+    "documents_in_collection": 80,
+    "total_chunks": 11781,
+    "pdfs_missing_from_collection": 0,
+    "pdfs_with_zero_valid_chunks": 0,
+    "pdfs_with_corrupted_or_garbled_pages": 7,
+    "garbled_chunks_in_collection": 0,
+    "docs_checksum_changed": 0,
+    "docs_with_stale_metadata": 0,
+    "docs_with_multiple_dois": 0,
+    "docs_with_malformed_dois": 0,
+    "docs_with_empty_doi": 14,
+    "docs_with_inconsistent_titles": 0,
+    "docs_with_invalid_urls": 0,
+    "duplicate_chunk_count": 303,
+    "chunks_exceeding_embedding_token_limit": 97
+  },
+  "chunk_length_distribution_chars": {
+    "min": 63,
+    "p25": 227,
+    "median": 437,
+    "p75": 833,
+    "p95": 1170,
+    "max": 1274
+  },
+  "approx_token_distribution": {
+    "min": 5,
+    "median": 82,
+    "p95": 225,
+    "max": 551,
+    "pct_over_256_tokens": 0.82
+  },
+  "chunks_per_pdf": {
+    "1.pdf": 65,
+    "2.pdf": 96,
+    "3.pdf": 14,
+    "4.pdf": 48,
+    "5.pdf": 47,
+    "6.pdf": 73,
+    "7.pdf": 723,
+    "8.pdf": 79,
+    "9.pdf": 53,
+    "10.pdf": 62,
+    "11.pdf": 51,
+    "12.pdf": 58,
+    "13.pdf": 85,
+    "14.pdf": 196,
+    "15.pdf": 60,
+    "16.pdf": 74,
+    "17.pdf": 58,
+    "18.pdf": 68,
+    "19.pdf": 156,
+    "20.pdf": 55,
+    "21.pdf": 28,
+    "22.pdf": 56,
+    "23.pdf": 77,
+    "24.pdf": 115,
+    "25.pdf": 89,
+    "26.pdf": 73,
+    "27.pdf": 37,
+    "28.pdf": 150,
+    "29.pdf": 58,
+    "30.pdf": 52,
+    "31.pdf": 389,
+    "32.pdf": 41,
+    "33.pdf": 96,
+    "34.pdf": 82,
+    "35.pdf": 28,
+    "36.pdf": 262,
+    "37.pdf": 418,
+    "38.pdf": 212,
+    "39.pdf": 271,
+    "40.pdf": 137,
+    "41.pdf": 25,
+    "42.pdf": 45,
+    "43.pdf": 50,
+    "44.pdf": 63,
+    "45.pdf": 106,
+    "46.pdf": 69,
+    "47.pdf": 46,
+    "48.pdf": 36,
+    "49.pdf": 59,
+    "50.pdf": 71,
+    "51.pdf": 31,
+    "52.pdf": 91,
+    "53.pdf": 56,
+    "54.pdf": 49,
+    "55.pdf": 29,
+    "56.pdf": 104,
+    "57.pdf": 59,
+    "58.pdf": 53,
+    "59.pdf": 71,
+    "60.pdf": 80,
+    "61.pdf": 59,
+    "62.pdf": 164,
+    "63.pdf": 457,
+    "64.pdf": 50,
+    "65.pdf": 58,
+    "66.pdf": 84,
+    "67.pdf": 83,
+    "68.pdf": 237,
+    "69.pdf": 611,
+    "70.pdf": 91,
+    "71.pdf": 1108,
+    "72.pdf": 213,
+    "73.pdf": 113,
+    "74.pdf": 454,
+    "75.pdf": 511,
+    "76.pdf": 327,
+    "77.pdf": 57,
+    "78.pdf": 337,
+    "79.pdf": 266,
+    "80.pdf": 516
+  },
+  "missing_from_collection": [],
+  "zero_valid_chunks": [],
+  "corrupted_or_unreadable": {
+    "31.pdf": {
+      "garbled_pages": 1,
+      "total_pages": 97,
+      "parser_used": "PyPDF2"
+    },
+    "38.pdf": {
+      "garbled_pages": 1,
+      "total_pages": 51,
+      "parser_used": "PyPDF2"
+    },
+    "63.pdf": {
+      "garbled_pages": 1,
+      "total_pages": 76,
+      "parser_used": "PyPDF2"
+    },
+    "68.pdf": {
+      "garbled_pages": 2,
+      "total_pages": 29,
+      "parser_used": "PyPDF2"
+    },
+    "71.pdf": {
+      "garbled_pages": 12,
+      "total_pages": 275,
+      "parser_used": "PyPDF2"
+    },
+    "76.pdf": {
+      "garbled_pages": 5,
+      "total_pages": 68,
+      "parser_used": "PyPDF2"
+    },
+    "79.pdf": {
+      "garbled_pages": 2,
+      "total_pages": 32,
+      "parser_used": "PyPDF2"
+    }
+  },
+  "checksum_changed": {},
+  "stale_metadata_docs": {},
+  "docs_multiple_dois": {},
+  "docs_malformed_dois": {},
+  "docs_empty_doi": [
+    "12.pdf",
+    "36.pdf",
+    "37.pdf",
+    "38.pdf",
+    "39.pdf",
+    "47.pdf",
+    "53.pdf",
+    "56.pdf",
+    "63.pdf",
+    "71.pdf",
+    "72.pdf",
+    "75.pdf",
+    "76.pdf",
+    "78.pdf"
+  ],
+  "docs_inconsistent_titles": {},
+  "docs_invalid_urls": {},
+  "garbled_chunks_in_collection": [],
+  "parsers_used_in_collection": {
+    "1.pdf": [
+      "PyPDF2"
+    ],
+    "10.pdf": [
+      "PyPDF2"
+    ],
+    "11.pdf": [
+      "PyPDF2"
+    ],
+    "12.pdf": [
+      "PyPDF2"
+    ],
+    "13.pdf": [
+      "PyPDF2"
+    ],
+    "14.pdf": [
+      "PyPDF2"
+    ],
+    "15.pdf": [
+      "PyPDF2"
+    ],
+    "16.pdf": [
+      "PyPDF2"
+    ],
+    "17.pdf": [
+      "PyPDF2"
+    ],
+    "18.pdf": [
+      "PyPDF2"
+    ],
+    "19.pdf": [
+      "PyPDF2"
+    ],
+    "2.pdf": [
+      "PyPDF2"
+    ],
+    "20.pdf": [
+      "PyPDF2"
+    ],
+    "21.pdf": [
+      "PyPDF2"
+    ],
+    "22.pdf": [
+      "PyPDF2"
+    ],
+    "23.pdf": [
+      "PyPDF2"
+    ],
+    "24.pdf": [
+      "PyPDF2"
+    ],
+    "25.pdf": [
+      "PyPDF2"
+    ],
+    "26.pdf": [
+      "PyPDF2"
+    ],
+    "27.pdf": [
+      "PyPDF2"
+    ],
+    "28.pdf": [
+      "PyPDF2"
+    ],
+    "29.pdf": [
+      "PyPDF2"
+    ],
+    "3.pdf": [
+      "PyPDF2"
+    ],
+    "30.pdf": [
+      "PyPDF2"
+    ],
+    "31.pdf": [
+      "PyPDF2"
+    ],
+    "32.pdf": [
+      "PyPDF2"
+    ],
+    "33.pdf": [
+      "PyPDF2"
+    ],
+    "34.pdf": [
+      "PyMuPDF"
+    ],
+    "35.pdf": [
+      "PyPDF2"
+    ],
+    "36.pdf": [
+      "PyPDF2"
+    ],
+    "37.pdf": [
+      "PyPDF2"
+    ],
+    "38.pdf": [
+      "PyPDF2"
+    ],
+    "39.pdf": [
+      "PyPDF2"
+    ],
+    "4.pdf": [
+      "PyPDF2"
+    ],
+    "40.pdf": [
+      "PyPDF2"
+    ],
+    "41.pdf": [
+      "PyPDF2"
+    ],
+    "42.pdf": [
+      "PyPDF2"
+    ],
+    "43.pdf": [
+      "PyPDF2"
+    ],
+    "44.pdf": [
+      "PyPDF2"
+    ],
+    "45.pdf": [
+      "PyPDF2"
+    ],
+    "46.pdf": [
+      "PyPDF2"
+    ],
+    "47.pdf": [
+      "PyPDF2"
+    ],
+    "48.pdf": [
+      "PyPDF2"
+    ],
+    "49.pdf": [
+      "PyPDF2"
+    ],
+    "5.pdf": [
+      "PyPDF2"
+    ],
+    "50.pdf": [
+      "PyPDF2"
+    ],
+    "51.pdf": [
+      "PyPDF2"
+    ],
+    "52.pdf": [
+      "PyPDF2"
+    ],
+    "53.pdf": [
+      "PyPDF2"
+    ],
+    "54.pdf": [
+      "PyPDF2"
+    ],
+    "55.pdf": [
+      "PyPDF2"
+    ],
+    "56.pdf": [
+      "PyPDF2"
+    ],
+    "57.pdf": [
+      "PyPDF2"
+    ],
+    "58.pdf": [
+      "PyMuPDF"
+    ],
+    "59.pdf": [
+      "PyPDF2"
+    ],
+    "6.pdf": [
+      "PyPDF2"
+    ],
+    "60.pdf": [
+      "PyPDF2"
+    ],
+    "61.pdf": [
+      "PyPDF2"
+    ],
+    "62.pdf": [
+      "PyPDF2"
+    ],
+    "63.pdf": [
+      "PyPDF2"
+    ],
+    "64.pdf": [
+      "PyPDF2"
+    ],
+    "65.pdf": [
+      "PyPDF2"
+    ],
+    "66.pdf": [
+      "PyPDF2"
+    ],
+    "67.pdf": [
+      "PyPDF2"
+    ],
+    "68.pdf": [
+      "PyPDF2"
+    ],
+    "69.pdf": [
+      "PyPDF2"
+    ],
+    "7.pdf": [
+      "PyPDF2"
+    ],
+    "70.pdf": [
+      "PyPDF2"
+    ],
+    "71.pdf": [
+      "PyPDF2"
+    ],
+    "72.pdf": [
+      "PyPDF2"
+    ],
+    "73.pdf": [
+      "PyPDF2"
+    ],
+    "74.pdf": [
+      "PyPDF2"
+    ],
+    "75.pdf": [
+      "PyPDF2"
+    ],
+    "76.pdf": [
+      "PyPDF2"
+    ],
+    "77.pdf": [
+      "PyPDF2"
+    ],
+    "78.pdf": [
+      "PyPDF2"
+    ],
+    "79.pdf": [
+      "PyPDF2"
+    ],
+    "8.pdf": [
+      "PyPDF2"
+    ],
+    "80.pdf": [
+      "PyPDF2"
+    ],
+    "9.pdf": [
+      "PyPDF2"
+    ]
+  },
+  "parsers_used_on_disk": {
+    "1.pdf": "PyPDF2",
+    "2.pdf": "PyPDF2",
+    "3.pdf": "PyPDF2",
+    "4.pdf": "PyPDF2",
+    "5.pdf": "PyPDF2",
+    "6.pdf": "PyPDF2",
+    "7.pdf": "PyPDF2",
+    "8.pdf": "PyPDF2",
+    "9.pdf": "PyPDF2",
+    "10.pdf": "PyPDF2",
+    "11.pdf": "PyPDF2",
+    "12.pdf": "PyPDF2",
+    "13.pdf": "PyPDF2",
+    "14.pdf": "PyPDF2",
+    "15.pdf": "PyPDF2",
+    "16.pdf": "PyPDF2",
+    "17.pdf": "PyPDF2",
+    "18.pdf": "PyPDF2",
+    "19.pdf": "PyPDF2",
+    "20.pdf": "PyPDF2",
+    "21.pdf": "PyPDF2",
+    "22.pdf": "PyPDF2",
+    "23.pdf": "PyPDF2",
+    "24.pdf": "PyPDF2",
+    "25.pdf": "PyPDF2",
+    "26.pdf": "PyPDF2",
+    "27.pdf": "PyPDF2",
+    "28.pdf": "PyPDF2",
+    "29.pdf": "PyPDF2",
+    "30.pdf": "PyPDF2",
+    "31.pdf": "PyPDF2",
+    "32.pdf": "PyPDF2",
+    "33.pdf": "PyPDF2",
+    "34.pdf": "PyMuPDF",
+    "35.pdf": "PyPDF2",
+    "36.pdf": "PyPDF2",
+    "37.pdf": "PyPDF2",
+    "38.pdf": "PyPDF2",
+    "39.pdf": "PyPDF2",
+    "40.pdf": "PyPDF2",
+    "41.pdf": "PyPDF2",
+    "42.pdf": "PyPDF2",
+    "43.pdf": "PyPDF2",
+    "44.pdf": "PyPDF2",
+    "45.pdf": "PyPDF2",
+    "46.pdf": "PyPDF2",
+    "47.pdf": "PyPDF2",
+    "48.pdf": "PyPDF2",
+    "49.pdf": "PyPDF2",
+    "50.pdf": "PyPDF2",
+    "51.pdf": "PyPDF2",
+    "52.pdf": "PyPDF2",
+    "53.pdf": "PyPDF2",
+    "54.pdf": "PyPDF2",
+    "55.pdf": "PyPDF2",
+    "56.pdf": "PyPDF2",
+    "57.pdf": "PyPDF2",
+    "58.pdf": "PyMuPDF",
+    "59.pdf": "PyPDF2",
+    "60.pdf": "PyPDF2",
+    "61.pdf": "PyPDF2",
+    "62.pdf": "PyPDF2",
+    "63.pdf": "PyPDF2",
+    "64.pdf": "PyPDF2",
+    "65.pdf": "PyPDF2",
+    "66.pdf": "PyPDF2",
+    "67.pdf": "PyPDF2",
+    "68.pdf": "PyPDF2",
+    "69.pdf": "PyPDF2",
+    "70.pdf": "PyPDF2",
+    "71.pdf": "PyPDF2",
+    "72.pdf": "PyPDF2",
+    "73.pdf": "PyPDF2",
+    "74.pdf": "PyPDF2",
+    "75.pdf": "PyPDF2",
+    "76.pdf": "PyPDF2",
+    "77.pdf": "PyPDF2",
+    "78.pdf": "PyPDF2",
+    "79.pdf": "PyPDF2",
+    "80.pdf": "PyPDF2"
+  },
+  "sample_duplicate_groups": [
+    [
+      "4.pdf_page_8_para_18",
+      "67.pdf_page_11_para_7"
+    ],
+    [
+      "5.pdf_page_2_para_12",
+      "5.pdf_page_3_para_9"
+    ],
+    [
+      "6.pdf_page_10_para_7",
+      "33.pdf_page_16_para_10"
+    ],
+    [
+      "6.pdf_page_10_para_8",
+      "30.pdf_page_9_para_14",
+      "33.pdf_page_16_para_11"
+    ],
+    [
+      "7.pdf_page_1_para_1",
+      "7.pdf_page_91_para_4"
+    ],
+    [
+      "7.pdf_page_11_para_5",
+      "7.pdf_page_29_para_9",
+      "7.pdf_page_85_para_3"
+    ],
+    [
+      "7.pdf_page_12_para_4",
+      "7.pdf_page_86_para_1"
+    ],
+    [
+      "7.pdf_page_12_para_5",
+      "7.pdf_page_86_para_2"
+    ],
+    [
+      "7.pdf_page_12_para_6",
+      "7.pdf_page_86_para_3"
+    ],
+    [
+      "7.pdf_page_12_para_7",
+      "7.pdf_page_86_para_4"
+    ],
+    [
+      "7.pdf_page_13_para_7",
+      "7.pdf_page_88_para_2"
+    ],
+    [
+      "7.pdf_page_14_para_4",
+      "7.pdf_page_73_para_5",
+      "7.pdf_page_89_para_4"
+    ],
+    [
+      "7.pdf_page_16_para_2",
+      "7.pdf_page_87_para_1"
+    ],
+    [
+      "7.pdf_page_31_para_9",
+      "7.pdf_page_85_para_5"
+    ],
+    [
+      "9.pdf_page_5_para_0",
+      "9.pdf_page_6_para_0"
+    ]
+  ]
+}

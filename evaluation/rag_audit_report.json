@@ -1,0 +1,1723 @@
+{
+  "generated_at": "2026-12-11T14:50:10",
+  "data_dir": "/Users/17richard/Documents/Kuliah/TA/TA_Backend/data",
+  "collection_name": "medical_journals",
+  "distance_metric": "l2",
+  "embedding_max_tokens": 256,
+  "counts": {
+    "pdfs_on_disk": 80,
+    "documents_in_collection": 79,
+    "total_chunks": 10580,
+    "pdfs_missing_from_collection": 1,
+    "pdfs_with_zero_valid_chunks": 1,
+    "pdfs_with_corrupted_or_garbled_pages": 1,
+    "docs_checksum_changed": 0,
+    "docs_with_stale_metadata": 79,
+    "docs_with_multiple_dois": 27,
+    "docs_with_malformed_dois": 15,
+    "docs_with_empty_doi": 6,
+    "docs_with_inconsistent_titles": 0,
+    "docs_with_invalid_urls": 0,
+    "duplicate_chunk_count": 321,
+    "chunks_exceeding_embedding_token_limit": 95
+  },
+  "chunk_length_distribution_chars": {
+    "min": 53,
+    "p25": 224,
+    "median": 444,
+    "p75": 845,
+    "p95": 1173,
+    "max": 1274
+  },
+  "approx_token_distribution": {
+    "min": 1,
+    "median": 82,
+    "p95": 226,
+    "max": 551,
+    "pct_over_256_tokens": 0.9
+  },
+  "chunks_per_pdf": {
+    "1.pdf": 65,
+    "2.pdf": 94,
+    "3.pdf": 14,
+    "4.pdf": 48,
+    "5.pdf": 47,
+    "6.pdf": 73,
+    "7.pdf": 708,
+    "8.pdf": 75,
+    "9.pdf": 52,
+    "10.pdf": 62,
+    "11.pdf": 42,
+    "12.pdf": 58,
+    "13.pdf": 85,
+    "14.pdf": 196,
+    "15.pdf": 60,
+    "16.pdf": 74,
+    "17.pdf": 58,
+    "18.pdf": 68,
+    "19.pdf": 156,
+    "20.pdf": 55,
+    "21.pdf": 28,
+    "22.pdf": 56,
+    "23.pdf": 77,
+    "24.pdf": 113,
+    "25.pdf": 89,
+    "26.pdf": 73,
+    "27.pdf": 37,
+    "28.pdf": 150,
+    "29.pdf": 58,
+    "30.pdf": 52,
+    "31.pdf": 200,
+    "32.pdf": 41,
+    "33.pdf": 95,
+    "34.pdf": 83,
+    "35.pdf": 28,
+    "36.pdf": 262,
+    "37.pdf": 417,
+    "38.pdf": 212,
+    "39.pdf": 271,
+    "40.pdf": 137,
+    "41.pdf": 25,
+    "42.pdf": 45,
+    "43.pdf": 50,
+    "44.pdf": 63,
+    "45.pdf": 106,
+    "46.pdf": 69,
+    "47.pdf": 46,
+    "48.pdf": 35,
+    "49.pdf": 58,
+    "50.pdf": 71,
+    "51.pdf": 31,
+    "52.pdf": 91,
+    "53.pdf": 45,
+    "54.pdf": 48,
+    "55.pdf": 29,
+    "56.pdf": 78,
+    "57.pdf": 51,
+    "59.pdf": 71,
+    "60.pdf": 80,
+    "61.pdf": 59,
+    "62.pdf": 164,
+    "63.pdf": 456,
+    "64.pdf": 50,
+    "65.pdf": 58,
+    "66.pdf": 84,
+    "67.pdf": 61,
+    "68.pdf": 228,
+    "69.pdf": 249,
+    "70.pdf": 91,
+    "71.pdf": 1073,
+    "72.pdf": 215,
+    "73.pdf": 113,
+    "74.pdf": 150,
+    "75.pdf": 510,
+    "76.pdf": 291,
+    "77.pdf": 55,
+    "78.pdf": 337,
+    "79.pdf": 204,
+    "80.pdf": 471
+  },
+  "missing_from_collection": [
+    "58.pdf"
+  ],
+  "zero_valid_chunks": [
+    "58.pdf"
+  ],
+  "corrupted_or_unreadable": {
+    "58.pdf": {
+      "garbled_pages": 11,
+      "total_pages": 11
+    }
+  },
+  "checksum_changed": {},
+  "stale_metadata_docs": {
+    "1.pdf": {
+      "stored_dois": [
+        "10.1016/j.mayocp.2023.05.002"
+      ],
+      "expected_doi": "10.1016/j.mayocp.2023.05.002",
+      "stored_titles": [
+        "Combined Pulmonary Fibrosis and Emphysema"
+      ],
+      "expected_title": "Combined Pulmonary Fibrosis and Emphysema",
+      "sha_synced": false
+    },
+    "2.pdf": {
+      "stored_dois": [
+        "10.1016/S2213",
+        "10.1136/thoraxjnl-2021-218338",
+        "10.1164/rccm.202301-0106PP"
+      ],
+      "expected_doi": "10.1164/rccm.202301-0106PP",
+      "stored_titles": [
+        "rccm.202301-0106PP.pdf"
+      ],
+      "expected_title": "2.pdf",
+      "sha_synced": false
+    },
+    "3.pdf": {
+      "stored_dois": [
+        "10.1177/26330040211070295",
+        "10.1253/circj.CJ-23-0524"
+      ],
+      "expected_doi": "10.1253/circj.CJ-23-0524",
+      "stored_titles": [
+        "Thromboangiitis Obliterans"
+      ],
+      "expected_title": "Thromboangiitis Obliterans",
+      "sha_synced": false
+    },
+    "4.pdf": {
+      "stored_dois": [
+        "10.1186/s12890-023-02533-1"
+      ],
+      "expected_doi": "10.1186/s12890-023-02533-1",
+      "stored_titles": [
+        "Smoking cessation after diagnosis of COPD is associated with lower all-cause and cause-specific mortality: a nationwide population-based cohort study of South Korean men"
+      ],
+      "expected_title": "Smoking cessation after diagnosis of COPD is associated with lower all-cause and cause-specific mortality: a nationwide population-based cohort study of South Korean men",
+      "sha_synced": false
+    },
+    "5.pdf": {
+      "stored_dois": [
+        "10.2147/COPD.S15024",
+        "10.2147/COPD.S150243"
+      ],
+      "expected_doi": "10.2147/COPD.S150243",
+      "stored_titles": [
+        "COPD-150243-smoking-cessation-affects-the-natural-history-of-copd"
+      ],
+      "expected_title": "Smoking cessation affects the natural history of COPD",
+      "sha_synced": false
+    },
+    "6.pdf": {
+      "stored_dois": [
+        "10.1016/B978-0-12-397803-5.00016-2",
+        "10.1016/j.ajpath.2011.01.046",
+        "10.1016/j.ccm.2020.05.002",
+        "10.1016/j.pupt.2017.06.007",
+        "10.1055/s-0035-1556064",
+        "10.1096/fj.13-232629",
+        "10.1111/jcmm.14816",
+        "10.1146/annurev-physiol-021317-121224",
+        "10.1152/ajplung.00152.2015",
+        "10.1152/ajplung.00207.2010",
+        "10.1164/rccm.200906-0826OC",
+        "10.1183/09031936.00052509",
+        "10.1183/09031936.01.00216501",
+        "10.1183/13993003.00404-2020",
+        "10.1371/journal.pone.0116504",
+        "10.2147/COPD.S121416",
+        "10.3389/fmed.2021.762878",
+        "10.3389/fmed.2021.762878Dysregulated"
+      ],
+      "expected_doi": "10.3389/fmed.2021.762878Dysregulated",
+      "stored_titles": [
+        "Dysregulated Cell Signaling in Pulmonary Emphysema"
+      ],
+      "expected_title": "Dysregulated Cell Signaling in Pulmonary Emphysema",
+      "sha_synced": false
+    },
+    "7.pdf": {
+      "stored_dois": [
+        "10.1001/jama.2022.11966",
+        "10.1001/jamainternmed.2014.3773",
+        "10.1001/jamanetworkopen.2020.12749",
+        "10.1007/BF01797738",
+        "10.1016/j.ijcha",
+        "10.1016/j.jacbts.2020.02.004",
+        "10.1016/j.jacc.2005.01.072",
+        "10.1016/j.jacc.2010.01.054",
+        "10.1016/j.jacc.2022.04.051",
+        "10.1016/j.jcin.2015.11.017",
+        "10.1016/j.jcin.2021.07",
+        "10.1016/j.jcmg.2008.05.009",
+        "10.1016/j.jcmg.2018.09.018",
+        "10.1016/j.jcmg.2022.03.010",
+        "10.1016/j.jtcvs.2022",
+        "10.1016/j.rec.2019.04.014",
+        "10.1053/euhj.2000.2476",
+        "10.1093/eurheartj/ehac706",
+        "10.1093/eurheartj/ehae177",
+        "10.1093/eurheartj/ehz425",
+        "10.1093/eurjcn/zvac105",
+        "10.1136/hrt.2005.072769",
+        "10.1161/CIRCOUTCOMES.115.002458",
+        "10.1161/CIRCULATIONAHA.110.002451",
+        "10.1161/CIRCULATIONAHA.122.061527",
+        "10.1161/CIRCULATIONAHA.122.062714",
+        "10.1161/atvbaha",
+        "10.1161/jaha.116.005179",
+        "10.3390/jcm10112374",
+        "10.3803/EnM.2020.728"
+      ],
+      "expected_doi": "10.1093/eurheartj/ehae177",
+      "stored_titles": [
+        "7.pdf"
+      ],
+      "expected_title": "2024 ESC Guidelines for the management of chronic coronary syndromes",
+      "sha_synced": false
+    },
+    "8.pdf": {
+      "stored_dois": [
+        "10.1371/journal.pone.0008157",
+        "10.1371/journal.pone.0008157.g001Airway",
+        "10.1371/journal.pone.0008157.g002Airway",
+        "10.1371/journal.pone.0008157.g003Airway",
+        "10.1371/journal.pone.0008157.g004",
+        "10.1371/journal.pone.0008157.s001",
+        "10.1371/journal.pone.0008157.s002",
+        "10.1371/journal.pone.0008157.s003",
+        "10.1371/journal.pone.0008157.s004",
+        "10.1371/journal.pone.0008157.t001Airway"
+      ],
+      "expected_doi": "10.1371/journal.pone.0008157",
+      "stored_titles": [
+        "pone.0008157 1..11"
+      ],
+      "expected_title": "8.pdf",
+      "sha_synced": false
+    },
+    "9.pdf": {
+      "stored_dois": [
+        "10.1055/s-0040-1702965.ISSN"
+      ],
+      "expected_doi": "10.1055/s-0040-1702965",
+      "stored_titles": [
+        "9.pdf"
+      ],
+      "expected_title": "9.pdf",
+      "sha_synced": false
+    },
+    "10.pdf": {
+      "stored_dois": [
+        "10.1007/s44197-024-00290-w"
+      ],
+      "expected_doi": "10.1007/s44197-024-00290-w",
+      "stored_titles": [
+        "The Role of Active and Passive Smoking in Chronic Obstructive Pulmonary Disease and Systemic Inflammation: A 12-year Prospective Study in China"
+      ],
+      "expected_title": "The Role of Active and Passive Smoking in Chronic Obstructive Pulmonary Disease and Systemic Inflammation: A 12-year Prospective Study in China",
+      "sha_synced": false
+    },
+    "11.pdf": {
+      "stored_dois": [
+        "10.1164/ajrccm/151.3_Pt_1.630",
+        "10.6061/clinics/2016(06)10Copyright"
+      ],
+      "expected_doi": "10.6061/clinics/2016(06)10",
+      "stored_titles": [
+        "11.pdf"
+      ],
+      "expected_title": "The effects of smoking and smoking cessation on nasal mucociliary clearance, mucus properties and inflammation",
+      "sha_synced": false
+    },
+    "12.pdf": {
+      "stored_dois": [
+        "10.1097/LBR.0000000000000401",
+        "10.2147/COPD"
+      ],
+      "expected_doi": "",
+      "stored_titles": [
+        "COPD_A_286360 167..177"
+      ],
+      "expected_title": "Chronic Obstructive Pulmonary Disease (COPD_A_286360)",
+      "sha_synced": false
+    },
+    "13.pdf": {
+      "stored_dois": [
+        "10.1186/s43168-026-00543-1"
+      ],
+      "expected_doi": "10.1186/s43168-026-00543-1",
+      "stored_titles": [
+        "13.pdf"
+      ],
+      "expected_title": "13.pdf",
+      "sha_synced": false
+    },
+    "14.pdf": {
+      "stored_dois": [
+        "10.3322/(ISSN)1542-4863"
+      ],
+      "expected_doi": "10.3322/caac.21811",
+      "stored_titles": [
+        "Screening for lung cancer: 2023 guideline update from the American Cancer Society"
+      ],
+      "expected_title": "Screening for lung cancer: 2023 guideline update from the American Cancer Society",
+      "sha_synced": false
+    },
+    "15.pdf": {
+      "stored_dois": [
+        "10.1186/s12885-018-5144-5"
+      ],
+      "expected_doi": "10.1186/s12885-018-5144-5",
+      "stored_titles": [
+        "Risk of lung cancer in relation to various metrics of smoking history: a case-control study in Montreal"
+      ],
+      "expected_title": "Risk of lung cancer in relation to various metrics of smoking history: a case-control study in Montreal",
+      "sha_synced": false
+    },
+    "16.pdf": {
+      "stored_dois": [
+        "10.1002/ijc.27339"
+      ],
+      "expected_doi": "10.1002/ijc.27339",
+      "stored_titles": [
+        "16.pdf"
+      ],
+      "expected_title": "16.pdf",
+      "sha_synced": false
+    },
+    "17.pdf": {
+      "stored_dois": [
+        "10.1186/s12931-024-02741-1"
+      ],
+      "expected_doi": "10.1186/s12931-024-02741-1",
+      "stored_titles": [
+        "17.pdf"
+      ],
+      "expected_title": "17.pdf",
+      "sha_synced": false
+    },
+    "18.pdf": {
+      "stored_dois": [
+        "10.1002/(ISSN)1097-0142"
+      ],
+      "expected_doi": "10.1002/cncr.34172",
+      "stored_titles": [
+        "Effect of smoking reduction, cessation, and resumption on cancer risk: A nationwide cohort study"
+      ],
+      "expected_title": "Effect of smoking reduction, cessation, and resumption on cancer risk: A nationwide cohort study",
+      "sha_synced": false
+    },
+    "19.pdf": {
+      "stored_dois": [
+        "10.1016/j.mrrev.2021.108365",
+        "10.17226/24952"
+      ],
+      "expected_doi": "10.1016/j.mrrev.2021.108365",
+      "stored_titles": [
+        "Relationships among smoking, oxidative stress, inflammation, macromolecular damage, and cancer"
+      ],
+      "expected_title": "Relationships among smoking, oxidative stress, inflammation, macromolecular damage, and cancer",
+      "sha_synced": false
+    },
+    "20.pdf": {
+      "stored_dois": [
+        "10.1186/s12890-022-02187-5"
+      ],
+      "expected_doi": "10.1186/s12890-022-02187-5",
+      "stored_titles": [
+        "20.pdf"
+      ],
+      "expected_title": "20.pdf",
+      "sha_synced": false
+    },
+    "21.pdf": {
+      "stored_dois": [
+        "10.1590/1806-9282.20230297"
+      ],
+      "expected_doi": "10.1590/1806-9282.20230297",
+      "stored_titles": [
+        "21.pdf"
+      ],
+      "expected_title": "21.pdf",
+      "sha_synced": false
+    },
+    "22.pdf": {
+      "stored_dois": [
+        "10.12688/f1000research.21778.1",
+        "10.12688/f1000research.21778.1v1"
+      ],
+      "expected_doi": "10.12688/f1000research.21778.1v1",
+      "stored_titles": [
+        "22.pdf"
+      ],
+      "expected_title": "22.pdf",
+      "sha_synced": false
+    },
+    "23.pdf": {
+      "stored_dois": [
+        "10.1289/ehp.856185"
+      ],
+      "expected_doi": "10.1016/j.chest.2017.10.016",
+      "stored_titles": [
+        "Detection of Chronic Respiratory Bronchiolitis in Oxidant-Exposed Populations: Analogy to Tobacco Smoke Exposure"
+      ],
+      "expected_title": "Classification of Cough as a Symptom in Adults and Management Algorithms: CHEST Guideline and Expert Panel Report",
+      "sha_synced": false
+    },
+    "24.pdf": {
+      "stored_dois": [
+        "10.4046/trd.2021.0038"
+      ],
+      "expected_doi": "10.4046/trd.2021.0038",
+      "stored_titles": [
+        "24.pdf"
+      ],
+      "expected_title": "Revised Korean Cough Guidelines, 2020: Recommendations and Summary Statements",
+      "sha_synced": false
+    },
+    "25.pdf": {
+      "stored_dois": [
+        "10.1016/S0076-6879(72)25041-8",
+        "10.1126/scitranslmed.3007653",
+        "10.1152/ajplung.00390.2007",
+        "10.1152/ajplung.00448.2007",
+        "10.1161/ATVBAHA.113.301453",
+        "10.1165/rcmb.2007-0386OC",
+        "10.1165/rcmb.2012-0036OC",
+        "10.1371/journal.pone.0119797",
+        "10.1371/journal.pone.0119797.g001",
+        "10.1371/journal.pone.0119797.g002",
+        "10.1371/journal.pone.0119797.g003",
+        "10.1371/journal.pone.0119797.g004",
+        "10.1371/journal.pone.0119797.g005",
+        "10.1371/journal.pone.0119797.g006",
+        "10.1371/journal.pone.0119797.g007",
+        "10.1371/journal.pone.0119797.g008",
+        "10.1371/journal.pone.0119797.g009",
+        "10.1371/journal.pone.0119797.t001",
+        "10.2147/COPD.S15922"
+      ],
+      "expected_doi": "10.1371/journal.pone.0119797",
+      "stored_titles": [
+        "Smoking p66Shc Knocked Out Mice Develop Respiratory Bronchiolitis with Fibrosis but Not Emphysema"
+      ],
+      "expected_title": "Smoking p66Shc Knocked Out Mice Develop Respiratory Bronchiolitis with Fibrosis but Not Emphysema",
+      "sha_synced": false
+    },
+    "26.pdf": {
+      "stored_dois": [
+        "10.1186/s43168-026-00685-2"
+      ],
+      "expected_doi": "10.1186/s43168-026-00685-2",
+      "stored_titles": [
+        "26.pdf"
+      ],
+      "expected_title": "26.pdf",
+      "sha_synced": false
+    },
+    "27.pdf": {
+      "stored_dois": [
+        "10.1513/pats.200708-117ET"
+      ],
+      "expected_doi": "10.1513/pats.200708-117ET",
+      "stored_titles": [
+        "pats200708117et 416..420"
+      ],
+      "expected_title": "27.pdf",
+      "sha_synced": false
+    },
+    "28.pdf": {
+      "stored_dois": [
+        "10.1001/jama.283.15.2008",
+        "10.1016/j.clnu.2016.08.013",
+        "10.1016/j.ypmed.2015.11.020",
+        "10.1136/bmj.f2573",
+        "10.1136/bmj.j5855",
+        "10.1136/tc.2009.029751",
+        "10.1136/tc.7.2.141",
+        "10.1161/CIR.0000000000000107",
+        "10.1161/CIRCULATIONAHA.112.121301",
+        "10.1161/STROKEAHA.107.494823",
+        "10.1161/STROKEAHA.107.505305",
+        "10.1186/s12889-015-2489-483",
+        "10.1289/ehp.1103639",
+        "10.1542/peds.2014-2502",
+        "10.3109/03014460.2013.853834"
+      ],
+      "expected_doi": "10.1136/bmj.j5855",
+      "stored_titles": [
+        "Low cigarette consumption and risk of coronary heart disease and stroke: meta-analysis of 141 cohort studies in 55 study reports"
+      ],
+      "expected_title": "Low cigarette consumption and risk of coronary heart disease and stroke: meta-analysis of 141 cohort studies in 55 study reports",
+      "sha_synced": false
+    },
+    "29.pdf": {
+      "stored_dois": [
+        "10.1056/NEJMoa1007285"
+      ],
+      "expected_doi": "10.1056/NEJMoa1007285",
+      "stored_titles": [
+        "29.pdf"
+      ],
+      "expected_title": "29.pdf",
+      "sha_synced": false
+    },
+    "30.pdf": {
+      "stored_dois": [
+        "10.1001/jama.280.19.1690",
+        "10.1016/S1474-4422(19)30034-1",
+        "10.1016/S1607-551X(09)70247-5",
+        "10.1093/ntr/ntz094",
+        "10.1093/pubmed/fdr025",
+        "10.3389/fneur.2021.772373",
+        "10.3389/fneur.2021.772373Cigarette"
+      ],
+      "expected_doi": "10.3389/fneur.2021.772373",
+      "stored_titles": [
+        "Cigarette Smoking and Risk of Different Pathologic Types of Stroke: A Systematic Review and Dose-Response Meta-Analysis"
+      ],
+      "expected_title": "Cigarette Smoking and Risk of Different Pathologic Types of Stroke: A Systematic Review and Dose-Response Meta-Analysis",
+      "sha_synced": false
+    },
+    "31.pdf": {
+      "stored_dois": [
+        "10.1002/14651858.CD009329.pub2",
+        "10.1002/14651858.CD014936.pub2"
+      ],
+      "expected_doi": "10.1002/14651858.CD014936.pub2",
+      "stored_titles": [
+        "31.pdf"
+      ],
+      "expected_title": "31.pdf",
+      "sha_synced": false
+    },
+    "32.pdf": {
+      "stored_dois": [
+        "10.3389/fcvm.2023.1154708"
+      ],
+      "expected_doi": "10.3389/fcvm.2023.1154708",
+      "stored_titles": [
+        "A modern day perspective on smoking in peripheral artery disease"
+      ],
+      "expected_title": "A modern day perspective on smoking in peripheral artery disease",
+      "sha_synced": false
+    },
+    "33.pdf": {
+      "stored_dois": [
+        "10.1007/s00380-011-0214-5",
+        "10.1016/j.jvs.2019.02.028",
+        "10.1016/j.tox.2012.05.015",
+        "10.1016/j.vph.2012.08.003",
+        "10.1016/j.yjmcc.2015.01.021",
+        "10.1016/s0014-2999(01)01576-x",
+        "10.1042/BJ20131135",
+        "10.1053/ejvs.2000.1066",
+        "10.1074/jbc.M304471200",
+        "10.1089/ars.2006.8.1865",
+        "10.1111/jcmm.13812",
+        "10.1152/ajplung.00241.2005",
+        "10.1152/physrev.00068.2017",
+        "10.1161/ATVBAHA.111",
+        "10.1161/ATVBAHA.114.304723",
+        "10.1161/CIRCRESAHA.116.303849",
+        "10.1161/CIRCULATIONAHA.105.551572",
+        "10.1161/CIRCULATIONAHA.106.174526",
+        "10.1161/CIRCULATIONAHA.120.045981",
+        "10.1161/JAHA.118.010677",
+        "10.1165/rcmb.2005-0046OC",
+        "10.2174/138161208783497697",
+        "10.2459/JCM.0b013e32832ce8d0",
+        "10.3389/fcvm.2021.704106",
+        "10.3389/fcvm.2021.704106Smoking"
+      ],
+      "expected_doi": "10.3389/fcvm.2021.704106Smoking",
+      "stored_titles": [
+        "Smoking and the Pathophysiology of Peripheral Artery Disease"
+      ],
+      "expected_title": "Smoking and the Pathophysiology of Peripheral Artery Disease",
+      "sha_synced": false
+    },
+    "34.pdf": {
+      "stored_dois": [
+        "10.1001/jama.300.2.197",
+        "10.1001/jamanetworkopen.2026.29337",
+        "10.1016/S2214-109X(23)00355-8",
+        "10.1016/j",
+        "10.1016/j.jvs.2023",
+        "10.1136/heartjnl-2013-304082",
+        "10.1161/CIR.0000000000001251",
+        "10.1161/CIRCULATIONAHA.109.857888",
+        "10.1161/CIRCULATIONAHA.109.904235",
+        "10.1161/CIRCULATIONAHA.119.040672",
+        "10.1161/JAHA.118.010076",
+        "10.1378/chest.06-1587",
+        "10.3389/fpubh.2022.1005260",
+        "10.4082/kjfm.22.0052",
+        "10.4093/dmj.2022.0193"
+      ],
+      "expected_doi": "10.1001/jamanetworkopen.2026.29337",
+      "stored_titles": [
+        "34.pdf"
+      ],
+      "expected_title": "34.pdf",
+      "sha_synced": false
+    },
+    "35.pdf": {
+      "stored_dois": [
+        "10.1177/1358863X241268450Vascular"
+      ],
+      "expected_doi": "10.1177/1358863X241268450",
+      "stored_titles": [
+        "Vascular Disease Patient Information Page: Thromboangiitis obliterans (Buerger disease)"
+      ],
+      "expected_title": "Vascular Disease Patient Information Page: Thromboangiitis obliterans (Buerger disease)",
+      "sha_synced": false
+    },
+    "36.pdf": {
+      "stored_dois": [
+        "10.1002/14651858.CD001744.pub2"
+      ],
+      "expected_doi": "",
+      "stored_titles": [
+        "Long-Term Oxygen Therapy for Patients With Chronic Obstructive Pulmonary Disease (COPD): An Evidence-Based Analysis"
+      ],
+      "expected_title": "Long-Term Oxygen Therapy for Patients With Chronic Obstructive Pulmonary Disease (COPD): An Evidence-Based Analysis",
+      "sha_synced": false
+    },
+    "37.pdf": {
+      "stored_dois": [],
+      "expected_doi": "",
+      "stored_titles": [
+        "Pulmonary Rehabilitation for Patients With Chronic Pulmonary Disease (COPD): An Evidence-Based Analysis"
+      ],
+      "expected_title": "Pulmonary Rehabilitation for Patients With Chronic Pulmonary Disease (COPD): An Evidence-Based Analysis",
+      "sha_synced": false
+    },
+    "38.pdf": {
+      "stored_dois": [],
+      "expected_doi": "",
+      "stored_titles": [
+        "Noninvasive Positive Pressure Ventilation for Chronic Respiratory Failure Patients With Stable Chronic Obstructive Pulmonary Disease (COPD)"
+      ],
+      "expected_title": "Noninvasive Positive Pressure Ventilation for Chronic Respiratory Failure Patients With Stable Chronic Obstructive Pulmonary Disease (COPD)",
+      "sha_synced": false
+    },
+    "39.pdf": {
+      "stored_dois": [
+        "10.1002/14651858.CD002999"
+      ],
+      "expected_doi": "",
+      "stored_titles": [
+        "Smoking Cessation for Patients With Chronic Obstructive Pulmonary Disease (COPD): An Evidence-Based Analysis"
+      ],
+      "expected_title": "Smoking Cessation for Patients With Chronic Obstructive Pulmonary Disease (COPD): An Evidence-Based Analysis",
+      "sha_synced": false
+    },
+    "40.pdf": {
+      "stored_dois": [
+        "10.1164/rccm.202306-1066ST"
+      ],
+      "expected_doi": "10.1164/rccm.202306-1066ST",
+      "stored_titles": [
+        "Cost-Effectiveness of Interventions for Chronic Obstructive Pulmonary Disease (COPD) Using an Ontario Policy Model"
+      ],
+      "expected_title": "Pulmonary Rehabilitation for Adults with Chronic Respiratory Disease: An Official American Thoracic Society Clinical Practice Guideline",
+      "sha_synced": false
+    },
+    "41.pdf": {
+      "stored_dois": [
+        "10.11817/j.issn.1672-7347.2022.210120"
+      ],
+      "expected_doi": "10.11817/j.issn.1672-7347.2022.210120",
+      "stored_titles": [
+        "肺气肿的支气管镜介入治疗现状"
+      ],
+      "expected_title": "肺气肿的支气管镜介入治疗现状",
+      "sha_synced": false
+    },
+    "42.pdf": {
+      "stored_dois": [
+        "10.1016/j.amsu.2016.03.028"
+      ],
+      "expected_doi": "10.1016/j.amsu.2016.03.028",
+      "stored_titles": [
+        "Thromboangiitis obliterans (Buerger's disease)"
+      ],
+      "expected_title": "Thromboangiitis obliterans (Buerger's disease)",
+      "sha_synced": false
+    },
+    "43.pdf": {
+      "stored_dois": [
+        "10.1007/s00424-023-02805-z"
+      ],
+      "expected_doi": "10.1007/s00424-023-02805-z",
+      "stored_titles": [
+        "Tobacco smoking and vascular biology and function: evidence from human studies"
+      ],
+      "expected_title": "Tobacco smoking and vascular biology and function: evidence from human studies",
+      "sha_synced": false
+    },
+    "44.pdf": {
+      "stored_dois": [
+        "10.2463/mrms.mp.2022-0025"
+      ],
+      "expected_doi": "10.2463/mrms.mp.2022-0025",
+      "stored_titles": [
+        "mrms-MP-2022-0025_Kubooka 27..38"
+      ],
+      "expected_title": "44.pdf",
+      "sha_synced": false
+    },
+    "45.pdf": {
+      "stored_dois": [
+        "10.1016/j.amjmed.2013.09.020"
+      ],
+      "expected_doi": "10.1016/j.amjmed.2013.09.020",
+      "stored_titles": [
+        "45.pdf"
+      ],
+      "expected_title": "45.pdf",
+      "sha_synced": false
+    },
+    "46.pdf": {
+      "stored_dois": [
+        "10.1513/AnnalsATS.201512-800OC"
+      ],
+      "expected_doi": "10.1513/AnnalsATS.201512-800OC",
+      "stored_titles": [
+        "annalsats201512800OC 1016..1025"
+      ],
+      "expected_title": "46.pdf",
+      "sha_synced": false
+    },
+    "47.pdf": {
+      "stored_dois": [],
+      "expected_doi": "",
+      "stored_titles": [
+        "47.pdf"
+      ],
+      "expected_title": "Chronic Dyspnea: Diagnosis and Evaluation (American Family Physician, Vol. 101, No. 9, May 2020)",
+      "sha_synced": false
+    },
+    "48.pdf": {
+      "stored_dois": [
+        "10.1007/s12471-015-0755-9"
+      ],
+      "expected_doi": "10.1007/s12471-015-0755-9",
+      "stored_titles": [
+        "48.pdf"
+      ],
+      "expected_title": "48.pdf",
+      "sha_synced": false
+    },
+    "49.pdf": {
+      "stored_dois": [
+        "10.1183/13993003.00621-2017"
+      ],
+      "expected_doi": "10.1183/13993003.00621-2017",
+      "stored_titles": [
+        "Prevalence and burden of chronic bronchitis symptoms: results from the BOLD study"
+      ],
+      "expected_title": "Prevalence and burden of chronic bronchitis symptoms: results from the BOLD study",
+      "sha_synced": false
+    },
+    "50.pdf": {
+      "stored_dois": [
+        "10.3109/15412555.2013.827166"
+      ],
+      "expected_doi": "10.3109/15412555.2013.827166",
+      "stored_titles": [
+        "Severe Chronic Bronchitis in Advanced Emphysema Increases Mortality and Hospitalizations"
+      ],
+      "expected_title": "Severe Chronic Bronchitis in Advanced Emphysema Increases Mortality and Hospitalizations",
+      "sha_synced": false
+    },
+    "51.pdf": {
+      "stored_dois": [
+        "10.1159/000527246",
+        "10.1159/000527246Introduction",
+        "10.1159/000527246al",
+        "10.1159/000527246ditional",
+        "10.1159/000527246noma",
+        "10.1159/000527246stand"
+      ],
+      "expected_doi": "10.1159/000527246Introduction",
+      "stored_titles": [
+        "Trends in Imaging Patterns of Bronchogenic Carcinoma: Reality or a Statistical Variation? A Single-Center Cross-Sectional Analysis of Outcomes"
+      ],
+      "expected_title": "Trends in Imaging Patterns of Bronchogenic Carcinoma: Reality or a Statistical Variation? A Single-Center Cross-Sectional Analysis of Outcomes",
+      "sha_synced": false
+    },
+    "52.pdf": {
+      "stored_dois": [
+        "10.1177/26330040211070295"
+      ],
+      "expected_doi": "10.1177/26330040211070295",
+      "stored_titles": [
+        "52.pdf"
+      ],
+      "expected_title": "52.pdf",
+      "sha_synced": false
+    },
+    "53.pdf": {
+      "stored_dois": [
+        "10.1155/2012/423626"
+      ],
+      "expected_doi": "",
+      "stored_titles": [
+        "Relationship between angiogenic squamous dysplasia and bronchogenic carcinoma in patients undergoing white light bronchoscopy"
+      ],
+      "expected_title": "Hemoptysis: Evaluation and Management (American Family Physician, Vol. 105, No. 2, February 2022)",
+      "sha_synced": false
+    },
+    "54.pdf": {
+      "stored_dois": [
+        "10.1007/s00424-023-02824-w"
+      ],
+      "expected_doi": "10.1007/s00424-023-02824-w",
+      "stored_titles": [
+        "Regulation of endothelial function by cigarette smoke and next"
+      ],
+      "expected_title": "Regulation of endothelial function by cigarette smoke and next",
+      "sha_synced": false
+    },
+    "55.pdf": {
+      "stored_dois": [
+        "10.3348/kjr.2001.2.3.138"
+      ],
+      "expected_doi": "10.3348/kjr.2001.2.3.138",
+      "stored_titles": [
+        "Coexisting Bronchogenic Carcinoma and Pulmonary Tuberculosis in the Same Lobe: Radiologic Findings and Clinical Significance"
+      ],
+      "expected_title": "Coexisting Bronchogenic Carcinoma and Pulmonary Tuberculosis in the Same Lobe: Radiologic Findings and Clinical Significance",
+      "sha_synced": false
+    },
+    "56.pdf": {
+      "stored_dois": [
+        "10.1371/journal.pmed.0040020",
+        "10.1371/journal.pmed.0040020.g001",
+        "10.1371/journal.pmed.0040020.g002",
+        "10.1371/journal.pmed.0040020.g003",
+        "10.1371/journal.pmed.0040020.g004",
+        "10.1371/journal.pmed.0040020.g006",
+        "10.1371/journal.pmed.0040020.g007",
+        "10.1371/journal.pmed.0040020.g008",
+        "10.1371/journal.pmed.0040020.sd001",
+        "10.1371/journal.pmed.0040020.t001",
+        "10.1371/journal.pmed.0040020.t002",
+        "10.1371/journal.pmed.0040020.t003",
+        "10.1371/journal.pmed.0040020.t004",
+        "10.1371/journal.pmed.0040020.t006"
+      ],
+      "expected_doi": "",
+      "stored_titles": [
+        "56.pdf"
+      ],
+      "expected_title": "56.pdf",
+      "sha_synced": false
+    },
+    "57.pdf": {
+      "stored_dois": [
+        "10.1186/s12890-023-02693-0"
+      ],
+      "expected_doi": "10.1186/s12890-023-02693-0",
+      "stored_titles": [
+        "57.pdf"
+      ],
+      "expected_title": "57.pdf",
+      "sha_synced": false
+    },
+    "59.pdf": {
+      "stored_dois": [
+        "10.1056/NEJM200003093421002"
+      ],
+      "expected_doi": "10.1056/NEJM200003093421002",
+      "stored_titles": [
+        "Cigarette Smoking and Invasive Pneumococcal Disease"
+      ],
+      "expected_title": "Cigarette Smoking and Invasive Pneumococcal Disease",
+      "sha_synced": false
+    },
+    "60.pdf": {
+      "stored_dois": [
+        "10.1183/16000617.0191-2022"
+      ],
+      "expected_doi": "10.1183/16000617.0191-2022",
+      "stored_titles": [
+        "The role of smoking in COVID-19 progression: a comprehensive meta-analysis"
+      ],
+      "expected_title": "The role of smoking in COVID-19 progression: a comprehensive meta-analysis",
+      "sha_synced": false
+    },
+    "61.pdf": {
+      "stored_dois": [
+        "10.1016/j.rmed.2020.106096"
+      ],
+      "expected_doi": "10.1016/j.rmed.2020.106096",
+      "stored_titles": [
+        "Underlying respiratory diseases, specifically COPD, and smoking are associated with severe COVID-19 outcomes: A systematic review and meta-analysis"
+      ],
+      "expected_title": "Underlying respiratory diseases, specifically COPD, and smoking are associated with severe COVID-19 outcomes: A systematic review and meta-analysis",
+      "sha_synced": false
+    },
+    "62.pdf": {
+      "stored_dois": [
+        "10.1080/02770903.2019.1643361",
+        "10.1164/rccm.202005-1982ST"
+      ],
+      "expected_doi": "10.1164/rccm.202005-1982STInternet",
+      "stored_titles": [
+        "RCCM2020051982ST 5..31"
+      ],
+      "expected_title": "62.pdf",
+      "sha_synced": false
+    },
+    "63.pdf": {
+      "stored_dois": [
+        "10.1001/jama.2023.10042",
+        "10.1002/14651858.CD001292.pub3",
+        "10.1002/14651858.CD008286.pub3",
+        "10.1016/S0140-6736(20)30752-2",
+        "10.1136/thx.2003.018820",
+        "10.1136/tobaccocontrol-2013-051520",
+        "10.1136/tobaccocontrol-2016-053305",
+        "10.2105/AJPH.2009.161638",
+        "10.3390/ijerph6010051"
+      ],
+      "expected_doi": "",
+      "stored_titles": [
+        "63.pdf"
+      ],
+      "expected_title": "WHO clinical treatment guideline for tobacco cessation in adults (2024)",
+      "sha_synced": false
+    },
+    "64.pdf": {
+      "stored_dois": [
+        "10.1007/s00408-010-9251-6"
+      ],
+      "expected_doi": "10.1007/s00408-010-9251-6",
+      "stored_titles": [
+        "64.pdf"
+      ],
+      "expected_title": "64.pdf",
+      "sha_synced": false
+    },
+    "65.pdf": {
+      "stored_dois": [
+        "10.1177/17534666251326743"
+      ],
+      "expected_doi": "10.1177/17534666251326743",
+      "stored_titles": [
+        "65.pdf"
+      ],
+      "expected_title": "65.pdf",
+      "sha_synced": false
+    },
+    "66.pdf": {
+      "stored_dois": [
+        "10.5535/arm.2019.43.4",
+        "10.5535/arm.2019.43.4.509"
+      ],
+      "expected_doi": "10.5535/arm.2019.43.4.509",
+      "stored_titles": [
+        "66.pdf"
+      ],
+      "expected_title": "Effects of Breathing Exercises in Patients With Chronic Obstructive Pulmonary Disease: Systematic Review and Meta-Analysis",
+      "sha_synced": false
+    },
+    "67.pdf": {
+      "stored_dois": [
+        "10.1186/s12967-018-1654-9"
+      ],
+      "expected_doi": "10.1186/s12967-018-1654-9",
+      "stored_titles": [
+        "Upregulation of miR-196b-5p attenuates BCG uptake via targeting SOCS3 and activating STAT3 in macrophages from patients with long-term cigarette smoking-related active pulmonary tuberculosis"
+      ],
+      "expected_title": "Upregulation of miR-196b-5p attenuates BCG uptake via targeting SOCS3 and activating STAT3 in macrophages from patients with long-term cigarette smoking-related active pulmonary tuberculosis",
+      "sha_synced": false
+    },
+    "68.pdf": {
+      "stored_dois": [
+        "10.1016/j.resuscitation.2025.110752"
+      ],
+      "expected_doi": "10.1016/j.resuscitation.2025.110752",
+      "stored_titles": [
+        "European Resuscitation Council Guidelines 2025 First Aid"
+      ],
+      "expected_title": "European Resuscitation Council Guidelines 2025: First Aid",
+      "sha_synced": false
+    },
+    "69.pdf": {
+      "stored_dois": [
+        "10.1002/14651858.CD003999.pub6",
+        "10.1016/j.addbeh.2008.07.021"
+      ],
+      "expected_doi": "10.1002/14651858.CD003999.pub6",
+      "stored_titles": [
+        "69.pdf"
+      ],
+      "expected_title": "69.pdf",
+      "sha_synced": false
+    },
+    "70.pdf": {
+      "stored_dois": [
+        "10.1001/jamanetw",
+        "10.1016/S0140-6736(17)30819-X",
+        "10.1186/s12889-019-6727-z",
+        "10.2196/45111",
+        "10.2196/jmir"
+      ],
+      "expected_doi": "10.2196/45111",
+      "stored_titles": [
+        "70.pdf"
+      ],
+      "expected_title": "70.pdf",
+      "sha_synced": false
+    },
+    "71.pdf": {
+      "stored_dois": [
+        "10.1002/14651858.CD001001.pub2(4",
+        "10.1002/14651858.CD001390.pub3(11",
+        "10.1002/14651858.CD001495(4",
+        "10.1002/14651858.CD002733.pub2(1",
+        "10.1002/14651858.CD005305.pub3(10",
+        "10.1002/14651858.CD009764.pub2(11",
+        "10.1016/j.arbres.2025.06.003",
+        "10.1016/j.chest.2026.05.027",
+        "10.1056/NEJMoa2606998",
+        "10.1093/ajrccm/aamag337",
+        "10.1093/ajrccm/aamag432",
+        "10.1136/bmj",
+        "10.13140/RG.2.2.28428.67207"
+      ],
+      "expected_doi": "",
+      "stored_titles": [
+        "71.pdf"
+      ],
+      "expected_title": "Global Strategy for the Diagnosis, Management, and Prevention of Chronic Obstructive Pulmonary Disease (GOLD Report)",
+      "sha_synced": false
+    },
+    "72.pdf": {
+      "stored_dois": [],
+      "expected_doi": "",
+      "stored_titles": [
+        "Cough (acute): antimicrobial prescribing"
+      ],
+      "expected_title": "Cough (acute): antimicrobial prescribing — NICE Guideline NG120",
+      "sha_synced": false
+    },
+    "73.pdf": {
+      "stored_dois": [
+        "10.1016/j.chest.2016.08.1458"
+      ],
+      "expected_doi": "10.1016/j.chest.2016.08.1458",
+      "stored_titles": [
+        "Chronic Cough Due to Gastroesophageal Reflux in Adults: CHEST Guideline and Expert Panel Report"
+      ],
+      "expected_title": "Chronic Cough Due to Gastroesophageal Reflux in Adults: CHEST Guideline and Expert Panel Report",
+      "sha_synced": false
+    },
+    "74.pdf": {
+      "stored_dois": [
+        "10.1002/14651858.CD008328.pub2"
+      ],
+      "expected_doi": "10.1002/14651858.CD008328.pub2",
+      "stored_titles": [
+        "74.pdf"
+      ],
+      "expected_title": "Airway clearance techniques for chronic obstructive pulmonary disease (Cochrane Review)",
+      "sha_synced": false
+    },
+    "75.pdf": {
+      "stored_dois": [],
+      "expected_doi": "",
+      "stored_titles": [
+        "75.pdf"
+      ],
+      "expected_title": "Tobacco Cessation: A Manual for Nurses, Health Workers and other Health Professionals (WHO SEARO)",
+      "sha_synced": false
+    },
+    "76.pdf": {
+      "stored_dois": [
+        "10.1016/s0140",
+        "10.1086/427692",
+        "10.1086/594126",
+        "10.1097/QAI.0000000000000826",
+        "10.2105/ajph.2010.199505",
+        "10.3899/jrheum.140100",
+        "10.5588/ijtld.12.0201"
+      ],
+      "expected_doi": "",
+      "stored_titles": [
+        "76.pdf"
+      ],
+      "expected_title": "WHO consolidated guidelines on tuberculosis. Module 2: screening — systematic screening for tuberculosis disease (2021)",
+      "sha_synced": false
+    },
+    "77.pdf": {
+      "stored_dois": [
+        "10.1183/09031936.00131612",
+        "10.1183/09059180.00000513"
+      ],
+      "expected_doi": "10.1183/09059180.00000513",
+      "stored_titles": [
+        "err0005-2013 178..186"
+      ],
+      "expected_title": "Practical recommendations for exercise training in patients with COPD",
+      "sha_synced": false
+    },
+    "78.pdf": {
+      "stored_dois": [],
+      "expected_doi": "",
+      "stored_titles": [
+        "Learning to Live with COPD Workbook"
+      ],
+      "expected_title": "Learning to Live with Chronic Obstructive Pulmonary Disease (COPD): A Workbook for Patients, Families, and Caregivers",
+      "sha_synced": false
+    },
+    "79.pdf": {
+      "stored_dois": [
+        "10.1016/j.resuscitation.2025.110771"
+      ],
+      "expected_doi": "10.1016/j.resuscitation.2025.110771",
+      "stored_titles": [
+        "European Resuscitation Council Guidelines 2025 Adult Basic Life Support"
+      ],
+      "expected_title": "European Resuscitation Council Guidelines 2025: Adult Basic Life Support",
+      "sha_synced": false
+    },
+    "80.pdf": {
+      "stored_dois": [
+        "10.1001/jama.2020.21749",
+        "10.1001/jama.288.23.2981",
+        "10.1016/S0140-6736(21)01169-7",
+        "10.1016/j.annepidem.2014.11.004",
+        "10.1016/j.jvs.2003.12.037",
+        "10.1097/ADM.0000000000000870",
+        "10.1097/MD.0000000000029646",
+        "10.1161/CIR.0000000000000559",
+        "10.1161/CIR.0000000000000923Peer",
+        "10.1161/CIR.0000000000001124",
+        "10.1161/CIR.0000000000001160",
+        "10.1161/HYPERTENSIONAHA.119.14360",
+        "10.1161/STR.0000000000000475",
+        "10.1161/STR.0000000000000475AHA/ASA",
+        "10.2214/ajr.183.4.1831117"
+      ],
+      "expected_doi": "10.1161/STR.0000000000000475",
+      "stored_titles": [
+        "2024 Guideline for the Primary Prevention of Stroke: A Guideline From the American Heart Association/American Stroke Association"
+      ],
+      "expected_title": "2024 Guideline for the Primary Prevention of Stroke: A Guideline From the American Heart Association/American Stroke Association",
+      "sha_synced": false
+    }
+  },
+  "docs_multiple_dois": {
+    "11.pdf": [
+      "10.1164/ajrccm/151.3_Pt_1.630",
+      "10.6061/clinics/2016(06)10Copyright"
+    ],
+    "12.pdf": [
+      "10.1097/LBR.0000000000000401",
+      "10.2147/COPD"
+    ],
+    "19.pdf": [
+      "10.1016/j.mrrev.2021.108365",
+      "10.17226/24952"
+    ],
+    "2.pdf": [
+      "10.1016/S2213",
+      "10.1136/thoraxjnl-2021-218338",
+      "10.1164/rccm.202301-0106PP"
+    ],
+    "22.pdf": [
+      "10.12688/f1000research.21778.1",
+      "10.12688/f1000research.21778.1v1"
+    ],
+    "25.pdf": [
+      "10.1016/S0076-6879(72)25041-8",
+      "10.1126/scitranslmed.3007653",
+      "10.1152/ajplung.00390.2007",
+      "10.1152/ajplung.00448.2007",
+      "10.1161/ATVBAHA.113.301453",
+      "10.1165/rcmb.2007-0386OC",
+      "10.1165/rcmb.2012-0036OC",
+      "10.1371/journal.pone.0119797",
+      "10.1371/journal.pone.0119797.g001",
+      "10.1371/journal.pone.0119797.g002",
+      "10.1371/journal.pone.0119797.g003",
+      "10.1371/journal.pone.0119797.g004",
+      "10.1371/journal.pone.0119797.g005",
+      "10.1371/journal.pone.0119797.g006",
+      "10.1371/journal.pone.0119797.g007",
+      "10.1371/journal.pone.0119797.g008",
+      "10.1371/journal.pone.0119797.g009",
+      "10.1371/journal.pone.0119797.t001",
+      "10.2147/COPD.S15922"
+    ],
+    "28.pdf": [
+      "10.1001/jama.283.15.2008",
+      "10.1016/j.clnu.2016.08.013",
+      "10.1016/j.ypmed.2015.11.020",
+      "10.1136/bmj.f2573",
+      "10.1136/bmj.j5855",
+      "10.1136/tc.2009.029751",
+      "10.1136/tc.7.2.141",
+      "10.1161/CIR.0000000000000107",
+      "10.1161/CIRCULATIONAHA.112.121301",
+      "10.1161/STROKEAHA.107.494823",
+      "10.1161/STROKEAHA.107.505305",
+      "10.1186/s12889-015-2489-483",
+      "10.1289/ehp.1103639",
+      "10.1542/peds.2014-2502",
+      "10.3109/03014460.2013.853834"
+    ],
+    "3.pdf": [
+      "10.1177/26330040211070295",
+      "10.1253/circj.CJ-23-0524"
+    ],
+    "30.pdf": [
+      "10.1001/jama.280.19.1690",
+      "10.1016/S1474-4422(19)30034-1",
+      "10.1016/S1607-551X(09)70247-5",
+      "10.1093/ntr/ntz094",
+      "10.1093/pubmed/fdr025",
+      "10.3389/fneur.2021.772373",
+      "10.3389/fneur.2021.772373Cigarette"
+    ],
+    "31.pdf": [
+      "10.1002/14651858.CD009329.pub2",
+      "10.1002/14651858.CD014936.pub2"
+    ],
+    "33.pdf": [
+      "10.1007/s00380-011-0214-5",
+      "10.1016/j.jvs.2019.02.028",
+      "10.1016/j.tox.2012.05.015",
+      "10.1016/j.vph.2012.08.003",
+      "10.1016/j.yjmcc.2015.01.021",
+      "10.1016/s0014-2999(01)01576-x",
+      "10.1042/BJ20131135",
+      "10.1053/ejvs.2000.1066",
+      "10.1074/jbc.M304471200",
+      "10.1089/ars.2006.8.1865",
+      "10.1111/jcmm.13812",
+      "10.1152/ajplung.00241.2005",
+      "10.1152/physrev.00068.2017",
+      "10.1161/ATVBAHA.111",
+      "10.1161/ATVBAHA.114.304723",
+      "10.1161/CIRCRESAHA.116.303849",
+      "10.1161/CIRCULATIONAHA.105.551572",
+      "10.1161/CIRCULATIONAHA.106.174526",
+      "10.1161/CIRCULATIONAHA.120.045981",
+      "10.1161/JAHA.118.010677",
+      "10.1165/rcmb.2005-0046OC",
+      "10.2174/138161208783497697",
+      "10.2459/JCM.0b013e32832ce8d0",
+      "10.3389/fcvm.2021.704106",
+      "10.3389/fcvm.2021.704106Smoking"
+    ],
+    "34.pdf": [
+      "10.1001/jama.300.2.197",
+      "10.1001/jamanetworkopen.2026.29337",
+      "10.1016/S2214-109X(23)00355-8",
+      "10.1016/j",
+      "10.1016/j.jvs.2023",
+      "10.1136/heartjnl-2013-304082",
+      "10.1161/CIR.0000000000001251",
+      "10.1161/CIRCULATIONAHA.109.857888",
+      "10.1161/CIRCULATIONAHA.109.904235",
+      "10.1161/CIRCULATIONAHA.119.040672",
+      "10.1161/JAHA.118.010076",
+      "10.1378/chest.06-1587",
+      "10.3389/fpubh.2022.1005260",
+      "10.4082/kjfm.22.0052",
+      "10.4093/dmj.2022.0193"
+    ],
+    "5.pdf": [
+      "10.2147/COPD.S15024",
+      "10.2147/COPD.S150243"
+    ],
+    "51.pdf": [
+      "10.1159/000527246",
+      "10.1159/000527246Introduction",
+      "10.1159/000527246al",
+      "10.1159/000527246ditional",
+      "10.1159/000527246noma",
+      "10.1159/000527246stand"
+    ],
+    "56.pdf": [
+      "10.1371/journal.pmed.0040020",
+      "10.1371/journal.pmed.0040020.g001",
+      "10.1371/journal.pmed.0040020.g002",
+      "10.1371/journal.pmed.0040020.g003",
+      "10.1371/journal.pmed.0040020.g004",
+      "10.1371/journal.pmed.0040020.g006",
+      "10.1371/journal.pmed.0040020.g007",
+      "10.1371/journal.pmed.0040020.g008",
+      "10.1371/journal.pmed.0040020.sd001",
+      "10.1371/journal.pmed.0040020.t001",
+      "10.1371/journal.pmed.0040020.t002",
+      "10.1371/journal.pmed.0040020.t003",
+      "10.1371/journal.pmed.0040020.t004",
+      "10.1371/journal.pmed.0040020.t006"
+    ],
+    "6.pdf": [
+      "10.1016/B978-0-12-397803-5.00016-2",
+      "10.1016/j.ajpath.2011.01.046",
+      "10.1016/j.ccm.2020.05.002",
+      "10.1016/j.pupt.2017.06.007",
+      "10.1055/s-0035-1556064",
+      "10.1096/fj.13-232629",
+      "10.1111/jcmm.14816",
+      "10.1146/annurev-physiol-021317-121224",
+      "10.1152/ajplung.00152.2015",
+      "10.1152/ajplung.00207.2010",
+      "10.1164/rccm.200906-0826OC",
+      "10.1183/09031936.00052509",
+      "10.1183/09031936.01.00216501",
+      "10.1183/13993003.00404-2020",
+      "10.1371/journal.pone.0116504",
+      "10.2147/COPD.S121416",
+      "10.3389/fmed.2021.762878",
+      "10.3389/fmed.2021.762878Dysregulated"
+    ],
+    "62.pdf": [
+      "10.1080/02770903.2019.1643361",
+      "10.1164/rccm.202005-1982ST"
+    ],
+    "63.pdf": [
+      "10.1001/jama.2023.10042",
+      "10.1002/14651858.CD001292.pub3",
+      "10.1002/14651858.CD008286.pub3",
+      "10.1016/S0140-6736(20)30752-2",
+      "10.1136/thx.2003.018820",
+      "10.1136/tobaccocontrol-2013-051520",
+      "10.1136/tobaccocontrol-2016-053305",
+      "10.2105/AJPH.2009.161638",
+      "10.3390/ijerph6010051"
+    ],
+    "66.pdf": [
+      "10.5535/arm.2019.43.4",
+      "10.5535/arm.2019.43.4.509"
+    ],
+    "69.pdf": [
+      "10.1002/14651858.CD003999.pub6",
+      "10.1016/j.addbeh.2008.07.021"
+    ],
+    "7.pdf": [
+      "10.1001/jama.2022.11966",
+      "10.1001/jamainternmed.2014.3773",
+      "10.1001/jamanetworkopen.2020.12749",
+      "10.1007/BF01797738",
+      "10.1016/j.ijcha",
+      "10.1016/j.jacbts.2020.02.004",
+      "10.1016/j.jacc.2005.01.072",
+      "10.1016/j.jacc.2010.01.054",
+      "10.1016/j.jacc.2022.04.051",
+      "10.1016/j.jcin.2015.11.017",
+      "10.1016/j.jcin.2021.07",
+      "10.1016/j.jcmg.2008.05.009",
+      "10.1016/j.jcmg.2018.09.018",
+      "10.1016/j.jcmg.2022.03.010",
+      "10.1016/j.jtcvs.2022",
+      "10.1016/j.rec.2019.04.014",
+      "10.1053/euhj.2000.2476",
+      "10.1093/eurheartj/ehac706",
+      "10.1093/eurheartj/ehae177",
+      "10.1093/eurheartj/ehz425",
+      "10.1093/eurjcn/zvac105",
+      "10.1136/hrt.2005.072769",
+      "10.1161/CIRCOUTCOMES.115.002458",
+      "10.1161/CIRCULATIONAHA.110.002451",
+      "10.1161/CIRCULATIONAHA.122.061527",
+      "10.1161/CIRCULATIONAHA.122.062714",
+      "10.1161/atvbaha",
+      "10.1161/jaha.116.005179",
+      "10.3390/jcm10112374",
+      "10.3803/EnM.2020.728"
+    ],
+    "70.pdf": [
+      "10.1001/jamanetw",
+      "10.1016/S0140-6736(17)30819-X",
+      "10.1186/s12889-019-6727-z",
+      "10.2196/45111",
+      "10.2196/jmir"
+    ],
+    "71.pdf": [
+      "10.1002/14651858.CD001001.pub2(4",
+      "10.1002/14651858.CD001390.pub3(11",
+      "10.1002/14651858.CD001495(4",
+      "10.1002/14651858.CD002733.pub2(1",
+      "10.1002/14651858.CD005305.pub3(10",
+      "10.1002/14651858.CD009764.pub2(11",
+      "10.1016/j.arbres.2025.06.003",
+      "10.1016/j.chest.2026.05.027",
+      "10.1056/NEJMoa2606998",
+      "10.1093/ajrccm/aamag337",
+      "10.1093/ajrccm/aamag432",
+      "10.1136/bmj",
+      "10.13140/RG.2.2.28428.67207"
+    ],
+    "76.pdf": [
+      "10.1016/s0140",
+      "10.1086/427692",
+      "10.1086/594126",
+      "10.1097/QAI.0000000000000826",
+      "10.2105/ajph.2010.199505",
+      "10.3899/jrheum.140100",
+      "10.5588/ijtld.12.0201"
+    ],
+    "77.pdf": [
+      "10.1183/09031936.00131612",
+      "10.1183/09059180.00000513"
+    ],
+    "8.pdf": [
+      "10.1371/journal.pone.0008157",
+      "10.1371/journal.pone.0008157.g001Airway",
+      "10.1371/journal.pone.0008157.g002Airway",
+      "10.1371/journal.pone.0008157.g003Airway",
+      "10.1371/journal.pone.0008157.g004",
+      "10.1371/journal.pone.0008157.s001",
+      "10.1371/journal.pone.0008157.s002",
+      "10.1371/journal.pone.0008157.s003",
+      "10.1371/journal.pone.0008157.s004",
+      "10.1371/journal.pone.0008157.t001Airway"
+    ],
+    "80.pdf": [
+      "10.1001/jama.2020.21749",
+      "10.1001/jama.288.23.2981",
+      "10.1016/S0140-6736(21)01169-7",
+      "10.1016/j.annepidem.2014.11.004",
+      "10.1016/j.jvs.2003.12.037",
+      "10.1097/ADM.0000000000000870",
+      "10.1097/MD.0000000000029646",
+      "10.1161/CIR.0000000000000559",
+      "10.1161/CIR.0000000000000923Peer",
+      "10.1161/CIR.0000000000001124",
+      "10.1161/CIR.0000000000001160",
+      "10.1161/HYPERTENSIONAHA.119.14360",
+      "10.1161/STR.0000000000000475",
+      "10.1161/STR.0000000000000475AHA/ASA",
+      "10.2214/ajr.183.4.1831117"
+    ]
+  },
+  "docs_malformed_dois": {
+    "11.pdf": [
+      "10.6061/clinics/2016(06)10Copyright"
+    ],
+    "12.pdf": [
+      "10.2147/COPD"
+    ],
+    "14.pdf": [
+      "10.3322/(ISSN)1542-4863"
+    ],
+    "18.pdf": [
+      "10.1002/(ISSN)1097-0142"
+    ],
+    "25.pdf": [
+      "10.1371/journal.pone.0119797.t001",
+      "10.1371/journal.pone.0119797.g001",
+      "10.1371/journal.pone.0119797.g002",
+      "10.1371/journal.pone.0119797.g003",
+      "10.1371/journal.pone.0119797.g004",
+      "10.1371/journal.pone.0119797.g005",
+      "10.1371/journal.pone.0119797.g006",
+      "10.1371/journal.pone.0119797.g007",
+      "10.1371/journal.pone.0119797.g008",
+      "10.1371/journal.pone.0119797.g009"
+    ],
+    "30.pdf": [
+      "10.3389/fneur.2021.772373Cigarette"
+    ],
+    "34.pdf": [
+      "10.1016/j"
+    ],
+    "35.pdf": [
+      "10.1177/1358863X241268450Vascular"
+    ],
+    "56.pdf": [
+      "10.1371/journal.pmed.0040020.g001",
+      "10.1371/journal.pmed.0040020.t001",
+      "10.1371/journal.pmed.0040020.g002",
+      "10.1371/journal.pmed.0040020.t002",
+      "10.1371/journal.pmed.0040020.g003",
+      "10.1371/journal.pmed.0040020.g004",
+      "10.1371/journal.pmed.0040020.t003",
+      "10.1371/journal.pmed.0040020.g006",
+      "10.1371/journal.pmed.0040020.t004",
+      "10.1371/journal.pmed.0040020.g007",
+      "10.1371/journal.pmed.0040020.g008",
+      "10.1371/journal.pmed.0040020.t006"
+    ],
+    "70.pdf": [
+      "10.1001/jamanetw",
+      "10.2196/jmir"
+    ],
+    "8.pdf": [
+      "10.1371/journal.pone.0008157.t001Airway",
+      "10.1371/journal.pone.0008157.g001Airway",
+      "10.1371/journal.pone.0008157.g002Airway",
+      "10.1371/journal.pone.0008157.g003Airway",
+      "10.1371/journal.pone.0008157.g004",
+      "10.1371/journal.pone.0008157.s001",
+      "10.1371/journal.pone.0008157.s002",
+      "10.1371/journal.pone.0008157.s004",
+      "10.1371/journal.pone.0008157.s003"
+    ],
+    "9.pdf": [
+      "10.1055/s-0040-1702965.ISSN"
+    ],
+    "7.pdf": [
+      "10.1161/atvbaha"
+    ],
+    "71.pdf": [
+      "10.1136/bmj"
+    ],
+    "80.pdf": [
+      "10.1161/STR.0000000000000475AHA/ASA"
+    ]
+  },
+  "docs_empty_doi": [
+    "37.pdf",
+    "38.pdf",
+    "47.pdf",
+    "72.pdf",
+    "75.pdf",
+    "78.pdf"
+  ],
+  "docs_inconsistent_titles": {},
+  "docs_invalid_urls": {},
+  "sample_duplicate_groups": [
+    [
+      "16.pdf_page_7_para_6",
+      "16.pdf_page_11_para_2"
+    ],
+    [
+      "16.pdf_page_8_para_3",
+      "45.pdf_page_7_para_4"
+    ],
+    [
+      "19.pdf_page_14_para_4",
+      "19.pdf_page_36_para_4"
+    ],
+    [
+      "20.pdf_page_6_para_18",
+      "43.pdf_page_8_para_2",
+      "57.pdf_page_7_para_27"
+    ],
+    [
+      "30.pdf_page_9_para_14",
+      "33.pdf_page_16_para_11",
+      "6.pdf_page_10_para_8"
+    ],
+    [
+      "31.pdf_page_30_para_0",
+      "31.pdf_page_31_para_0",
+      "31.pdf_page_32_para_0",
+      "31.pdf_page_33_para_0",
+      "31.pdf_page_34_para_0",
+      "31.pdf_page_35_para_0",
+      "31.pdf_page_36_para_0",
+      "31.pdf_page_38_para_0",
+      "31.pdf_page_40_para_0",
+      "31.pdf_page_41_para_0",
+      "31.pdf_page_42_para_0",
+      "31.pdf_page_45_para_0",
+      "31.pdf_page_46_para_0",
+      "31.pdf_page_47_para_0",
+      "31.pdf_page_48_para_0",
+      "31.pdf_page_49_para_0",
+      "31.pdf_page_50_para_0",
+      "31.pdf_page_51_para_0",
+      "31.pdf_page_52_para_0",
+      "31.pdf_page_53_para_0",
+      "31.pdf_page_54_para_0",
+      "31.pdf_page_55_para_0",
+      "31.pdf_page_56_para_0",
+      "31.pdf_page_57_para_0",
+      "31.pdf_page_58_para_0",
+      "31.pdf_page_59_para_0",
+      "31.pdf_page_60_para_0",
+      "31.pdf_page_61_para_0",
+      "31.pdf_page_62_para_0",
+      "31.pdf_page_63_para_0",
+      "31.pdf_page_64_para_0",
+      "31.pdf_page_65_para_0",
+      "31.pdf_page_67_para_0",
+      "31.pdf_page_68_para_0",
+      "31.pdf_page_70_para_0",
+      "31.pdf_page_71_para_0",
+      "31.pdf_page_72_para_0",
+      "31.pdf_page_79_para_0",
+      "31.pdf_page_80_para_0",
+      "31.pdf_page_85_para_0",
+      "31.pdf_page_89_para_0",
+      "69.pdf_page_42_para_0",
+      "69.pdf_page_43_para_0",
+      "69.pdf_page_49_para_0",
+      "69.pdf_page_64_para_0",
+      "69.pdf_page_69_para_0",
+      "69.pdf_page_90_para_0",
+      "69.pdf_page_96_para_0",
+      "69.pdf_page_105_para_0",
+      "69.pdf_page_108_para_0",
+      "69.pdf_page_111_para_0",
+      "69.pdf_page_112_para_0",
+      "69.pdf_page_113_para_0",
+      "69.pdf_page_114_para_0",
+      "69.pdf_page_115_para_0",
+      "69.pdf_page_116_para_0",
+      "69.pdf_page_117_para_0",
+      "69.pdf_page_122_para_0",
+      "69.pdf_page_129_para_0",
+      "69.pdf_page_130_para_0",
+      "69.pdf_page_132_para_0",
+      "69.pdf_page_133_para_0",
+      "69.pdf_page_134_para_0",
+      "69.pdf_page_137_para_0",
+      "69.pdf_page_140_para_0",
+      "74.pdf_page_58_para_0",
+      "74.pdf_page_59_para_0",
+      "74.pdf_page_63_para_0",
+      "74.pdf_page_64_para_0",
+      "74.pdf_page_74_para_0",
+      "74.pdf_page_75_para_0",
+      "74.pdf_page_81_para_0",
+      "74.pdf_page_82_para_0"
+    ],
+    [
+      "33.pdf_page_16_para_10",
+      "6.pdf_page_10_para_7"
+    ],
+    [
+      "36.pdf_page_1_para_2",
+      "37.pdf_page_1_para_2",
+      "38.pdf_page_1_para_2",
+      "39.pdf_page_1_para_2"
+    ],
+    [
+      "36.pdf_page_1_para_3",
+      "37.pdf_page_1_para_3",
+      "38.pdf_page_1_para_3",
+      "39.pdf_page_1_para_3"
+    ],
+    [
+      "36.pdf_page_1_para_4",
+      "37.pdf_page_1_para_4",
+      "39.pdf_page_1_para_4"
+    ],
+    [
+      "36.pdf_page_1_para_6",
+      "37.pdf_page_1_para_6",
+      "38.pdf_page_1_para_6",
+      "39.pdf_page_1_para_6"
+    ],
+    [
+      "36.pdf_page_2_para_1",
+      "37.pdf_page_2_para_1",
+      "38.pdf_page_2_para_1",
+      "39.pdf_page_2_para_1"
+    ],
+    [
+      "36.pdf_page_2_para_2",
+      "37.pdf_page_2_para_2",
+      "38.pdf_page_2_para_2",
+      "39.pdf_page_2_para_2"
+    ],
+    [
+      "36.pdf_page_2_para_3",
+      "37.pdf_page_2_para_3",
+      "38.pdf_page_2_para_3",
+      "39.pdf_page_2_para_3"
+    ],
+    [
+      "36.pdf_page_2_para_5",
+      "37.pdf_page_2_para_5",
+      "38.pdf_page_2_para_5",
+      "39.pdf_page_2_para_5"
+    ]
+  ]
+}

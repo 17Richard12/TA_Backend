@@ -468,17 +468,18 @@ def process_onboarding(uid: str, data: dict):
 
         set_smoke_total(uid, today_str, initial_smoke, action="inserted_via_onboarding")
 
-        # 3. Generate Daily Activities tanpa duplikasi dokumen parent
+        # 3. Generate Daily Activities awal yang praktis & berbasis berhenti merokok
         activities_to_add = [
-            "Minum air putih minimal 8 gelas hari ini",
-            "Lakukan peregangan tubuh ringan selama 10 menit",
+            "Minum segelas air putih perlahan setiap kali dorongan merokok muncul (target 8 gelas hari ini)",
+            "Lakukan latihan napas pursed-lip (tarik 2 detik, hembus 4 detik) selama 3 menit",
+            "Jalan kaki santai atau peregangan ringan selama 10 menit di area bebas asap",
         ]
 
         if initial_smoke > 10:
-            activities_to_add.append("Tarik napas dalam 4-7-8 setiap ada hasrat merokok")
-            activities_to_add.append("Ganti jadwal merokok dengan mengunyah permen karet")
+            activities_to_add.append("Kunyah permen karet bebas gula atau potongan buah sebagai pengganti rokok")
+            activities_to_add.append("Singkirkan asbak dan korek api dari meja kerja atau kamar tidur")
         elif initial_smoke > 0:
-            activities_to_add.append("Tunda merokok 10 menit jika hasrat muncul")
+            activities_to_add.append("Terapkan teknik Delay: tunda keinginan merokok selama 10 menit hingga mereda")
 
         history = str(data.get("history", "")).lower()
         if "asma" in history:

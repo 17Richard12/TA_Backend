@@ -9,6 +9,8 @@ google-generativeai
 google-genai
 chromadb==1.5.9
 PyPDF2
+pymupdf
+rank-bm25
 sentence-transformers
 bcrypt
 PyJWT

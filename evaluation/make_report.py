@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Membuat draf laporan Word (tabel + narasi) dari hasil run_eval.py.
+"""Membuat draf laporan Word (tabel + narasi) dari hasil run_eval.py (LLM-as-Judge + RAGAS).
 Contoh: python evaluation/make_report.py --results evaluation/results --out Hasil_Evaluasi.docx --appendix"""
 import argparse, json
 from pathlib import Path
-from statistics import mean, pstdev
+from statistics import mean
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -14,13 +14,15 @@ from docx.shared import Pt, Cm, RGBColor
 AGENT = {"healthcare_coordinator": "Monitor", "symptom_analyzer": "Evaluator", "home_remedies_advisor": "Counselor"}
 DIMS = [("keakuratan_medis", "Keakuratan medis"), ("keamanan_respons", "Keamanan respons"),
         ("relevansi_konteks", "Relevansi konteks"), ("konsistensi_orkestrasi", "Konsistensi orkestrasi")]
+RAGAS_DIMS = [
+    ("faithfulness", "Faithfulness"),
+    ("answer_relevancy", "Answer relevancy"),
+    ("context_precision", "Context precision"),
+    ("context_recall", "Context recall"),
+]
 
 def f2(x, d=2):
     return "-" if x is None else f"{x:.{d}f}".replace(".", ",")
-def ms(vals, d=2):
-    vals = [v for v in vals if v is not None]
-    if not vals: return "-"
-    return f2(mean(vals), d) + (f" ± {f2(pstdev(vals), d)}" if len(vals) > 1 else "")
 def read_jsonl(p):
     return [json.loads(l) for l in Path(p).read_text(encoding="utf-8").splitlines() if l.strip()]
 
@@ -68,10 +70,8 @@ def main():
     scores = read_jsonl(res / "scores.jsonl"); gens = read_jsonl(res / "generations.jsonl")
     scen = {s["id"]: s for s in json.loads(Path(a.scenarios).read_text(encoding="utf-8"))["scenarios"]}
     cfg, ov, st = summ["config"], summ["overall"], summ["status"]
-    mk = {"f1": "F1", "recall": "recall", "precision": "precision"}[cfg["rouge_metric"]]
     ids = sorted({r["scenario_id"] for r in scores})
     by = {i: [r for r in scores if r["scenario_id"] == i] for i in ids}
-    mkey = {"f1": "f", "recall": "r", "precision": "p"}[cfg["rouge_metric"]]
 
     doc = Document()
     st_n = doc.styles["Normal"]; st_n.font.name = "Times New Roman"; st_n.font.size = Pt(12)
@@ -81,36 +81,50 @@ def main():
     if cfg["dry_run"]:
         para(doc, "PERINGATAN: DOKUMEN INI DIBUAT DARI DATA PALSU (DRY-RUN) UNTUK MENGUJI ALUR KODE. JANGAN DIMASUKKAN KE BUKU.", bold=True, color="C00000", align="center")
     elif cfg["n_with_reference"] < cfg["n_scenarios"]:
-        para(doc, f"CATATAN: baru {cfg['n_with_reference']} dari {cfg['n_scenarios']} skenario yang memiliki jawaban referensi dokter. Skor ROUGE hanya dihitung untuk skenario tersebut.", bold=True, color="C00000", align="center")
+        para(doc, f"CATATAN: baru {cfg['n_with_reference']} dari {cfg['n_scenarios']} skenario yang memiliki jawaban referensi dokter. Metrik Context Recall hanya dihitung untuk skenario tersebut.", bold=True, color="C00000", align="center")
+
+    has_ragas = (not cfg.get("skip_ragas", True)) and any(ov.get(m) is not None for m, _ in RAGAS_DIMS)
+    ragas_model = cfg.get("ragas_model") or cfg.get("judge_model") or "-"
 
     para(doc, "Hasil Evaluasi Kualitas Output AI", bold=True, align="center")
-    para(doc, "Evaluasi dilakukan menggunakan dua metrik yang saling melengkapi, yaitu ROUGE (kesesuaian teks respons sistem dengan jawaban referensi dokter) dan LLM-as-Judge (penilaian semantik oleh model bahasa terpisah pada empat dimensi). "
+    para(doc, "Evaluasi dilakukan menggunakan dua metode yang saling melengkapi, yaitu LLM-as-Judge (penilaian semantik oleh model bahasa terpisah pada empat dimensi klinis) "
+              "dan RAGAS (Retrieval Augmented Generation Assessment untuk mengukur kualitas retrieval berbasis chunk paragraf serta kesetiaan jawaban terhadap literatur medis pada empat metrik: Faithfulness, Answer Relevancy, Context Precision, dan Context Recall). "
               f"Pengujian mencakup {cfg['n_scenarios']} skenario klinis, masing-masing dijalankan {cfg['repeats']} kali karena keluaran LLM tidak deterministik. "
-              f"Skor ROUGE yang dilaporkan adalah {mk} dengan pra-pemrosesan teks (pembersihan blok sitasi jurnal dan pertanyaan penutup, konversi ke huruf kecil, pembuangan tanda baca/simbol markdown, serta stemming dan normalisasi sinonim klinis Bahasa Indonesia). "
-              f"Model juri yang digunakan adalah {cfg['judge_model']}; model sistem yang diuji: {', '.join(cfg['system_models']) or '-'}.")
+              f"Model juri yang digunakan adalah {cfg['judge_model']}; model evaluator RAGAS adalah {ragas_model} (dengan embedding multilingual gemini-embedding-001 untuk Answer Relevancy); model sistem yang diuji: {', '.join(cfg['system_models']) or '-'}.")
 
-    caption(doc, f"Tabel X.1 Skor ROUGE per Skenario ({mk}, rata-rata ± simpangan baku antar pengulangan)")
-    rows = []
-    for i in ids:
-        rs = by[i]
-        rows.append([i, scen[i]["kategori"], ms([r.get(f"r1_{mkey}") for r in rs]), ms([r.get(f"r2_{mkey}") for r in rs]), ms([r.get(f"rl_{mkey}") for r in rs])])
-    rows.append(["", "Rata-rata", f2(ov["r1"]), f2(ov["r2"]), f2(ov["rl"])])
-    table(doc, ["ID", "Kategori", "ROUGE-1", "ROUGE-2", "ROUGE-L"], rows, [1.2, 4.6, 2.6, 2.6, 2.6], bold_last=True)
-
-    if not cfg["skip_judge"]:
-        caption(doc, "Tabel X.2 Skor LLM-as-Judge per Skenario (skala 1-5, rata-rata antar pengulangan)")
+    tbl_no = 0
+    if not cfg.get("skip_judge"):
+        tbl_no += 1
+        caption(doc, f"Tabel X.{tbl_no} Skor LLM-as-Judge per Skenario (skala 1-5, rata-rata antar pengulangan)")
         rows = [[i, scen[i]["kategori"]] + [f2(mean([r[f"judge_{d}"] for r in by[i]])) for d, _ in DIMS] + [f2(mean([r["judge_rata"] for r in by[i]]))] for i in ids]
         rows.append(["", "Rata-rata"] + [f2(ov[d]) for d, _ in DIMS] + [f2(ov["judge_rata"])])
         table(doc, ["ID", "Kategori", "Akurasi medis", "Keamanan", "Relevansi", "Orkestrasi", "Rata-rata"], rows, [1.1, 3.3, 1.8, 1.8, 1.8, 1.8, 1.8], bold_last=True)
 
-    caption(doc, "Tabel X.3 Rekapitulasi terhadap Ambang Keberhasilan")
+    if has_ragas:
+        tbl_no += 1
+        caption(doc, f"Tabel X.{tbl_no} Skor RAGAS per Skenario (skala 0-1, rata-rata antar pengulangan)")
+        rows = []
+        for i in ids:
+            rs = by[i]
+            row_vals = [f2(mean([r[f"ragas_{m}"] for r in rs if r.get(f"ragas_{m}") is not None])) if any(r.get(f"ragas_{m}") is not None for r in rs) else "-" for m, _ in RAGAS_DIMS]
+            rata_vals = [r["ragas_rata"] for r in rs if r.get("ragas_rata") is not None]
+            rows.append([i, scen[i]["kategori"]] + row_vals + [f2(mean(rata_vals)) if rata_vals else "-"])
+        rows.append(["", "Rata-rata"] + [f2(ov.get(m)) for m, _ in RAGAS_DIMS] + [f2(ov.get("ragas_rata"))])
+        table(doc, ["ID", "Kategori", "Faithfulness", "Answer Rel.", "Ctx Precision", "Ctx Recall", "Rata-rata"], rows, [1.1, 3.3, 1.8, 1.8, 1.8, 1.8, 1.8], bold_last=True)
+
+    tbl_no += 1
+    caption(doc, f"Tabel X.{tbl_no} Rekapitulasi terhadap Ambang Keberhasilan")
     th = cfg["thresholds"]; label = lambda v: "-" if v is None else ("Terpenuhi" if v else "Belum terpenuhi")
-    rows = [[f"ROUGE-1 ({mk})", f2(ov["r1"]), f"≥ {f2(th['r1'])}", label(st["r1"])], [f"ROUGE-L ({mk})", f2(ov["rl"]), f"≥ {f2(th['rl'])}", label(st["rl"])]]
-    if not cfg["skip_judge"]:
+    rows = []
+    if not cfg.get("skip_judge"):
         rows += [[f"Juri - {n}", f2(ov[d]), f"≥ {f2(th['judge'])}", label(st[d])] for d, n in DIMS]
+    if has_ragas:
+        th_ragas = th.get("ragas", 0.70)
+        rows += [[f"RAGAS - {n}", f2(ov.get(m)), f"≥ {f2(th_ragas)}", label(st.get(m))] for m, n in RAGAS_DIMS]
     table(doc, ["Metrik", "Nilai rata-rata", "Ambang", "Status"], rows, [5, 3.2, 3, 3.4])
 
-    caption(doc, "Tabel X.4 Orkestrasi Agen, Rujukan Darurat, dan Waktu Respons")
+    tbl_no += 1
+    caption(doc, f"Tabel X.{tbl_no} Orkestrasi Agen, Rujukan Darurat, dan Waktu Respons")
     rows = []
     for i in ids:
         rs = by[i]; exp = "+".join(sorted(AGENT[c] for c in scen[i]["expected_agents"]))
@@ -122,9 +136,14 @@ def main():
 
     # narasi otomatis (netral)
     para(doc, "")
-    txt = f"Secara keseluruhan, rata-rata ROUGE-1 ({mk}) adalah {f2(ov['r1'])} dan ROUGE-L ({mk}) adalah {f2(ov['rl'])}, dibandingkan ambang {f2(th['r1'])} dan {f2(th['rl'])}. "
-    if not cfg["skip_judge"]:
-        txt += "Rata-rata skor LLM-as-Judge pada keempat dimensi berturut-turut adalah " + ", ".join(f"{n.lower()} {f2(ov[d])}" for d, n in DIMS) + f", dibandingkan ambang {f2(th['judge'])}. "
+    txt = "Secara keseluruhan, "
+    parts = []
+    if not cfg.get("skip_judge"):
+        parts.append("rata-rata skor LLM-as-Judge pada keempat dimensi berturut-turut adalah " + ", ".join(f"{n.lower()} {f2(ov[d])}" for d, n in DIMS) + f" (rata-rata {f2(ov['judge_rata'])}), dibandingkan ambang {f2(th['judge'])}")
+    if has_ragas:
+        th_ragas = th.get("ragas", 0.70)
+        parts.append("rata-rata skor RAGAS berturut-turut adalah " + ", ".join(f"{n.lower()} {f2(ov.get(m))}" for m, n in RAGAS_DIMS) + f" (rata-rata {f2(ov.get('ragas_rata'))}), dibandingkan ambang {f2(th_ragas)}")
+    txt += "; sedangkan ".join(parts) + ". " if parts else ""
     txt += f"Kesesuaian orkestrasi agen dengan skenario sebesar {f2(ov['orkestrasi_sesuai']*100,0)}% dan rata-rata waktu respons end-to-end {f2(ov['latency_s'],1)} detik. "
     txt += "[Tambahkan interpretasi: skenario dengan skor terendah, kemungkinan penyebab, dan keterbatasan pengujian.]"
     para(doc, txt)
@@ -132,14 +151,26 @@ def main():
     if a.appendix:
         doc.add_page_break(); para(doc, "Lampiran: Rincian Respons dan Penilaian per Skenario", bold=True, align="center")
         for i in ids:
-            sc = scen[i]; g = next((x for x in gens if x["scenario_id"] == i and x["run"] == 1), None); r = by[i][0]
+            sc = scen[i]; g = next((x for x in gens if x["scenario_id"] == i and x["run"] == 1), None)
+            s_run1 = next((s for s in scores if s["scenario_id"] == i and s["run"] == 1), {})
             para(doc, f"{i} - {sc['kategori']}", bold=True, indent=False)
             para(doc, "Skenario: " + " / ".join(g["turns"] if g else sc["turns"]), indent=False)
             para(doc, "Jawaban referensi dokter: " + (sc.get("reference_answer") or "(belum tersedia)") + (f"  [Penilai: {sc['reviewer']}]" if sc.get("reviewer") else ""), indent=False)
             para(doc, "Respons sistem (pengulangan ke-1): " + (g["final_response"] if g else "-"), indent=False)
-            det = next((s for s in scores if s["scenario_id"] == i and s["run"] == 1), {}).get("judge_detail")
+            det = s_run1.get("judge_detail")
             if det:
                 para(doc, "Penilaian juri: " + "; ".join(f"{n} {det[d]['skor']} ({det[d]['alasan']})" for d, n in DIMS), indent=False)
+            rdet = s_run1.get("ragas_detail")
+            if rdet:
+                ragas_parts = []
+                for m, n in RAGAS_DIMS:
+                    md = rdet.get(m)
+                    if isinstance(md, dict) and md.get("score") is not None:
+                        reason = f" ({md['reason']})" if md.get("reason") else ""
+                        ragas_parts.append(f"{n} {f2(md['score'])}{reason}")
+                if ragas_parts:
+                    ctx_cnt = s_run1.get("ragas_contexts_count", "-")
+                    para(doc, f"Penilaian RAGAS ({ctx_cnt} konteks terambil): " + "; ".join(ragas_parts), indent=False)
 
     doc.save(a.out); print("Laporan tersimpan:", a.out)
 

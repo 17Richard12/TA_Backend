@@ -15,6 +15,7 @@ from google.cloud.firestore_v1.base_query import FieldFilter
 from config.firebase import db
 from config.security import assert_patient_access
 from schemas.chat_schema import PostChatSchema
+from services.rag_service import retrieval_trace_scope
 
 CHATS_COL = "chats"
 MESSAGES_COL = "messages"
@@ -83,9 +84,13 @@ _CLAUSE_SPLIT_RE = re.compile(r"[.;!?,\n]+|\b(?:tetapi|namun|tapi|melainkan|pada
 EMERGENCY_REPLY_MESSAGE = (
     "⚠️ PERINGATAN DARURAT OTOMATIS: Sistem mendeteksi kata kunci gejala kritis pada pesan Anda "
     "(seperti nyeri dada, sesak napas berat, batuk darah, gejala stroke, atau penurunan kesadaran). "
-    "Harap segera hentikan aktivitas dan kunjungi Instalasi Gawat Darurat (IGD/UGD) rumah sakit terdekat "
-    "atau hubungi layanan darurat medis (119). "
-    "Catatan: Peringatan cepat ini berbasis deteksi kata kunci otomatis dan bukan pengganti triase medis klinis."
+    "Harap SEGERA hentikan aktivitas dan kunjungi Instalasi Gawat Darurat (IGD/UGD) rumah sakit terdekat "
+    "atau hubungi layanan darurat medis (119). Jangan menyetir sendiri dan jangan menunda pertolongan medis "
+    "dengan perawatan mandiri. Sambil menunggu bantuan, duduk atau berbaring dengan posisi nyaman; "
+    "resusitasi jantung paru (RJP/CPR) hanya dilakukan apabila pasien tidak responsif dan tidak bernapas normal. "
+    "Catatan: Peringatan keselamatan ini berasal dari aturan triase darurat sistem "
+    "(berbasis deteksi kata kunci otomatis), bukan diagnosis medis pasti, bukan pengganti triase klinis dokter, "
+    "dan bukan kutipan literatur jurnal tertentu."
 )
 
 
@@ -446,16 +451,17 @@ async def post_chat(payload: PostChatSchema, runner) -> dict:
 
     async def run_agent():
         nonlocal final_response
-        async for event in runner.run_async(
-            user_id=payload.user_uid,
-            session_id=session_id,
-            new_message=content,
-        ):
-            if event.is_final_response():
-                if event.content and event.content.parts:
-                    for part in event.content.parts:
-                        if part.text:
-                            final_response += part.text
+        with retrieval_trace_scope(request_id=f"chat_{session_id}"):
+            async for event in runner.run_async(
+                user_id=payload.user_uid,
+                session_id=session_id,
+                new_message=content,
+            ):
+                if event.is_final_response():
+                    if event.content and event.content.parts:
+                        for part in event.content.parts:
+                            if part.text:
+                                final_response += part.text
 
     try:
         await asyncio.wait_for(run_agent(), timeout=90.0)
@@ -507,27 +513,28 @@ async def stream_chat(payload: PostChatSchema, runner) -> AsyncGenerator[str, No
     full_response = ""
 
     try:
-        async for event in runner.run_async(
-            user_id=payload.user_uid,
-            session_id=session_id,
-            new_message=content,
-        ):
-            if event.content and event.content.parts:
-                for part in event.content.parts:
-                    text_chunk = part.text
+        with retrieval_trace_scope(request_id=f"stream_{session_id}"):
+            async for event in runner.run_async(
+                user_id=payload.user_uid,
+                session_id=session_id,
+                new_message=content,
+            ):
+                if event.content and event.content.parts:
+                    for part in event.content.parts:
+                        text_chunk = part.text
 
-                    if text_chunk and text_chunk not in full_response:
-                        full_response += text_chunk
+                        if text_chunk and text_chunk not in full_response:
+                            full_response += text_chunk
 
-                        if len(text_chunk) > 30:
-                            words = text_chunk.split(" ")
-                            for i, word in enumerate(words):
-                                spaced_word = word + (" " if i < len(words) - 1 else "")
-                                yield f"data: {json.dumps(spaced_word)}\n\n"
-                                await asyncio.sleep(0.02)
-                        else:
-                            yield f"data: {json.dumps(text_chunk)}\n\n"
-                            await asyncio.sleep(0.01)
+                            if len(text_chunk) > 30:
+                                words = text_chunk.split(" ")
+                                for i, word in enumerate(words):
+                                    spaced_word = word + (" " if i < len(words) - 1 else "")
+                                    yield f"data: {json.dumps(spaced_word)}\n\n"
+                                    await asyncio.sleep(0.02)
+                            else:
+                                yield f"data: {json.dumps(text_chunk)}\n\n"
+                                await asyncio.sleep(0.01)
 
     except Exception as e:
         yield f"data: [ERROR]{str(e)}\n\n"

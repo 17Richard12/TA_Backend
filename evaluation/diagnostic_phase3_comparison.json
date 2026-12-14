@@ -1,0 +1,2598 @@
+{
+  "1_Vector_RefFix": {
+    "chunk_hit_rate": "9/12",
+    "src_hit_rate": "11/12",
+    "precision_at_5": 0.3167,
+    "mrr": 0.5694,
+    "ref_only_rate_pct": 0.0,
+    "avg_latency_ms": 66.75,
+    "five_failed_fixed": "2/5",
+    "per_topic": {
+      "acute_cough_honey": {
+        "rel_ranks": [
+          1
+        ],
+        "src_ok": true,
+        "latency_ms": 116.93,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "72.pdf_page_12_para_0",
+            "source": "72.pdf",
+            "page": 13,
+            "v_rank": 4,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Summar y of the e videnc e Self-care Honey • Hone y significant ly reduced t he fr equency and se verity of cough at 1 day follow-up compar ed wit h placebo, no"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "73.pdf_page_1_para_0",
+            "source": "73.pdf",
+            "page": 2,
+            "v_rank": 2,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Summary of Recommendations and Suggestions 1. In adult patients with chronic cough, we suggest that the cough be managed according to a published management gui"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "72.pdf_page_8_para_4",
+            "source": "72.pdf",
+            "page": 9,
+            "v_rank": 6,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "1.2.2 Be awar e that limit ed evidence suggest s that antihistamines, decongestant s and codeine-containing cough medicines do not help cough sympt oms. See t h"
+          }
+        ]
+      },
+      "nocturnal_cough_reflux": {
+        "rel_ranks": [
+          1,
+          2,
+          3
+        ],
+        "src_ok": true,
+        "latency_ms": 68.28,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "73.pdf_page_11_para_2",
+            "source": "73.pdf",
+            "page": 12,
+            "v_rank": 4,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Remarks: (1) While it is expected that GI symptoms will respond within 4-8 weeks, the literature suggests that improvement in cough may take up to 3 months.1(2)"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "73.pdf_page_9_para_3",
+            "source": "73.pdf",
+            "page": 10,
+            "v_rank": 20,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Smith et al 36/2013 Cough secondary to HARQ score >13 (airway re ﬂux), BMI>25None stated Re ﬂux diet (n ¼15) Energy prescription diet (n ¼18) No mention if anti"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "73.pdf_page_1_para_2",
+            "source": "73.pdf",
+            "page": 2,
+            "v_rank": 2,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "2. In adult patients with chronic cough suspected to be due to re ﬂux-cough syndrome, we recommend that treatment include (1) diet modi ﬁcation to promote weigh"
+          }
+        ]
+      },
+      "smoking_mucociliary": {
+        "rel_ranks": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 64.28,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "11.pdf_page_0_para_0",
+            "source": "11.pdf",
+            "page": 1,
+            "v_rank": 3,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "The effects of smoking and smoking cessation on nasal mucociliary clearance, mucus properties and inﬂammation Daniela Mitiyo Odagiri Utiyama,I,IICarolina Tieko "
+          },
+          {
+            "rank": 2,
+            "chunk_id": "11.pdf_page_0_para_2",
+            "source": "11.pdf",
+            "page": 1,
+            "v_rank": 9,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "RESULTS: Smokers and quitters showed similar demographic characteristics and morbidities. At baseline, all subjects showed impaired nasal mucociliary clearance "
+          },
+          {
+            "rank": 3,
+            "chunk_id": "11.pdf_page_0_para_1",
+            "source": "11.pdf",
+            "page": 1,
+            "v_rank": 15,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "IIFaculdade de Medicina da Universidade de Sa ˜o Paulo, Departamento de Patologia, LIM-5, Sa ˜o Paulo/SP, Brazil.IIIUniversidade Nove de Julho, Departamento de "
+          }
+        ]
+      },
+      "airway_clearance_huff": {
+        "rel_ranks": [
+          3
+        ],
+        "src_ok": true,
+        "latency_ms": 71.96,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "74.pdf_page_45_para_3",
+            "source": "74.pdf",
+            "page": 46,
+            "v_rank": 2,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Intervention: same as control + Flutter (in upright sitting). Dose: 5 minutes of calm, prolonged exhalations through Flutter (horizontal alignment) followed by "
+          },
+          {
+            "rank": 2,
+            "chunk_id": "74.pdf_page_3_para_3",
+            "source": "74.pdf",
+            "page": 4,
+            "v_rank": 1,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "A B S T R A C T Background Cough and sputum production are common in chronic obstructive pulmonary disease (COPD) and are associated with adverse clinical outco"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "78.pdf_page_50_para_1",
+            "source": "78.pdf",
+            "page": 51,
+            "v_rank": 35,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Water can help thin your mucus and make it easier to cough up. Another way to drain extra mucus is by using airway clearance techniques. Talk to your healthcare"
+          }
+        ]
+      },
+      "tb_screening_sputum": {
+        "rel_ranks": [
+          2,
+          3
+        ],
+        "src_ok": true,
+        "latency_ms": 59.13,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "76.pdf_page_15_para_0",
+            "source": "76.pdf",
+            "page": 16,
+            "v_rank": 5,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "WHO consolidated guidelines on tuberculosis: systematic screening for tuberculosis disease416 Among individuals younger than 15 years who are close contacts of "
+          },
+          {
+            "rank": 2,
+            "chunk_id": "57.pdf_page_5_para_4",
+            "source": "57.pdf",
+            "page": 6,
+            "v_rank": 1,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Prior tuberculosis history 22 (27.8) 14 (25.5) 8 (33.3) 0.472 Initial symptoms Cough 45 (57.0) 30 (54.5) 15 (62.5) 0.511 Dyspnea 15 (19.0) 11 (20.0) 4 (16.7) 1."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "23.pdf_page_3_para_1",
+            "source": "23.pdf",
+            "page": 4,
+            "v_rank": 24,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "For the acute cough management algorithm to accurately re ﬂect the guidelines on coughdue to tuberculosis that is in preparation and cough in the immunocompromi"
+          }
+        ]
+      },
+      "craving_four_ds": {
+        "rel_ranks": [
+          1
+        ],
+        "src_ok": true,
+        "latency_ms": 60.5,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "75.pdf_page_39_para_3",
+            "source": "75.pdf",
+            "page": 40,
+            "v_rank": 1,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Deep breathing: \u0007 Breathe deeply. Think positively. Repeat motivating statements such as “I am strong; \u0007 I can get through this without using tobacco” in your m"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "75.pdf_page_35_para_3",
+            "source": "75.pdf",
+            "page": 36,
+            "v_rank": 3,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Avoid alcohol/soft drinks. It increases the urge to smoke/ \u0007 chew.Drink plenty of cold water, fresh juices, \u0007 lassi, etc. as substitutes.Don’t skip food. Eat sm"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "75.pdf_page_42_para_0",
+            "source": "75.pdf",
+            "page": 43,
+            "v_rank": 14,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "36 Chapter 2: How we can help users quitHaving a drink: It is quite usual for smoking and drinking to co-exist. As a smoker, you may feel a strong urge to smoke"
+          }
+        ]
+      },
+      "pursed_lip_breathing": {
+        "rel_ranks": [
+          2,
+          4
+        ],
+        "src_ok": true,
+        "latency_ms": 57.38,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "71.pdf_page_167_para_2",
+            "source": "71.pdf",
+            "page": 168,
+            "v_rank": 8,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "4. Self -Management Skills Integration Breathing Control Techniques ☐ Patient understands breathing control strategies ☐ Patient demonstrates appropriate techni"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "78.pdf_page_9_para_4",
+            "source": "78.pdf",
+            "page": 10,
+            "v_rank": 4,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "• Br eathe out, or exhale, the air in your lungs through your mouth slowly and through pursed lips. Try to breathe out longer than you inhale. You may find it h"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "78.pdf_page_51_para_0",
+            "source": "78.pdf",
+            "page": 52,
+            "v_rank": 25,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Chapter 7 : Airway Clearance Techniques52Postural Drainage Postural drainage is a technique in which you change your body position to help drain mucus from your"
+          }
+        ]
+      },
+      "diaphragmatic_breathing": {
+        "rel_ranks": [
+          1,
+          2
+        ],
+        "src_ok": true,
+        "latency_ms": 61.72,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "77.pdf_page_6_para_2",
+            "source": "77.pdf",
+            "page": 7,
+            "v_rank": 4,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Breathing retraining (or breathing exercises) Breathing retraining is a simple approach aiming to alter respiratory muscle recruitment in order to reduce dyspno"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "66.pdf_page_1_para_1",
+            "source": "66.pdf",
+            "page": 2,
+            "v_rank": 26,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Breathing exercise (BE) has been an essential part of a comprehensive pulmonary rehabilitation program, for COPD patients. Many types of BE such as slow and dee"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "66.pdf_page_5_para_0",
+            "source": "66.pdf",
+            "page": 6,
+            "v_rank": 29,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Continued StudyPublication yearSample size (N)Severity of COPDType of breathing exerciseDuration Comparison Outcome measures van Gestel et al. [29]2012 40 Sever"
+          }
+        ]
+      },
+      "aerobic_exercise_talk_test": {
+        "rel_ranks": [],
+        "src_ok": false,
+        "latency_ms": 61.44,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "77.pdf_page_1_para_6",
+            "source": "77.pdf",
+            "page": 2,
+            "v_rank": 3,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "At the beginning and the end of the test thepatient’s oxygen saturation, heart rate, perceived dyspnoeaTABLE 1 Benefits and evidence levels of pulmonary rehabil"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "77.pdf_page_2_para_4",
+            "source": "77.pdf",
+            "page": 3,
+            "v_rank": 16,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Devices such as an isokinetic dynamometer, a special chair using a strain gauge fixed at the ankle, or hand-held dynamometers canbe used to determine muscle str"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "66.pdf_page_11_para_0",
+            "source": "66.pdf",
+            "page": 12,
+            "v_rank": 1,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Nutsupa Ubolnuar, et al.520 www.e-arm.orging group, patients performed light exercise training to become familiar with use of breathing during activities of dai"
+          }
+        ]
+      },
+      "mi_first_aid": {
+        "rel_ranks": [],
+        "src_ok": true,
+        "latency_ms": 63.1,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "7.pdf_page_84_para_0",
+            "source": "7.pdf",
+            "page": 85,
+            "v_rank": 13,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Table 10 ‘What to do’ and ‘What not to do’ Recommendations Classa Levelb Recommendations for history taking, risk factor assessment, and resting electrocardiogr"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "7.pdf_page_21_para_7",
+            "source": "7.pdf",
+            "page": 22,
+            "v_rank": 5,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "I C Symptoms like chest pain triggered by emotional stress; dyspnoea or dizziness on exertion; pain in the arms, jaw, neck, or upper back; or fatigue should be "
+          },
+          {
+            "rank": 3,
+            "chunk_id": "71.pdf_page_140_para_2",
+            "source": "71.pdf",
+            "page": 141,
+            "v_rank": 38,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "We recommend screening with high -sensitivity troponin at COPD diagnosis and at any unexplained change in symptoms (dyspnea, chest pain, worsened exercise limit"
+          }
+        ]
+      },
+      "cardiac_arrest_cpr": {
+        "rel_ranks": [],
+        "src_ok": true,
+        "latency_ms": 57.38,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "79.pdf_page_0_para_0",
+            "source": "79.pdf",
+            "page": 1,
+            "v_rank": 1,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Keywords:Out-of-hospital cardiac arrest, Recognition of cardiac arrest, Cardiopulmonary resuscitation, Automated external deﬁbrillator, Dispatcher-assisted CPR,"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "79.pdf_page_0_para_1",
+            "source": "79.pdf",
+            "page": 1,
+            "v_rank": 7,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "The topics addressed include how to recognise cardiac arrest, alerting the emergency services, delivering chest compressions, performing rescue breaths, how to "
+          },
+          {
+            "rank": 3,
+            "chunk_id": "68.pdf_page_11_para_2",
+            "source": "68.pdf",
+            "page": 12,
+            "v_rank": 3,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "21First aid providers and other rescuers such as trained bystanders, healthcare professionalsand those with a duty to respond, should initiate CPR for presumedc"
+          }
+        ]
+      },
+      "hemoptysis_emergency": {
+        "rel_ranks": [
+          1,
+          3,
+          4
+        ],
+        "src_ok": true,
+        "latency_ms": 58.85,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "53.pdf_page_1_para_0",
+            "source": "53.pdf",
+            "page": 2,
+            "v_rank": 3,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "February 2022 ◆ Volume 105, Number 2 www.aafp.org/afp American Family Physician 145 HEMOPTYSISInitial Evaluation Massive hemoptysis, previously defined as a spe"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "53.pdf_page_0_para_0",
+            "source": "53.pdf",
+            "page": 1,
+            "v_rank": 4,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "144 American Family Physician www.aafp.org/afp Volume 105, Number 2 ◆ February 2022Hemoptysis is the expectoration of blood from the lower respiratory tract (ai"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "53.pdf_page_5_para_1",
+            "source": "53.pdf",
+            "page": 6,
+            "v_rank": 2,
+            "b_rank": null,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Patients with massive hemoptysis, hemody - namic instability, or airway compromise should be managed in an ICU with access to radio - logic, endovascular, bronc"
+          }
+        ]
+      }
+    }
+  },
+  "2_BM25_Only": {
+    "chunk_hit_rate": "9/12",
+    "src_hit_rate": "11/12",
+    "precision_at_5": 0.3167,
+    "mrr": 0.5139,
+    "ref_only_rate_pct": 0.0,
+    "avg_latency_ms": 13.23,
+    "five_failed_fixed": "2/5",
+    "per_topic": {
+      "acute_cough_honey": {
+        "rel_ranks": [
+          3
+        ],
+        "src_ok": true,
+        "latency_ms": 17.23,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "72.pdf_page_11_para_2",
+            "source": "72.pdf",
+            "page": 12,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Acute br onchi tis Acut e bronchitis is a lo wer respirat ory tract inf ection wit h temporar y inflammation of t he airways (the trachea and major br onchi ) t"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "72.pdf_page_8_para_0",
+            "source": "72.pdf",
+            "page": 9,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "• previous antibiotic use, which ma y have led t o resistant bact eria. See t he evidence and committ ee discussion on bronchodilat ors, corticost eroids, mucol"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "72.pdf_page_12_para_0",
+            "source": "72.pdf",
+            "page": 13,
+            "v_rank": null,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Summar y of the e videnc e Self-care Honey • Hone y significant ly reduced t he fr equency and se verity of cough at 1 day follow-up compar ed wit h placebo, no"
+          }
+        ]
+      },
+      "nocturnal_cough_reflux": {
+        "rel_ranks": [
+          3,
+          4,
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 12.73,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "24.pdf_page_3_para_2",
+            "source": "24.pdf",
+            "page": 4,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "– Tests for upper airway cough syndrome (UACS), cough variant asthma (CVA), and gastroesophageal reflux disease (GERD)."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "24.pdf_page_4_para_10",
+            "source": "24.pdf",
+            "page": 5,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "– In patients with suspected chronic cough due to symptomatic gastroesophageal reflux, proton pump inhibitors are recommended to improve the cough (evidence, lo"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "73.pdf_page_11_para_2",
+            "source": "73.pdf",
+            "page": 12,
+            "v_rank": null,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Remarks: (1) While it is expected that GI symptoms will respond within 4-8 weeks, the literature suggests that improvement in cough may take up to 3 months.1(2)"
+          }
+        ]
+      },
+      "smoking_mucociliary": {
+        "rel_ranks": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 12.55,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "11.pdf_page_0_para_2",
+            "source": "11.pdf",
+            "page": 1,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "RESULTS: Smokers and quitters showed similar demographic characteristics and morbidities. At baseline, all subjects showed impaired nasal mucociliary clearance "
+          },
+          {
+            "rank": 2,
+            "chunk_id": "8.pdf_page_8_para_4",
+            "source": "8.pdf",
+            "page": 9,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Airway surface fluid height has been proposed to range from 6 to 7 mm [43–47]. Based on theoretical models of the effect of smoking on mucociliary clearance, th"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "8.pdf_page_0_para_2",
+            "source": "8.pdf",
+            "page": 1,
+            "v_rank": null,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Conclusions/Significance: Models predict that a reduction in cilia length would reduce mucociliary clearance, suggesting that smoking-associated shorter airway "
+          }
+        ]
+      },
+      "airway_clearance_huff": {
+        "rel_ranks": [
+          1,
+          3
+        ],
+        "src_ok": true,
+        "latency_ms": 10.63,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "78.pdf_page_50_para_1",
+            "source": "78.pdf",
+            "page": 51,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Water can help thin your mucus and make it easier to cough up. Another way to drain extra mucus is by using airway clearance techniques. Talk to your healthcare"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "78.pdf_page_50_para_0",
+            "source": "78.pdf",
+            "page": 51,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "51Chapter 7: Airway Clearance Techniques If you have a productive cough or are coughing up phlegm or mucus, it is important to clear the mucus out of your lungs"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "78.pdf_page_51_para_0",
+            "source": "78.pdf",
+            "page": 52,
+            "v_rank": null,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Chapter 7 : Airway Clearance Techniques52Postural Drainage Postural drainage is a technique in which you change your body position to help drain mucus from your"
+          }
+        ]
+      },
+      "tb_screening_sputum": {
+        "rel_ranks": [
+          2
+        ],
+        "src_ok": true,
+        "latency_ms": 13.04,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "76.pdf_page_61_para_3",
+            "source": "76.pdf",
+            "page": 62,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Systematic screening for active TB should be considered in people with an untreated fibrotic chest X-ray lesion ( conditional recommendation, very low-quality e"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "76.pdf_page_10_para_1",
+            "source": "76.pdf",
+            "page": 11,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Active (tuberculosis) case-finding (ACF) : Provider-initiated screening and testing in communities by mobile teams, often using mobile X-ray and rapid molecular"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "24.pdf_page_5_para_17",
+            "source": "24.pdf",
+            "page": 6,
+            "v_rank": null,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "2) Summary – Chronic cough is a common symptom of ILD57. – ILD should be included in the differential diagnosis of a chronic cough since chest X-ray can be norm"
+          }
+        ]
+      },
+      "craving_four_ds": {
+        "rel_ranks": [
+          1
+        ],
+        "src_ok": true,
+        "latency_ms": 13.58,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "75.pdf_page_39_para_3",
+            "source": "75.pdf",
+            "page": 40,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Deep breathing: \u0007 Breathe deeply. Think positively. Repeat motivating statements such as “I am strong; \u0007 I can get through this without using tobacco” in your m"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "75.pdf_page_35_para_3",
+            "source": "75.pdf",
+            "page": 36,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Avoid alcohol/soft drinks. It increases the urge to smoke/ \u0007 chew.Drink plenty of cold water, fresh juices, \u0007 lassi, etc. as substitutes.Don’t skip food. Eat sm"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "75.pdf_page_39_para_2",
+            "source": "75.pdf",
+            "page": 40,
+            "v_rank": null,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Drink water: \u0007 Sip the water slowly and hold it in your mouth a little while. Or use other oral substitutes: carrots, apples, chewing gum, all may help to stop "
+          }
+        ]
+      },
+      "pursed_lip_breathing": {
+        "rel_ranks": [],
+        "src_ok": true,
+        "latency_ms": 11.69,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "78.pdf_page_17_para_2",
+            "source": "78.pdf",
+            "page": 18,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "How-to-videos and step-by-step downloadable instructions for medication delivery devices include: ⚪Inhaler with spacer or valve holding chamber ⚪Inhaler without"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "71.pdf_page_167_para_2",
+            "source": "71.pdf",
+            "page": 168,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "4. Self -Management Skills Integration Breathing Control Techniques ☐ Patient understands breathing control strategies ☐ Patient demonstrates appropriate techni"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "78.pdf_page_42_para_5",
+            "source": "78.pdf",
+            "page": 43,
+            "v_rank": null,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "• Pur sed lip breathing - Use pursed lip breathing exercises throughout your daily activities and if you are getting short of breath."
+          }
+        ]
+      },
+      "diaphragmatic_breathing": {
+        "rel_ranks": [
+          2,
+          4,
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 10.27,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "71.pdf_page_167_para_2",
+            "source": "71.pdf",
+            "page": 168,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "4. Self -Management Skills Integration Breathing Control Techniques ☐ Patient understands breathing control strategies ☐ Patient demonstrates appropriate techni"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "77.pdf_page_6_para_2",
+            "source": "77.pdf",
+            "page": 7,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Breathing retraining (or breathing exercises) Breathing retraining is a simple approach aiming to alter respiratory muscle recruitment in order to reduce dyspno"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "74.pdf_page_52_para_4",
+            "source": "74.pdf",
+            "page": 53,
+            "v_rank": null,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Intervention 2: 6 positions of postural drainage (4 in a 15° head-down tilt position, 2 upright) with diaphragmatic breathing, thoracic expansion exercises, dia"
+          }
+        ]
+      },
+      "aerobic_exercise_talk_test": {
+        "rel_ranks": [
+          1
+        ],
+        "src_ok": false,
+        "latency_ms": 13.97,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "7.pdf_page_42_para_3",
+            "source": "7.pdf",
+            "page": 43,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "For aerobic training (walking, jogging, cycling, swimming, etc.), an exercise frequency of at least 3 days/week, preferably 6–7 days/week, at moderate or modera"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "71.pdf_page_188_para_5",
+            "source": "71.pdf",
+            "page": 189,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Broad consensus exist on the frequency of exercise ( three times per week, with two supervised sessions) . Where possible, lower limb endurance exercise trainin"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "7.pdf_page_42_para_2",
+            "source": "7.pdf",
+            "page": 43,
+            "v_rank": null,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Exercise training should be individually prescribed according to the FITT (frequency, intensity, time, type) model for aerobic and resistance training.484"
+          }
+        ]
+      },
+      "mi_first_aid": {
+        "rel_ranks": [],
+        "src_ok": true,
+        "latency_ms": 15.61,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "7.pdf_page_21_para_7",
+            "source": "7.pdf",
+            "page": 22,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "I C Symptoms like chest pain triggered by emotional stress; dyspnoea or dizziness on exertion; pain in the arms, jaw, neck, or upper back; or fatigue should be "
+          },
+          {
+            "rank": 2,
+            "chunk_id": "68.pdf_page_17_para_8",
+            "source": "68.pdf",
+            "page": 18,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Chest pain Chest pain is the most common symptom of an acute coronary syndrome also known as a ‘heart attack’.83 The pain is often described as pressure in the "
+          },
+          {
+            "rank": 3,
+            "chunk_id": "7.pdf_page_84_para_0",
+            "source": "7.pdf",
+            "page": 85,
+            "v_rank": null,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Table 10 ‘What to do’ and ‘What not to do’ Recommendations Classa Levelb Recommendations for history taking, risk factor assessment, and resting electrocardiogr"
+          }
+        ]
+      },
+      "cardiac_arrest_cpr": {
+        "rel_ranks": [],
+        "src_ok": true,
+        "latency_ms": 14.97,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "79.pdf_page_0_para_0",
+            "source": "79.pdf",
+            "page": 1,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Keywords:Out-of-hospital cardiac arrest, Recognition of cardiac arrest, Cardiopulmonary resuscitation, Automated external deﬁbrillator, Dispatcher-assisted CPR,"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "79.pdf_page_0_para_1",
+            "source": "79.pdf",
+            "page": 1,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "The topics addressed include how to recognise cardiac arrest, alerting the emergency services, delivering chest compressions, performing rescue breaths, how to "
+          },
+          {
+            "rank": 3,
+            "chunk_id": "68.pdf_page_11_para_2",
+            "source": "68.pdf",
+            "page": 12,
+            "v_rank": null,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "21First aid providers and other rescuers such as trained bystanders, healthcare professionalsand those with a duty to respond, should initiate CPR for presumedc"
+          }
+        ]
+      },
+      "hemoptysis_emergency": {
+        "rel_ranks": [
+          2,
+          4
+        ],
+        "src_ok": true,
+        "latency_ms": 12.49,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "53.pdf_page_0_para_0",
+            "source": "53.pdf",
+            "page": 1,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "144 American Family Physician www.aafp.org/afp Volume 105, Number 2 ◆ February 2022Hemoptysis is the expectoration of blood from the lower respiratory tract (ai"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "53.pdf_page_1_para_0",
+            "source": "53.pdf",
+            "page": 2,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "February 2022 ◆ Volume 105, Number 2 www.aafp.org/afp American Family Physician 145 HEMOPTYSISInitial Evaluation Massive hemoptysis, previously defined as a spe"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "68.pdf_page_4_para_3",
+            "source": "68.pdf",
+            "page": 5,
+            "v_rank": null,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Responsiveness Gently stimulate the person. Ask loudly “Are you ok?” Are there any signs of life-threatening bleeding? Stop the bleeding with direct manual pres"
+          }
+        ]
+      }
+    }
+  },
+  "3_Hybrid_RRF": {
+    "chunk_hit_rate": "8/12",
+    "src_hit_rate": "11/12",
+    "precision_at_5": 0.2833,
+    "mrr": 0.5028,
+    "ref_only_rate_pct": 0.0,
+    "avg_latency_ms": 73.96,
+    "five_failed_fixed": "2/5",
+    "per_topic": {
+      "acute_cough_honey": {
+        "rel_ranks": [
+          1
+        ],
+        "src_ok": true,
+        "latency_ms": 86.16,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "72.pdf_page_12_para_0",
+            "source": "72.pdf",
+            "page": 13,
+            "v_rank": 4,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Summar y of the e videnc e Self-care Honey • Hone y significant ly reduced t he fr equency and se verity of cough at 1 day follow-up compar ed wit h placebo, no"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "73.pdf_page_1_para_0",
+            "source": "73.pdf",
+            "page": 2,
+            "v_rank": 2,
+            "b_rank": 6,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Summary of Recommendations and Suggestions 1. In adult patients with chronic cough, we suggest that the cough be managed according to a published management gui"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "72.pdf_page_8_para_4",
+            "source": "72.pdf",
+            "page": 9,
+            "v_rank": 6,
+            "b_rank": 4,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "1.2.2 Be awar e that limit ed evidence suggest s that antihistamines, decongestant s and codeine-containing cough medicines do not help cough sympt oms. See t h"
+          }
+        ]
+      },
+      "nocturnal_cough_reflux": {
+        "rel_ranks": [
+          1,
+          2
+        ],
+        "src_ok": true,
+        "latency_ms": 77.88,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "73.pdf_page_1_para_2",
+            "source": "73.pdf",
+            "page": 2,
+            "v_rank": 2,
+            "b_rank": 4,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "2. In adult patients with chronic cough suspected to be due to re ﬂux-cough syndrome, we recommend that treatment include (1) diet modi ﬁcation to promote weigh"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "73.pdf_page_11_para_2",
+            "source": "73.pdf",
+            "page": 12,
+            "v_rank": 4,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Remarks: (1) While it is expected that GI symptoms will respond within 4-8 weeks, the literature suggests that improvement in cough may take up to 3 months.1(2)"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "73.pdf_page_1_para_0",
+            "source": "73.pdf",
+            "page": 2,
+            "v_rank": 3,
+            "b_rank": 8,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Summary of Recommendations and Suggestions 1. In adult patients with chronic cough, we suggest that the cough be managed according to a published management gui"
+          }
+        ]
+      },
+      "smoking_mucociliary": {
+        "rel_ranks": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 73.25,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "8.pdf_page_0_para_2",
+            "source": "8.pdf",
+            "page": 1,
+            "v_rank": 1,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Conclusions/Significance: Models predict that a reduction in cilia length would reduce mucociliary clearance, suggesting that smoking-associated shorter airway "
+          },
+          {
+            "rank": 2,
+            "chunk_id": "8.pdf_page_6_para_0",
+            "source": "8.pdf",
+            "page": 7,
+            "v_rank": 4,
+            "b_rank": 4,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "present study documents a new concept to help explain decreased mucociliary cleara nce, that smoking is associated with an average shortening of air way epithel"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "11.pdf_page_0_para_2",
+            "source": "11.pdf",
+            "page": 1,
+            "v_rank": 9,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "RESULTS: Smokers and quitters showed similar demographic characteristics and morbidities. At baseline, all subjects showed impaired nasal mucociliary clearance "
+          }
+        ]
+      },
+      "airway_clearance_huff": {
+        "rel_ranks": [],
+        "src_ok": true,
+        "latency_ms": 67.11,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "74.pdf_page_45_para_3",
+            "source": "74.pdf",
+            "page": 46,
+            "v_rank": 2,
+            "b_rank": 5,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Intervention: same as control + Flutter (in upright sitting). Dose: 5 minutes of calm, prolonged exhalations through Flutter (horizontal alignment) followed by "
+          },
+          {
+            "rank": 2,
+            "chunk_id": "74.pdf_page_3_para_3",
+            "source": "74.pdf",
+            "page": 4,
+            "v_rank": 1,
+            "b_rank": 7,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "A B S T R A C T Background Cough and sputum production are common in chronic obstructive pulmonary disease (COPD) and are associated with adverse clinical outco"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "74.pdf_page_7_para_10",
+            "source": "74.pdf",
+            "page": 8,
+            "v_rank": 3,
+            "b_rank": 6,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Types of interventions Intervention We considered any techniques applied with the primary purpose of clearing sputum from the airways. This included but was not"
+          }
+        ]
+      },
+      "tb_screening_sputum": {
+        "rel_ranks": [
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 71.71,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "76.pdf_page_15_para_0",
+            "source": "76.pdf",
+            "page": 16,
+            "v_rank": 5,
+            "b_rank": 23,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "WHO consolidated guidelines on tuberculosis: systematic screening for tuberculosis disease416 Among individuals younger than 15 years who are close contacts of "
+          },
+          {
+            "rank": 2,
+            "chunk_id": "78.pdf_page_7_para_6",
+            "source": "78.pdf",
+            "page": 8,
+            "v_rank": 22,
+            "b_rank": 13,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "• Chest X-ray is an imaging test that can show visual changes to your lungs. • CT scan i s an imaging test that can show signs of emphysema or chronic bronchiti"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "76.pdf_page_10_para_6",
+            "source": "76.pdf",
+            "page": 11,
+            "v_rank": 19,
+            "b_rank": 20,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Screening test, examination or procedure for tuberculosis disease : A test, examination, or other procedure used to distinguish people with a high likelihood of"
+          }
+        ]
+      },
+      "craving_four_ds": {
+        "rel_ranks": [
+          1
+        ],
+        "src_ok": true,
+        "latency_ms": 75.06,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "75.pdf_page_39_para_3",
+            "source": "75.pdf",
+            "page": 40,
+            "v_rank": 1,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Deep breathing: \u0007 Breathe deeply. Think positively. Repeat motivating statements such as “I am strong; \u0007 I can get through this without using tobacco” in your m"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "75.pdf_page_35_para_3",
+            "source": "75.pdf",
+            "page": 36,
+            "v_rank": 3,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Avoid alcohol/soft drinks. It increases the urge to smoke/ \u0007 chew.Drink plenty of cold water, fresh juices, \u0007 lassi, etc. as substitutes.Don’t skip food. Eat sm"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "75.pdf_page_42_para_0",
+            "source": "75.pdf",
+            "page": 43,
+            "v_rank": 14,
+            "b_rank": 5,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "36 Chapter 2: How we can help users quitHaving a drink: It is quite usual for smoking and drinking to co-exist. As a smoker, you may feel a strong urge to smoke"
+          }
+        ]
+      },
+      "pursed_lip_breathing": {
+        "rel_ranks": [
+          3,
+          4
+        ],
+        "src_ok": true,
+        "latency_ms": 68.39,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "78.pdf_page_42_para_5",
+            "source": "78.pdf",
+            "page": 43,
+            "v_rank": 2,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "• Pur sed lip breathing - Use pursed lip breathing exercises throughout your daily activities and if you are getting short of breath."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "71.pdf_page_167_para_2",
+            "source": "71.pdf",
+            "page": 168,
+            "v_rank": 8,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "4. Self -Management Skills Integration Breathing Control Techniques ☐ Patient understands breathing control strategies ☐ Patient demonstrates appropriate techni"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "78.pdf_page_9_para_0",
+            "source": "78.pdf",
+            "page": 10,
+            "v_rank": 6,
+            "b_rank": 6,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Chapter 1: COPD Basics and Breathing Exercises10Breathing Exercises A helpful way to manage shortness of breath is to learn and practice breathing exercises. Th"
+          }
+        ]
+      },
+      "diaphragmatic_breathing": {
+        "rel_ranks": [
+          1
+        ],
+        "src_ok": true,
+        "latency_ms": 73.08,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "77.pdf_page_6_para_2",
+            "source": "77.pdf",
+            "page": 7,
+            "v_rank": 4,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Breathing retraining (or breathing exercises) Breathing retraining is a simple approach aiming to alter respiratory muscle recruitment in order to reduce dyspno"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "78.pdf_page_9_para_1",
+            "source": "78.pdf",
+            "page": 10,
+            "v_rank": 3,
+            "b_rank": 8,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Let’s practice this breathing exercise: • Si t down in a chair and relax your neck and shoulder muscles."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "71.pdf_page_167_para_2",
+            "source": "71.pdf",
+            "page": 168,
+            "v_rank": 17,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "4. Self -Management Skills Integration Breathing Control Techniques ☐ Patient understands breathing control strategies ☐ Patient demonstrates appropriate techni"
+          }
+        ]
+      },
+      "aerobic_exercise_talk_test": {
+        "rel_ranks": [],
+        "src_ok": false,
+        "latency_ms": 75.25,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "66.pdf_page_11_para_0",
+            "source": "66.pdf",
+            "page": 12,
+            "v_rank": 1,
+            "b_rank": 15,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Nutsupa Ubolnuar, et al.520 www.e-arm.orging group, patients performed light exercise training to become familiar with use of breathing during activities of dai"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "77.pdf_page_2_para_4",
+            "source": "77.pdf",
+            "page": 3,
+            "v_rank": 16,
+            "b_rank": 4,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Devices such as an isokinetic dynamometer, a special chair using a strain gauge fixed at the ankle, or hand-held dynamometers canbe used to determine muscle str"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "77.pdf_page_0_para_0",
+            "source": "77.pdf",
+            "page": 1,
+            "v_rank": 4,
+            "b_rank": 16,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "SERIES ‘‘THEMATIC REVIEW SERIES ON PULMONARY REHABILITATION’’Edited by M.A. Spruit and E.M. CliniNumber 1 in this Series Practical recommendations for exercise "
+          }
+        ]
+      },
+      "mi_first_aid": {
+        "rel_ranks": [],
+        "src_ok": true,
+        "latency_ms": 77.89,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "68.pdf_page_17_para_8",
+            "source": "68.pdf",
+            "page": 18,
+            "v_rank": 1,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Chest pain Chest pain is the most common symptom of an acute coronary syndrome also known as a ‘heart attack’.83 The pain is often described as pressure in the "
+          },
+          {
+            "rank": 2,
+            "chunk_id": "7.pdf_page_21_para_7",
+            "source": "7.pdf",
+            "page": 22,
+            "v_rank": 5,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "I C Symptoms like chest pain triggered by emotional stress; dyspnoea or dizziness on exertion; pain in the arms, jaw, neck, or upper back; or fatigue should be "
+          },
+          {
+            "rank": 3,
+            "chunk_id": "7.pdf_page_26_para_6",
+            "source": "7.pdf",
+            "page": 27,
+            "v_rank": 3,
+            "b_rank": 7,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "•suspected aortic, non-coronary cardiac, or other thoracic causes of chest pain. IIa C ©ESC2024 aClass of recommendation. bLevel of evidence. Recommendation Tab"
+          }
+        ]
+      },
+      "cardiac_arrest_cpr": {
+        "rel_ranks": [],
+        "src_ok": true,
+        "latency_ms": 70.66,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "79.pdf_page_0_para_0",
+            "source": "79.pdf",
+            "page": 1,
+            "v_rank": 1,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Keywords:Out-of-hospital cardiac arrest, Recognition of cardiac arrest, Cardiopulmonary resuscitation, Automated external deﬁbrillator, Dispatcher-assisted CPR,"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "68.pdf_page_11_para_2",
+            "source": "68.pdf",
+            "page": 12,
+            "v_rank": 3,
+            "b_rank": 3,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "21First aid providers and other rescuers such as trained bystanders, healthcare professionalsand those with a duty to respond, should initiate CPR for presumedc"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "79.pdf_page_12_para_5",
+            "source": "79.pdf",
+            "page": 13,
+            "v_rank": 4,
+            "b_rank": 4,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "High quality chest compressions Chest compressions are a critical component of effective CPR, serving as the most accessible means of maintaining cerebral and o"
+          }
+        ]
+      },
+      "hemoptysis_emergency": {
+        "rel_ranks": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 71.12,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "53.pdf_page_0_para_0",
+            "source": "53.pdf",
+            "page": 1,
+            "v_rank": 4,
+            "b_rank": 1,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "144 American Family Physician www.aafp.org/afp Volume 105, Number 2 ◆ February 2022Hemoptysis is the expectoration of blood from the lower respiratory tract (ai"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "53.pdf_page_1_para_0",
+            "source": "53.pdf",
+            "page": 2,
+            "v_rank": 3,
+            "b_rank": 2,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "February 2022 ◆ Volume 105, Number 2 www.aafp.org/afp American Family Physician 145 HEMOPTYSISInitial Evaluation Massive hemoptysis, previously defined as a spe"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "53.pdf_page_0_para_6",
+            "source": "53.pdf",
+            "page": 1,
+            "v_rank": 9,
+            "b_rank": 4,
+            "ce": null,
+            "reason": "top_relevance",
+            "snippet": "Author disclosure: No relevant financial affiliations.Hemoptysis is the expectoration of blood from the lower respiratory tract, usually from bronchial arteries"
+          }
+        ]
+      }
+    }
+  },
+  "4_Hybrid_CE": {
+    "chunk_hit_rate": "10/12",
+    "src_hit_rate": "10/12",
+    "precision_at_5": 0.3333,
+    "mrr": 0.6319,
+    "ref_only_rate_pct": 0.0,
+    "avg_latency_ms": 197.8,
+    "five_failed_fixed": "3/5",
+    "per_topic": {
+      "acute_cough_honey": {
+        "rel_ranks": [
+          1
+        ],
+        "src_ok": true,
+        "latency_ms": 331.64,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "72.pdf_page_12_para_0",
+            "source": "72.pdf",
+            "page": 13,
+            "v_rank": 4,
+            "b_rank": 3,
+            "ce": 0.470282,
+            "reason": "top_relevance",
+            "snippet": "Summar y of the e videnc e Self-care Honey • Hone y significant ly reduced t he fr equency and se verity of cough at 1 day follow-up compar ed wit h placebo, no"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "72.pdf_page_11_para_2",
+            "source": "72.pdf",
+            "page": 12,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": 0.18239,
+            "reason": "top_relevance",
+            "snippet": "Acute br onchi tis Acut e bronchitis is a lo wer respirat ory tract inf ection wit h temporar y inflammation of t he airways (the trachea and major br onchi ) t"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "24.pdf_page_2_para_1",
+            "source": "24.pdf",
+            "page": 3,
+            "v_rank": 5,
+            "b_rank": 7,
+            "ce": 0.080702,
+            "reason": "top_relevance",
+            "snippet": "– In patients with acute cough without any warning signs (Table 1), symptomatic therapy is first administered before any investigations."
+          }
+        ]
+      },
+      "nocturnal_cough_reflux": {
+        "rel_ranks": [
+          1,
+          2,
+          4
+        ],
+        "src_ok": true,
+        "latency_ms": 173.16,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "24.pdf_page_4_para_11",
+            "source": "24.pdf",
+            "page": 5,
+            "v_rank": 1,
+            "b_rank": 28,
+            "ce": 0.478217,
+            "reason": "top_relevance",
+            "snippet": "2) Summary – In patients with suspected chronic cough due to a refluxcough syndrome, we recommend the following treatment: (1) diet modification to promote weig"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "73.pdf_page_11_para_2",
+            "source": "73.pdf",
+            "page": 12,
+            "v_rank": 4,
+            "b_rank": 3,
+            "ce": 0.313737,
+            "reason": "top_relevance",
+            "snippet": "Remarks: (1) While it is expected that GI symptoms will respond within 4-8 weeks, the literature suggests that improvement in cough may take up to 3 months.1(2)"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "47.pdf_page_1_para_3",
+            "source": "47.pdf",
+            "page": 2,
+            "v_rank": null,
+            "b_rank": 6,
+            "ce": 0.059812,
+            "reason": "top_relevance",
+            "snippet": "Postural or nocturnal sensations of dyspnea indicating upper airway inflammation may result from chronic sinus - itis or gastric-reflux disease.17"
+          }
+        ]
+      },
+      "smoking_mucociliary": {
+        "rel_ranks": [
+          1,
+          3,
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 185.87,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "11.pdf_page_0_para_2",
+            "source": "11.pdf",
+            "page": 1,
+            "v_rank": 9,
+            "b_rank": 1,
+            "ce": 0.99758,
+            "reason": "top_relevance",
+            "snippet": "RESULTS: Smokers and quitters showed similar demographic characteristics and morbidities. At baseline, all subjects showed impaired nasal mucociliary clearance "
+          },
+          {
+            "rank": 2,
+            "chunk_id": "11.pdf_page_0_para_0",
+            "source": "11.pdf",
+            "page": 1,
+            "v_rank": 3,
+            "b_rank": 15,
+            "ce": 0.996491,
+            "reason": "top_relevance",
+            "snippet": "The effects of smoking and smoking cessation on nasal mucociliary clearance, mucus properties and inﬂammation Daniela Mitiyo Odagiri Utiyama,I,IICarolina Tieko "
+          },
+          {
+            "rank": 3,
+            "chunk_id": "8.pdf_page_0_para_7",
+            "source": "8.pdf",
+            "page": 1,
+            "v_rank": 22,
+            "b_rank": 23,
+            "ce": 0.985837,
+            "reason": "top_relevance",
+            "snippet": "Although it is clear that smoking adversely affects mucociliary clearance, the mechanisms by which this occurs are not fullyunderstood. One critical component i"
+          }
+        ]
+      },
+      "airway_clearance_huff": {
+        "rel_ranks": [
+          1,
+          2
+        ],
+        "src_ok": true,
+        "latency_ms": 143.32,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "78.pdf_page_51_para_0",
+            "source": "78.pdf",
+            "page": 52,
+            "v_rank": 30,
+            "b_rank": 3,
+            "ce": 0.995077,
+            "reason": "top_relevance",
+            "snippet": "Chapter 7 : Airway Clearance Techniques52Postural Drainage Postural drainage is a technique in which you change your body position to help drain mucus from your"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "78.pdf_page_50_para_1",
+            "source": "78.pdf",
+            "page": 51,
+            "v_rank": 35,
+            "b_rank": 1,
+            "ce": 0.994553,
+            "reason": "top_relevance",
+            "snippet": "Water can help thin your mucus and make it easier to cough up. Another way to drain extra mucus is by using airway clearance techniques. Talk to your healthcare"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "74.pdf_page_4_para_4",
+            "source": "74.pdf",
+            "page": 5,
+            "v_rank": 31,
+            "b_rank": 8,
+            "ce": 0.989106,
+            "reason": "top_relevance",
+            "snippet": "P L A I N L A N G U A G E S U M M A R Y Airway clearance techniques for chronic obstructive pulmonary disease Chronic obstructive pulmonary disease (COPD) is an"
+          }
+        ]
+      },
+      "tb_screening_sputum": {
+        "rel_ranks": [
+          2
+        ],
+        "src_ok": true,
+        "latency_ms": 159.59,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "76.pdf_page_61_para_3",
+            "source": "76.pdf",
+            "page": 62,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": 0.980122,
+            "reason": "top_relevance",
+            "snippet": "Systematic screening for active TB should be considered in people with an untreated fibrotic chest X-ray lesion ( conditional recommendation, very low-quality e"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "76.pdf_page_9_para_0",
+            "source": "76.pdf",
+            "page": 10,
+            "v_rank": null,
+            "b_rank": 6,
+            "ce": 0.933479,
+            "reason": "top_relevance",
+            "snippet": "WHO consolidated guidelines on tuberculosis: systematic screening for tuberculosis diseaseviii Abbreviations and acronyms ART antiretroviral treatment CAD compu"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "76.pdf_page_15_para_3",
+            "source": "76.pdf",
+            "page": 16,
+            "v_rank": null,
+            "b_rank": 7,
+            "ce": 0.918209,
+            "reason": "top_relevance",
+            "snippet": "ÎComputer-aided detection (CAD) is being recommended for the first time as an alternative to human interpretation of digital chest X-ray (CXR) for screening and"
+          }
+        ]
+      },
+      "craving_four_ds": {
+        "rel_ranks": [
+          1,
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 179.73,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "75.pdf_page_39_para_3",
+            "source": "75.pdf",
+            "page": 40,
+            "v_rank": 1,
+            "b_rank": 1,
+            "ce": 0.86662,
+            "reason": "top_relevance",
+            "snippet": "Deep breathing: \u0007 Breathe deeply. Think positively. Repeat motivating statements such as “I am strong; \u0007 I can get through this without using tobacco” in your m"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "75.pdf_page_35_para_3",
+            "source": "75.pdf",
+            "page": 36,
+            "v_rank": 3,
+            "b_rank": 2,
+            "ce": 0.109696,
+            "reason": "top_relevance",
+            "snippet": "Avoid alcohol/soft drinks. It increases the urge to smoke/ \u0007 chew.Drink plenty of cold water, fresh juices, \u0007 lassi, etc. as substitutes.Don’t skip food. Eat sm"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "39.pdf_page_22_para_2",
+            "source": "39.pdf",
+            "page": 23,
+            "v_rank": 17,
+            "b_rank": null,
+            "ce": 0.030886,
+            "reason": "top_relevance",
+            "snippet": "The Lung Health Study (17) evaluated the effect of an intensive smoking cessation intervention combined with either inhaled bronchodilato r ipratropium bromide "
+          }
+        ]
+      },
+      "pursed_lip_breathing": {
+        "rel_ranks": [
+          4
+        ],
+        "src_ok": true,
+        "latency_ms": 261.64,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "78.pdf_page_46_para_2",
+            "source": "78.pdf",
+            "page": 47,
+            "v_rank": 26,
+            "b_rank": 15,
+            "ce": 0.996329,
+            "reason": "top_relevance",
+            "snippet": "• Pur sed lip breathing Bringing my groceries up the steps after shoppingBob, my neighbor or his son Prioritize bringing up the foods that are frozen or refrige"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "78.pdf_page_40_para_8",
+            "source": "78.pdf",
+            "page": 41,
+            "v_rank": 7,
+            "b_rank": 12,
+            "ce": 0.975185,
+            "reason": "top_relevance",
+            "snippet": "• Take a break and rest if you start to feel out of breath. Use pursed lip breathing while you exercise to reduce shortness of breath."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "78.pdf_page_42_para_5",
+            "source": "78.pdf",
+            "page": 43,
+            "v_rank": 2,
+            "b_rank": 3,
+            "ce": 0.926683,
+            "reason": "top_relevance",
+            "snippet": "• Pur sed lip breathing - Use pursed lip breathing exercises throughout your daily activities and if you are getting short of breath."
+          }
+        ]
+      },
+      "diaphragmatic_breathing": {
+        "rel_ranks": [
+          2,
+          4,
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 189.21,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "74.pdf_page_52_para_4",
+            "source": "74.pdf",
+            "page": 53,
+            "v_rank": 25,
+            "b_rank": 3,
+            "ce": 0.858279,
+            "reason": "top_relevance",
+            "snippet": "Intervention 2: 6 positions of postural drainage (4 in a 15° head-down tilt position, 2 upright) with diaphragmatic breathing, thoracic expansion exercises, dia"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "77.pdf_page_6_para_2",
+            "source": "77.pdf",
+            "page": 7,
+            "v_rank": 4,
+            "b_rank": 2,
+            "ce": 0.835885,
+            "reason": "top_relevance",
+            "snippet": "Breathing retraining (or breathing exercises) Breathing retraining is a simple approach aiming to alter respiratory muscle recruitment in order to reduce dyspno"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "66.pdf_page_11_para_3",
+            "source": "66.pdf",
+            "page": 12,
+            "v_rank": 5,
+            "b_rank": 20,
+            "ce": 0.726668,
+            "reason": "top_relevance",
+            "snippet": "Diaphragmatic breathing and combined breathing exercises DBE and combined BEs demonstrated significant im - provement in RR, compared to the control groups. Com"
+          }
+        ]
+      },
+      "aerobic_exercise_talk_test": {
+        "rel_ranks": [
+          1
+        ],
+        "src_ok": false,
+        "latency_ms": 172.84,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "7.pdf_page_42_para_3",
+            "source": "7.pdf",
+            "page": 43,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": 0.924832,
+            "reason": "top_relevance",
+            "snippet": "For aerobic training (walking, jogging, cycling, swimming, etc.), an exercise frequency of at least 3 days/week, preferably 6–7 days/week, at moderate or modera"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "71.pdf_page_188_para_5",
+            "source": "71.pdf",
+            "page": 189,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": 0.630251,
+            "reason": "top_relevance",
+            "snippet": "Broad consensus exist on the frequency of exercise ( three times per week, with two supervised sessions) . Where possible, lower limb endurance exercise trainin"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "66.pdf_page_11_para_0",
+            "source": "66.pdf",
+            "page": 12,
+            "v_rank": 1,
+            "b_rank": 15,
+            "ce": 0.515434,
+            "reason": "top_relevance",
+            "snippet": "Nutsupa Ubolnuar, et al.520 www.e-arm.orging group, patients performed light exercise training to become familiar with use of breathing during activities of dai"
+          }
+        ]
+      },
+      "mi_first_aid": {
+        "rel_ranks": [],
+        "src_ok": false,
+        "latency_ms": 246.18,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "7.pdf_page_84_para_0",
+            "source": "7.pdf",
+            "page": 85,
+            "v_rank": 13,
+            "b_rank": 3,
+            "ce": 0.978412,
+            "reason": "top_relevance",
+            "snippet": "Table 10 ‘What to do’ and ‘What not to do’ Recommendations Classa Levelb Recommendations for history taking, risk factor assessment, and resting electrocardiogr"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "71.pdf_page_140_para_2",
+            "source": "71.pdf",
+            "page": 141,
+            "v_rank": 38,
+            "b_rank": 5,
+            "ce": 0.962946,
+            "reason": "top_relevance",
+            "snippet": "We recommend screening with high -sensitivity troponin at COPD diagnosis and at any unexplained change in symptoms (dyspnea, chest pain, worsened exercise limit"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "7.pdf_page_21_para_7",
+            "source": "7.pdf",
+            "page": 22,
+            "v_rank": 5,
+            "b_rank": 1,
+            "ce": 0.919675,
+            "reason": "top_relevance",
+            "snippet": "I C Symptoms like chest pain triggered by emotional stress; dyspnoea or dizziness on exertion; pain in the arms, jaw, neck, or upper back; or fatigue should be "
+          }
+        ]
+      },
+      "cardiac_arrest_cpr": {
+        "rel_ranks": [],
+        "src_ok": true,
+        "latency_ms": 167.68,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "79.pdf_page_1_para_0",
+            "source": "79.pdf",
+            "page": 2,
+            "v_rank": null,
+            "b_rank": 6,
+            "ce": 0.993871,
+            "reason": "top_relevance",
+            "snippet": "alerted to attend the scene of a cardiac arrest. Healthcare Professionals (HCPs) are those who work in any healthcare sector (prehospital or in-hospital). Laype"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "79.pdf_page_15_para_1",
+            "source": "79.pdf",
+            "page": 16,
+            "v_rank": 10,
+            "b_rank": 28,
+            "ce": 0.989497,
+            "reason": "top_relevance",
+            "snippet": "The ERC supports the ILCOR recommendations that chest compressions are performed for all adults in cardiac arrest4 . Where bystanders are trained, able, and wil"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "79.pdf_page_0_para_0",
+            "source": "79.pdf",
+            "page": 1,
+            "v_rank": 1,
+            "b_rank": 1,
+            "ce": 0.989197,
+            "reason": "top_relevance",
+            "snippet": "Keywords:Out-of-hospital cardiac arrest, Recognition of cardiac arrest, Cardiopulmonary resuscitation, Automated external deﬁbrillator, Dispatcher-assisted CPR,"
+          }
+        ]
+      },
+      "hemoptysis_emergency": {
+        "rel_ranks": [
+          3,
+          4,
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 162.77,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "53.pdf_page_0_para_0",
+            "source": "53.pdf",
+            "page": 1,
+            "v_rank": 4,
+            "b_rank": 1,
+            "ce": 0.876837,
+            "reason": "top_relevance",
+            "snippet": "144 American Family Physician www.aafp.org/afp Volume 105, Number 2 ◆ February 2022Hemoptysis is the expectoration of blood from the lower respiratory tract (ai"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "53.pdf_page_2_para_0",
+            "source": "53.pdf",
+            "page": 3,
+            "v_rank": 13,
+            "b_rank": 10,
+            "ce": 0.868456,
+            "reason": "top_relevance",
+            "snippet": "146 American Family Physician www.aafp.org/afp Volume 105, Number 2 ◆ February 2022 HEMOPTYSISlife-threatening hemoptysis. This involves evaluating signs of air"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "53.pdf_page_1_para_0",
+            "source": "53.pdf",
+            "page": 2,
+            "v_rank": 3,
+            "b_rank": 2,
+            "ce": 0.766578,
+            "reason": "top_relevance",
+            "snippet": "February 2022 ◆ Volume 105, Number 2 www.aafp.org/afp American Family Physician 145 HEMOPTYSISInitial Evaluation Massive hemoptysis, previously defined as a spe"
+          }
+        ]
+      }
+    }
+  },
+  "5_Hybrid_CE_MMR": {
+    "chunk_hit_rate": "10/12",
+    "src_hit_rate": "11/12",
+    "precision_at_5": 0.3333,
+    "mrr": 0.6389,
+    "ref_only_rate_pct": 0.0,
+    "avg_latency_ms": 172.53,
+    "five_failed_fixed": "3/5",
+    "per_topic": {
+      "acute_cough_honey": {
+        "rel_ranks": [
+          1
+        ],
+        "src_ok": true,
+        "latency_ms": 190.95,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "72.pdf_page_12_para_0",
+            "source": "72.pdf",
+            "page": 13,
+            "v_rank": 4,
+            "b_rank": 3,
+            "ce": 0.470282,
+            "reason": "mmr_top_anchor",
+            "snippet": "Summar y of the e videnc e Self-care Honey • Hone y significant ly reduced t he fr equency and se verity of cough at 1 day follow-up compar ed wit h placebo, no"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "72.pdf_page_11_para_2",
+            "source": "72.pdf",
+            "page": 12,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": 0.18239,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "Acute br onchi tis Acut e bronchitis is a lo wer respirat ory tract inf ection wit h temporar y inflammation of t he airways (the trachea and major br onchi ) t"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "24.pdf_page_2_para_1",
+            "source": "24.pdf",
+            "page": 3,
+            "v_rank": 5,
+            "b_rank": 7,
+            "ce": 0.080702,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "– In patients with acute cough without any warning signs (Table 1), symptomatic therapy is first administered before any investigations."
+          }
+        ]
+      },
+      "nocturnal_cough_reflux": {
+        "rel_ranks": [
+          1,
+          2,
+          4
+        ],
+        "src_ok": true,
+        "latency_ms": 168.54,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "24.pdf_page_4_para_11",
+            "source": "24.pdf",
+            "page": 5,
+            "v_rank": 1,
+            "b_rank": 28,
+            "ce": 0.478217,
+            "reason": "mmr_top_anchor",
+            "snippet": "2) Summary – In patients with suspected chronic cough due to a refluxcough syndrome, we recommend the following treatment: (1) diet modification to promote weig"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "73.pdf_page_11_para_2",
+            "source": "73.pdf",
+            "page": 12,
+            "v_rank": 4,
+            "b_rank": 3,
+            "ce": 0.313737,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "Remarks: (1) While it is expected that GI symptoms will respond within 4-8 weeks, the literature suggests that improvement in cough may take up to 3 months.1(2)"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "47.pdf_page_1_para_3",
+            "source": "47.pdf",
+            "page": 2,
+            "v_rank": null,
+            "b_rank": 6,
+            "ce": 0.059812,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "Postural or nocturnal sensations of dyspnea indicating upper airway inflammation may result from chronic sinus - itis or gastric-reflux disease.17"
+          }
+        ]
+      },
+      "smoking_mucociliary": {
+        "rel_ranks": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 170.7,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "11.pdf_page_0_para_2",
+            "source": "11.pdf",
+            "page": 1,
+            "v_rank": 9,
+            "b_rank": 1,
+            "ce": 0.99758,
+            "reason": "mmr_top_anchor",
+            "snippet": "RESULTS: Smokers and quitters showed similar demographic characteristics and morbidities. At baseline, all subjects showed impaired nasal mucociliary clearance "
+          },
+          {
+            "rank": 2,
+            "chunk_id": "11.pdf_page_0_para_0",
+            "source": "11.pdf",
+            "page": 1,
+            "v_rank": 3,
+            "b_rank": 15,
+            "ce": 0.996491,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "The effects of smoking and smoking cessation on nasal mucociliary clearance, mucus properties and inﬂammation Daniela Mitiyo Odagiri Utiyama,I,IICarolina Tieko "
+          },
+          {
+            "rank": 3,
+            "chunk_id": "8.pdf_page_0_para_7",
+            "source": "8.pdf",
+            "page": 1,
+            "v_rank": 22,
+            "b_rank": 23,
+            "ce": 0.985837,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "Although it is clear that smoking adversely affects mucociliary clearance, the mechanisms by which this occurs are not fullyunderstood. One critical component i"
+          }
+        ]
+      },
+      "airway_clearance_huff": {
+        "rel_ranks": [
+          1,
+          3
+        ],
+        "src_ok": true,
+        "latency_ms": 140.36,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "78.pdf_page_51_para_0",
+            "source": "78.pdf",
+            "page": 52,
+            "v_rank": 30,
+            "b_rank": 3,
+            "ce": 0.995077,
+            "reason": "mmr_top_anchor",
+            "snippet": "Chapter 7 : Airway Clearance Techniques52Postural Drainage Postural drainage is a technique in which you change your body position to help drain mucus from your"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "74.pdf_page_4_para_4",
+            "source": "74.pdf",
+            "page": 5,
+            "v_rank": 31,
+            "b_rank": 8,
+            "ce": 0.989106,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "P L A I N L A N G U A G E S U M M A R Y Airway clearance techniques for chronic obstructive pulmonary disease Chronic obstructive pulmonary disease (COPD) is an"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "78.pdf_page_50_para_1",
+            "source": "78.pdf",
+            "page": 51,
+            "v_rank": 35,
+            "b_rank": 1,
+            "ce": 0.994553,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "Water can help thin your mucus and make it easier to cough up. Another way to drain extra mucus is by using airway clearance techniques. Talk to your healthcare"
+          }
+        ]
+      },
+      "tb_screening_sputum": {
+        "rel_ranks": [
+          2
+        ],
+        "src_ok": true,
+        "latency_ms": 157.76,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "76.pdf_page_61_para_3",
+            "source": "76.pdf",
+            "page": 62,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": 0.980122,
+            "reason": "mmr_top_anchor",
+            "snippet": "Systematic screening for active TB should be considered in people with an untreated fibrotic chest X-ray lesion ( conditional recommendation, very low-quality e"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "76.pdf_page_9_para_0",
+            "source": "76.pdf",
+            "page": 10,
+            "v_rank": null,
+            "b_rank": 6,
+            "ce": 0.933479,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "WHO consolidated guidelines on tuberculosis: systematic screening for tuberculosis diseaseviii Abbreviations and acronyms ART antiretroviral treatment CAD compu"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "76.pdf_page_15_para_3",
+            "source": "76.pdf",
+            "page": 16,
+            "v_rank": null,
+            "b_rank": 7,
+            "ce": 0.918209,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "ÎComputer-aided detection (CAD) is being recommended for the first time as an alternative to human interpretation of digital chest X-ray (CXR) for screening and"
+          }
+        ]
+      },
+      "craving_four_ds": {
+        "rel_ranks": [
+          1
+        ],
+        "src_ok": true,
+        "latency_ms": 173.99,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "75.pdf_page_39_para_3",
+            "source": "75.pdf",
+            "page": 40,
+            "v_rank": 1,
+            "b_rank": 1,
+            "ce": 0.86662,
+            "reason": "mmr_top_anchor",
+            "snippet": "Deep breathing: \u0007 Breathe deeply. Think positively. Repeat motivating statements such as “I am strong; \u0007 I can get through this without using tobacco” in your m"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "75.pdf_page_35_para_3",
+            "source": "75.pdf",
+            "page": 36,
+            "v_rank": 3,
+            "b_rank": 2,
+            "ce": 0.109696,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "Avoid alcohol/soft drinks. It increases the urge to smoke/ \u0007 chew.Drink plenty of cold water, fresh juices, \u0007 lassi, etc. as substitutes.Don’t skip food. Eat sm"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "62.pdf_page_25_para_15",
+            "source": "62.pdf",
+            "page": 26,
+            "v_rank": 37,
+            "b_rank": 33,
+            "ce": 0.028661,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "162. Fagerstr ¨ om K, Aubin H-J. Management of smoking cessation in patients with psychiatric disorders. Curr Med Res Opin 2009;25: 511–518."
+          }
+        ]
+      },
+      "pursed_lip_breathing": {
+        "rel_ranks": [
+          3
+        ],
+        "src_ok": true,
+        "latency_ms": 158.58,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "78.pdf_page_46_para_2",
+            "source": "78.pdf",
+            "page": 47,
+            "v_rank": 26,
+            "b_rank": 15,
+            "ce": 0.996329,
+            "reason": "mmr_top_anchor",
+            "snippet": "• Pur sed lip breathing Bringing my groceries up the steps after shoppingBob, my neighbor or his son Prioritize bringing up the foods that are frozen or refrige"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "78.pdf_page_40_para_8",
+            "source": "78.pdf",
+            "page": 41,
+            "v_rank": 7,
+            "b_rank": 12,
+            "ce": 0.975185,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "• Take a break and rest if you start to feel out of breath. Use pursed lip breathing while you exercise to reduce shortness of breath."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "78.pdf_page_9_para_4",
+            "source": "78.pdf",
+            "page": 10,
+            "v_rank": 4,
+            "b_rank": 14,
+            "ce": 0.922983,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "• Br eathe out, or exhale, the air in your lungs through your mouth slowly and through pursed lips. Try to breathe out longer than you inhale. You may find it h"
+          }
+        ]
+      },
+      "diaphragmatic_breathing": {
+        "rel_ranks": [
+          2,
+          4,
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 185.32,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "74.pdf_page_52_para_4",
+            "source": "74.pdf",
+            "page": 53,
+            "v_rank": 25,
+            "b_rank": 3,
+            "ce": 0.858279,
+            "reason": "mmr_top_anchor",
+            "snippet": "Intervention 2: 6 positions of postural drainage (4 in a 15° head-down tilt position, 2 upright) with diaphragmatic breathing, thoracic expansion exercises, dia"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "77.pdf_page_6_para_2",
+            "source": "77.pdf",
+            "page": 7,
+            "v_rank": 4,
+            "b_rank": 2,
+            "ce": 0.835885,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "Breathing retraining (or breathing exercises) Breathing retraining is a simple approach aiming to alter respiratory muscle recruitment in order to reduce dyspno"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "66.pdf_page_11_para_3",
+            "source": "66.pdf",
+            "page": 12,
+            "v_rank": 5,
+            "b_rank": 20,
+            "ce": 0.726668,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "Diaphragmatic breathing and combined breathing exercises DBE and combined BEs demonstrated significant im - provement in RR, compared to the control groups. Com"
+          }
+        ]
+      },
+      "aerobic_exercise_talk_test": {
+        "rel_ranks": [
+          1
+        ],
+        "src_ok": false,
+        "latency_ms": 171.3,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "7.pdf_page_42_para_3",
+            "source": "7.pdf",
+            "page": 43,
+            "v_rank": null,
+            "b_rank": 1,
+            "ce": 0.924832,
+            "reason": "mmr_top_anchor",
+            "snippet": "For aerobic training (walking, jogging, cycling, swimming, etc.), an exercise frequency of at least 3 days/week, preferably 6–7 days/week, at moderate or modera"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "71.pdf_page_188_para_5",
+            "source": "71.pdf",
+            "page": 189,
+            "v_rank": null,
+            "b_rank": 2,
+            "ce": 0.630251,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "Broad consensus exist on the frequency of exercise ( three times per week, with two supervised sessions) . Where possible, lower limb endurance exercise trainin"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "66.pdf_page_11_para_0",
+            "source": "66.pdf",
+            "page": 12,
+            "v_rank": 1,
+            "b_rank": 15,
+            "ce": 0.515434,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "Nutsupa Ubolnuar, et al.520 www.e-arm.orging group, patients performed light exercise training to become familiar with use of breathing during activities of dai"
+          }
+        ]
+      },
+      "mi_first_aid": {
+        "rel_ranks": [],
+        "src_ok": true,
+        "latency_ms": 226.84,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "7.pdf_page_84_para_0",
+            "source": "7.pdf",
+            "page": 85,
+            "v_rank": 13,
+            "b_rank": 3,
+            "ce": 0.978412,
+            "reason": "mmr_top_anchor",
+            "snippet": "Table 10 ‘What to do’ and ‘What not to do’ Recommendations Classa Levelb Recommendations for history taking, risk factor assessment, and resting electrocardiogr"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "71.pdf_page_140_para_2",
+            "source": "71.pdf",
+            "page": 141,
+            "v_rank": 38,
+            "b_rank": 5,
+            "ce": 0.962946,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "We recommend screening with high -sensitivity troponin at COPD diagnosis and at any unexplained change in symptoms (dyspnea, chest pain, worsened exercise limit"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "7.pdf_page_21_para_7",
+            "source": "7.pdf",
+            "page": 22,
+            "v_rank": 5,
+            "b_rank": 1,
+            "ce": 0.919675,
+            "reason": "mmr_balanced_relevance",
+            "snippet": "I C Symptoms like chest pain triggered by emotional stress; dyspnoea or dizziness on exertion; pain in the arms, jaw, neck, or upper back; or fatigue should be "
+          }
+        ]
+      },
+      "cardiac_arrest_cpr": {
+        "rel_ranks": [],
+        "src_ok": true,
+        "latency_ms": 162.53,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "79.pdf_page_1_para_0",
+            "source": "79.pdf",
+            "page": 2,
+            "v_rank": null,
+            "b_rank": 6,
+            "ce": 0.993871,
+            "reason": "mmr_top_anchor",
+            "snippet": "alerted to attend the scene of a cardiac arrest. Healthcare Professionals (HCPs) are those who work in any healthcare sector (prehospital or in-hospital). Laype"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "79.pdf_page_15_para_1",
+            "source": "79.pdf",
+            "page": 16,
+            "v_rank": 10,
+            "b_rank": 28,
+            "ce": 0.989497,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "The ERC supports the ILCOR recommendations that chest compressions are performed for all adults in cardiac arrest4 . Where bystanders are trained, able, and wil"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "68.pdf_page_11_para_2",
+            "source": "68.pdf",
+            "page": 12,
+            "v_rank": 3,
+            "b_rank": 3,
+            "ce": 0.906287,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "21First aid providers and other rescuers such as trained bystanders, healthcare professionalsand those with a duty to respond, should initiate CPR for presumedc"
+          }
+        ]
+      },
+      "hemoptysis_emergency": {
+        "rel_ranks": [
+          3,
+          4,
+          5
+        ],
+        "src_ok": true,
+        "latency_ms": 163.5,
+        "top_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "53.pdf_page_0_para_0",
+            "source": "53.pdf",
+            "page": 1,
+            "v_rank": 4,
+            "b_rank": 1,
+            "ce": 0.876837,
+            "reason": "mmr_top_anchor",
+            "snippet": "144 American Family Physician www.aafp.org/afp Volume 105, Number 2 ◆ February 2022Hemoptysis is the expectoration of blood from the lower respiratory tract (ai"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "53.pdf_page_2_para_0",
+            "source": "53.pdf",
+            "page": 3,
+            "v_rank": 13,
+            "b_rank": 10,
+            "ce": 0.868456,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "146 American Family Physician www.aafp.org/afp Volume 105, Number 2 ◆ February 2022 HEMOPTYSISlife-threatening hemoptysis. This involves evaluating signs of air"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "53.pdf_page_1_para_0",
+            "source": "53.pdf",
+            "page": 2,
+            "v_rank": 3,
+            "b_rank": 2,
+            "ce": 0.766578,
+            "reason": "mmr_coverage_diverse",
+            "snippet": "February 2022 ◆ Volume 105, Number 2 www.aafp.org/afp American Family Physician 145 HEMOPTYSISInitial Evaluation Massive hemoptysis, previously defined as a spe"
+          }
+        ]
+      }
+    }
+  }
+}

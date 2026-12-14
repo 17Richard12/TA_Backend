@@ -1,8 +1,8 @@
-from services.rag_service import ingest_pdfs_from_directory, enrich_existing_collection_metadata
+from services.rag_service import collection, ingest_pdfs_from_directory
 
 if __name__ == "__main__":
-    print("Memulai proses ekstraksi dan pembaruan metadata jurnal PDF...")
-    summary = ingest_pdfs_from_directory(directory_path="./data")
+    print("Memulai proses ekstraksi per paragraf dan pembaruan metadata jurnal PDF...")
+    summary = ingest_pdfs_from_directory()
     print(
         f"Ringkasan ingest: {len(summary['processed'])} diproses, "
         f"{len(summary['corrupted_or_unreadable'])} rusak/tidak terbaca, "
@@ -10,4 +10,5 @@ if __name__ == "__main__":
         f"{len(summary.get('obsolete_chunks_removed', []))} chunk usang dihapus, "
         f"{len(summary.get('rolled_back', []))} di-rollback."
     )
+    print(f"Total chunk paragraf aktif di ChromaDB: {collection.count()}")
     print("Proses Ingest Selesai! Database vektor siap digunakan.")

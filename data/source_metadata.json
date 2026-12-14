@@ -1,0 +1,642 @@
+{
+  "1.pdf": {
+    "sha256": "4dcc45d379c8d071d77d23acfca58261311549758e52b061ab3b81c6b7bd6600",
+    "title": "Combined Pulmonary Fibrosis and Emphysema",
+    "doi": "10.1016/j.mayocp.2023.05.002",
+    "url": "https://doi.org/10.1016/j.mayocp.2023.05.002",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "2.pdf": {
+    "sha256": "dad95ae95e27dd1fd56211cbc93533fc646364d5ebbe3aee3bde86dbc63a3c1e",
+    "title": "2.pdf",
+    "doi": "10.1164/rccm.202301-0106PP",
+    "url": "https://doi.org/10.1164/rccm.202301-0106PP",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "3.pdf": {
+    "sha256": "5f2232a882e836c13ed51c9d829f8f4087cd9178adab1e40ac3c4476c423faf2",
+    "title": "Thromboangiitis Obliterans",
+    "doi": "10.1253/circj.CJ-23-0524",
+    "url": "https://doi.org/10.1253/circj.CJ-23-0524",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "4.pdf": {
+    "sha256": "e764ec8e2c24e6a42b418df2fa63e4cf6d09322b70d435970f6036623a03ed60",
+    "title": "Smoking cessation after diagnosis of COPD is associated with lower all-cause and cause-specific mortality: a nationwide population-based cohort study of South Korean men",
+    "doi": "10.1186/s12890-023-02533-1",
+    "url": "https://doi.org/10.1186/s12890-023-02533-1",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "5.pdf": {
+    "sha256": "d63f3e99c244006f498d2124d3b30aa93304922b0f16335bb43b63e2026bbd69",
+    "title": "Smoking cessation affects the natural history of COPD",
+    "doi": "10.2147/COPD.S150243",
+    "url": "https://doi.org/10.2147/COPD.S150243",
+    "source_type": "clinical_review",
+    "verified": true
+  },
+  "6.pdf": {
+    "sha256": "f064b2562b3e92fd51592fc0f071c5cee88c1ce7068774e7c67a27dc195b67a9",
+    "title": "Dysregulated Cell Signaling in Pulmonary Emphysema",
+    "doi": "10.3389/fmed.2021.762878",
+    "url": "https://doi.org/10.3389/fmed.2021.762878",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "7.pdf": {
+    "sha256": "00eb1c34233313c6e1e112a981107a56c271d2ff223b7dc997aa54c836f9304a",
+    "title": "2024 ESC Guidelines for the management of chronic coronary syndromes",
+    "doi": "10.1093/eurheartj/ehae177",
+    "url": "https://doi.org/10.1093/eurheartj/ehae177",
+    "source_type": "clinical_guideline",
+    "verified": true
+  },
+  "8.pdf": {
+    "sha256": "46eb82ef52879cdd74679b6b78fb0c52f322e429f4da8a0e87a8affdf98c69f8",
+    "title": "8.pdf",
+    "doi": "10.1371/journal.pone.0008157",
+    "url": "https://doi.org/10.1371/journal.pone.0008157",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "9.pdf": {
+    "sha256": "e25b75949dfa4f54714a0fd7bd00c6de128bd48f0455545106505529ef991beb",
+    "title": "9.pdf",
+    "doi": "10.1055/s-0040-1702965",
+    "url": "https://doi.org/10.1055/s-0040-1702965",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "10.pdf": {
+    "sha256": "98439fe7d9d83c96be1ebe4c1430feac8f0466138999afbb6eb977e41a25656f",
+    "title": "The Role of Active and Passive Smoking in Chronic Obstructive Pulmonary Disease and Systemic Inflammation: A 12-year Prospective Study in China",
+    "doi": "10.1007/s44197-024-00290-w",
+    "url": "https://doi.org/10.1007/s44197-024-00290-w",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "11.pdf": {
+    "sha256": "745a95d6506940885421abf8b81cc3f80722add650cc0d19490c0c7eb2ae08c0",
+    "title": "The effects of smoking and smoking cessation on nasal mucociliary clearance, mucus properties and inflammation",
+    "doi": "10.6061/clinics/2016(06)10",
+    "url": "https://doi.org/10.6061/clinics/2016(06)10",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "12.pdf": {
+    "sha256": "ae116463a4f491acb9dc96b40ccb73e3d427141588b17077f81d6ffd118e8474",
+    "title": "Chronic Obstructive Pulmonary Disease (COPD_A_286360)",
+    "doi": "",
+    "url": "",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "13.pdf": {
+    "sha256": "15989b139b82833053a853204325a53788e44b1fb3c871514903445ab10e6a57",
+    "title": "13.pdf",
+    "doi": "10.1186/s43168-026-00543-1",
+    "url": "https://doi.org/10.1186/s43168-026-00543-1",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "14.pdf": {
+    "sha256": "009290cef2d6646d3618a6acb8109b5742bc69848a93538f0e46044e70e8c260",
+    "title": "Screening for lung cancer: 2023 guideline update from the American Cancer Society",
+    "doi": "10.3322/caac.21811",
+    "url": "https://doi.org/10.3322/caac.21811",
+    "source_type": "clinical_guideline",
+    "verified": true
+  },
+  "15.pdf": {
+    "sha256": "f8e4ed3e3c557265503788993658a4852845e87b67b14ed29a8c10960e512d8a",
+    "title": "Risk of lung cancer in relation to various metrics of smoking history: a case-control study in Montreal",
+    "doi": "10.1186/s12885-018-5144-5",
+    "url": "https://doi.org/10.1186/s12885-018-5144-5",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "16.pdf": {
+    "sha256": "432240dae2371a9942e79ebebab9078245e01d86542c20580b78ff7c9d6c8c4a",
+    "title": "16.pdf",
+    "doi": "10.1002/ijc.27339",
+    "url": "https://doi.org/10.1002/ijc.27339",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "17.pdf": {
+    "sha256": "bc90de14140feca506fec3259eba9b132f3bebbc174beb3e4937cd12caec096e",
+    "title": "17.pdf",
+    "doi": "10.1186/s12931-024-02741-1",
+    "url": "https://doi.org/10.1186/s12931-024-02741-1",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "18.pdf": {
+    "sha256": "747f6d1e9f670a7a313fe6c72c9afb28dd38b27474ba31cf853f31873a8f917b",
+    "title": "Effect of smoking reduction, cessation, and resumption on cancer risk: A nationwide cohort study",
+    "doi": "10.1002/cncr.34172",
+    "url": "https://doi.org/10.1002/cncr.34172",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "19.pdf": {
+    "sha256": "7630596249b0f94bca92b093e0be53ea8eb41dfbfe76d92e6a4a0b706a0ed563",
+    "title": "Relationships among smoking, oxidative stress, inflammation, macromolecular damage, and cancer",
+    "doi": "10.1016/j.mrrev.2021.108365",
+    "url": "https://doi.org/10.1016/j.mrrev.2021.108365",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "20.pdf": {
+    "sha256": "48ff6aed47e7b0f83fb4b0c3fd1457246be883a6c5a3e9448b04c2f94f9a2ea6",
+    "title": "20.pdf",
+    "doi": "10.1186/s12890-022-02187-5",
+    "url": "https://doi.org/10.1186/s12890-022-02187-5",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "21.pdf": {
+    "sha256": "f44e0c81cafab8f78771f461c6ec2525aecbbbc544107a6f7fd1d6b000aa1cbc",
+    "title": "21.pdf",
+    "doi": "10.1590/1806-9282.20230297",
+    "url": "https://doi.org/10.1590/1806-9282.20230297",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "22.pdf": {
+    "sha256": "293625acd772d01372da3830be35740f2f9e789aa1232b12664125e1478b1bd9",
+    "title": "22.pdf",
+    "doi": "10.12688/f1000research.21778.1",
+    "url": "https://doi.org/10.12688/f1000research.21778.1",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "23.pdf": {
+    "sha256": "84e22ff010ec076e3c6f9c5591908657a9b7ba75732a0b08939ff515539d024b",
+    "title": "Classification of Cough as a Symptom in Adults and Management Algorithms: CHEST Guideline and Expert Panel Report",
+    "doi": "10.1016/j.chest.2017.10.016",
+    "url": "https://doi.org/10.1016/j.chest.2017.10.016",
+    "source_type": "clinical_guideline",
+    "verified": true
+  },
+  "24.pdf": {
+    "sha256": "5efe939c9a74c12ad7eef66befa92a2a92cfc0504b6b0a3a6fb254e4ce9161ec",
+    "title": "Revised Korean Cough Guidelines, 2020: Recommendations and Summary Statements",
+    "doi": "10.4046/trd.2021.0038",
+    "url": "https://doi.org/10.4046/trd.2021.0038",
+    "source_type": "clinical_guideline",
+    "verified": true
+  },
+  "25.pdf": {
+    "sha256": "629d8ceb41d00192edeb6d18f198cc7895f1b4e5e5ee080b5b9e99c18e8138ee",
+    "title": "Smoking p66Shc Knocked Out Mice Develop Respiratory Bronchiolitis with Fibrosis but Not Emphysema",
+    "doi": "10.1371/journal.pone.0119797",
+    "url": "https://doi.org/10.1371/journal.pone.0119797",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "26.pdf": {
+    "sha256": "6dd65a34ad702d229206c1e22c290cf9e571e8c88fce1cc63120a6683e7f296a",
+    "title": "26.pdf",
+    "doi": "10.1186/s43168-026-00685-2",
+    "url": "https://doi.org/10.1186/s43168-026-00685-2",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "27.pdf": {
+    "sha256": "77ab2d1b548a551a2b5a687a2142c1e5f9887be5d77b33093036a1d11b31b76a",
+    "title": "27.pdf",
+    "doi": "10.1513/pats.200708-117ET",
+    "url": "https://doi.org/10.1513/pats.200708-117ET",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "28.pdf": {
+    "sha256": "e01bea7223ad82408a28177bab32eb36ef99f6c52d33a5733a15e36190629541",
+    "title": "Low cigarette consumption and risk of coronary heart disease and stroke: meta-analysis of 141 cohort studies in 55 study reports",
+    "doi": "10.1136/bmj.j5855",
+    "url": "https://doi.org/10.1136/bmj.j5855",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "29.pdf": {
+    "sha256": "930a4267c516443b9b793fe2f9344012bc7e2d526cbdb60a508844c09a7184f0",
+    "title": "29.pdf",
+    "doi": "10.1056/NEJMoa1007285",
+    "url": "https://doi.org/10.1056/NEJMoa1007285",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "30.pdf": {
+    "sha256": "72f7c4d09cac452b3572a6ea53c3b5f2c0455a928efdf353655fb9eb5be9a1fc",
+    "title": "Cigarette Smoking and Risk of Different Pathologic Types of Stroke: A Systematic Review and Dose-Response Meta-Analysis",
+    "doi": "10.3389/fneur.2021.772373",
+    "url": "https://doi.org/10.3389/fneur.2021.772373",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "31.pdf": {
+    "sha256": "118995a9337841e8b665297d26680c26548d7c4f9948fdf2a4c64fe285e6498d",
+    "title": "31.pdf",
+    "doi": "10.1002/14651858.CD014936.pub2",
+    "url": "https://doi.org/10.1002/14651858.CD014936.pub2",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "32.pdf": {
+    "sha256": "7053434aafb576658bda1bb94fcd0bb45729035c1fbff43af64f960e04087b62",
+    "title": "A modern day perspective on smoking in peripheral artery disease",
+    "doi": "10.3389/fcvm.2023.1154708",
+    "url": "https://doi.org/10.3389/fcvm.2023.1154708",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "33.pdf": {
+    "sha256": "8035a24c3a4ac8dd1e8a0e637fee579ad1ae492282debb7b31bdb8bc9f89f31e",
+    "title": "Smoking and the Pathophysiology of Peripheral Artery Disease",
+    "doi": "10.3389/fcvm.2021.704106",
+    "url": "https://doi.org/10.3389/fcvm.2021.704106",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "34.pdf": {
+    "sha256": "791a9c69a8c6af87ee56fed32375d4af52fe457b6dbe916c8e2556cbd4cfc9ad",
+    "title": "34.pdf",
+    "doi": "10.1001/jamanetworkopen.2026.29337",
+    "url": "https://doi.org/10.1001/jamanetworkopen.2026.29337",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "35.pdf": {
+    "sha256": "a2f527a6181db537111084bcea894eb2c976a6021667d1042cf01b4086d926e1",
+    "title": "Vascular Disease Patient Information Page: Thromboangiitis obliterans (Buerger disease)",
+    "doi": "10.1177/1358863X241268450",
+    "url": "https://doi.org/10.1177/1358863X241268450",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "36.pdf": {
+    "sha256": "aba3ed2fddf280223d2b4634084a8dd24d5bd6734aafd4ddb8cee59208dc0ad0",
+    "title": "Long-Term Oxygen Therapy for Patients With Chronic Obstructive Pulmonary Disease (COPD): An Evidence-Based Analysis",
+    "doi": "",
+    "url": "https://www.hqontario.ca/en/mas/tech/pdfs/2012/rev_LTOT_March.pdf",
+    "source_type": "systematic_review",
+    "verified": true
+  },
+  "37.pdf": {
+    "sha256": "e873413d50ea84b45868f760f0d5a1869fcf9eab0068838a1420278e693db442",
+    "title": "Pulmonary Rehabilitation for Patients With Chronic Pulmonary Disease (COPD): An Evidence-Based Analysis",
+    "doi": "",
+    "url": "https://www.hqontario.ca/en/mas/mas_ohtas_mn.html",
+    "source_type": "systematic_review",
+    "verified": true
+  },
+  "38.pdf": {
+    "sha256": "24a762ad2ec7887acf3bbe539569608626157afacc5f9c07984c9d2164bacb17",
+    "title": "Noninvasive Positive Pressure Ventilation for Chronic Respiratory Failure Patients With Stable Chronic Obstructive Pulmonary Disease (COPD)",
+    "doi": "",
+    "url": "https://www.hqontario.ca/en/mas/mas_ohtas_mn.html",
+    "source_type": "systematic_review",
+    "verified": true
+  },
+  "39.pdf": {
+    "sha256": "7c0a60d718e3a029ddfbc84e89bdcb1ce52c8a015119bf5b84133f59349c02bc",
+    "title": "Smoking Cessation for Patients With Chronic Obstructive Pulmonary Disease (COPD): An Evidence-Based Analysis",
+    "doi": "",
+    "url": "https://www.hqontario.ca/en/mas/mas_ohtas_mn.html",
+    "source_type": "systematic_review",
+    "verified": true
+  },
+  "40.pdf": {
+    "sha256": "dc922a1769e0b0a2ce8c04623d291ae11a400595e55761d07a596d0bf6f85431",
+    "title": "Pulmonary Rehabilitation for Adults with Chronic Respiratory Disease: An Official American Thoracic Society Clinical Practice Guideline",
+    "doi": "10.1164/rccm.202306-1066ST",
+    "url": "https://doi.org/10.1164/rccm.202306-1066ST",
+    "source_type": "clinical_guideline",
+    "verified": true
+  },
+  "41.pdf": {
+    "sha256": "7b130bdf0886d7c9eac6f7a8cedf50e19503c40bc2c3081a6cbb99a4de97f170",
+    "title": "肺气肿的支气管镜介入治疗现状",
+    "doi": "10.11817/j.issn.1672-7347.2022.210120",
+    "url": "https://doi.org/10.11817/j.issn.1672-7347.2022.210120",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "42.pdf": {
+    "sha256": "763a0a5bd6233ab3d60b88f2eb78fca9117e68625e3e82e191491ee03dcadf40",
+    "title": "Thromboangiitis obliterans (Buerger's disease)",
+    "doi": "10.1016/j.amsu.2016.03.028",
+    "url": "https://doi.org/10.1016/j.amsu.2016.03.028",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "43.pdf": {
+    "sha256": "9328454c63c29eea2ccc0e0c05b59ed9520f3af807b47ecbdef24748c5059c1c",
+    "title": "Tobacco smoking and vascular biology and function: evidence from human studies",
+    "doi": "10.1007/s00424-023-02805-z",
+    "url": "https://doi.org/10.1007/s00424-023-02805-z",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "44.pdf": {
+    "sha256": "fd22a5788f12db2e70c457e352de5929e0590065dec6a9ce48f12e0b6719ed20",
+    "title": "44.pdf",
+    "doi": "10.2463/mrms.mp.2022-0025",
+    "url": "https://doi.org/10.2463/mrms.mp.2022-0025",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "45.pdf": {
+    "sha256": "229f455527d1549add8dd52ffe6f91ef724535dcc482b84eca03268a55c42750",
+    "title": "45.pdf",
+    "doi": "10.1016/j.amjmed.2013.09.020",
+    "url": "https://doi.org/10.1016/j.amjmed.2013.09.020",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "46.pdf": {
+    "sha256": "74dea17b44650924c096dbf014e69727095a8c2fafa8068f4447610350eda179",
+    "title": "46.pdf",
+    "doi": "10.1513/AnnalsATS.201512-800OC",
+    "url": "https://doi.org/10.1513/AnnalsATS.201512-800OC",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "47.pdf": {
+    "sha256": "742401e251fefae2e11495f7995d3a8e5066e8885142768b8dfd96c5f9675ca5",
+    "title": "Chronic Dyspnea: Diagnosis and Evaluation (American Family Physician, Vol. 101, No. 9, May 2020)",
+    "doi": "",
+    "url": "https://www.aafp.org/afp",
+    "source_type": "clinical_review",
+    "verified": true
+  },
+  "48.pdf": {
+    "sha256": "c76a076a0ba24130c58982be8bfc5b8f1497ad2b0953807b4e66e055d1a058d8",
+    "title": "48.pdf",
+    "doi": "10.1007/s12471-015-0755-9",
+    "url": "https://doi.org/10.1007/s12471-015-0755-9",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "49.pdf": {
+    "sha256": "2454ca6decb7921ec90fb3377c38c2577471e34c022857b59acffb280e0c7dc2",
+    "title": "Prevalence and burden of chronic bronchitis symptoms: results from the BOLD study",
+    "doi": "10.1183/13993003.00621-2017",
+    "url": "https://doi.org/10.1183/13993003.00621-2017",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "50.pdf": {
+    "sha256": "84085eb898c315525dd071d79f0a907d9a2a80c7410184630bfb9f3ae30a6ae0",
+    "title": "Severe Chronic Bronchitis in Advanced Emphysema Increases Mortality and Hospitalizations",
+    "doi": "10.3109/15412555.2013.827166",
+    "url": "https://doi.org/10.3109/15412555.2013.827166",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "51.pdf": {
+    "sha256": "77b6ffb607ff1243e91f613eb75659bc71d32eae5d248377ce11a16a24e06b34",
+    "title": "Trends in Imaging Patterns of Bronchogenic Carcinoma: Reality or a Statistical Variation? A Single-Center Cross-Sectional Analysis of Outcomes",
+    "doi": "10.1159/000527246",
+    "url": "https://doi.org/10.1159/000527246",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "52.pdf": {
+    "sha256": "712cf7eb612f9b4019ab7b16639561e2dc9eea4410a99104877a156e6547a5cf",
+    "title": "52.pdf",
+    "doi": "10.1177/26330040211070295",
+    "url": "https://doi.org/10.1177/26330040211070295",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "53.pdf": {
+    "sha256": "23b61fa40a8fdb8e5805f8b3a9535200a35b55f323bac3d85bf54e345b06f7e1",
+    "title": "Hemoptysis: Evaluation and Management (American Family Physician, Vol. 105, No. 2, February 2022)",
+    "doi": "",
+    "url": "https://www.aafp.org/afp",
+    "source_type": "clinical_review",
+    "verified": true
+  },
+  "54.pdf": {
+    "sha256": "778bc46d242b670fdab418f2e6cb02ac2b8acbfd92b831543582eb8865a10102",
+    "title": "Regulation of endothelial function by cigarette smoke and next",
+    "doi": "10.1007/s00424-023-02824-w",
+    "url": "https://doi.org/10.1007/s00424-023-02824-w",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "55.pdf": {
+    "sha256": "70f175ef4ced91e199df723df965abfd3a0c236c2a39ea0b13167773309ad00e",
+    "title": "Coexisting Bronchogenic Carcinoma and Pulmonary Tuberculosis in the Same Lobe: Radiologic Findings and Clinical Significance",
+    "doi": "10.3348/kjr.2001.2.3.138",
+    "url": "https://doi.org/10.3348/kjr.2001.2.3.138",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "56.pdf": {
+    "sha256": "badc0f9ecb1a999ab2994e0d3cb8865120f94855f287ed2f3b90cffa225c42c4",
+    "title": "56.pdf",
+    "doi": "",
+    "url": "",
+    "source_type": "original_research",
+    "verified": false
+  },
+  "57.pdf": {
+    "sha256": "c928525a28f3bbedd2f897f6f24837017795930e1f558e1a0c91fec7b7976139",
+    "title": "57.pdf",
+    "doi": "10.1186/s12890-023-02693-0",
+    "url": "https://doi.org/10.1186/s12890-023-02693-0",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "58.pdf": {
+    "sha256": "0fd3d90ec2849ff44a12830369f040e261240bb5ec883cac8c50dc2047f9b33a",
+    "title": "Smoking is associated with higher risk of contracting bacterial infection and pneumonia, intensive care unit admission and death",
+    "doi": "10.1371/journal.pone.0302505",
+    "url": "https://doi.org/10.1371/journal.pone.0302505",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "59.pdf": {
+    "sha256": "efa5b22c73d743f57d61cab7d2665683ab0b91a9ce6488932028cff37421f492",
+    "title": "Cigarette Smoking and Invasive Pneumococcal Disease",
+    "doi": "10.1056/NEJM200003093421002",
+    "url": "https://doi.org/10.1056/NEJM200003093421002",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "60.pdf": {
+    "sha256": "04398454ace670432803aba2b31da3fe7009fdc2c9d4c73cb8e7a6bd8d770312",
+    "title": "The role of smoking in COVID-19 progression: a comprehensive meta-analysis",
+    "doi": "10.1183/16000617.0191-2022",
+    "url": "https://doi.org/10.1183/16000617.0191-2022",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "61.pdf": {
+    "sha256": "ff0ab59d6ee8eba357c24fe4db3d7b6098226be328f4d1e238667b80bf221b7d",
+    "title": "Underlying respiratory diseases, specifically COPD, and smoking are associated with severe COVID-19 outcomes: A systematic review and meta-analysis",
+    "doi": "10.1016/j.rmed.2020.106096",
+    "url": "https://doi.org/10.1016/j.rmed.2020.106096",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "62.pdf": {
+    "sha256": "23a7342db8b4c5691313870d13cc305eb12ecd66e4b550ea9561a498d93ed596",
+    "title": "62.pdf",
+    "doi": "10.1164/rccm.202005-1982ST",
+    "url": "https://doi.org/10.1164/rccm.202005-1982ST",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "63.pdf": {
+    "sha256": "2bdff1fbebaf93742665600434c43a5f474cb828c5f333a04187d362e41aafa7",
+    "title": "WHO clinical treatment guideline for tobacco cessation in adults (2024)",
+    "doi": "",
+    "url": "https://www.who.int/publications/i/item/9789240096431",
+    "source_type": "clinical_guideline",
+    "verified": true
+  },
+  "64.pdf": {
+    "sha256": "5ed13a13e68c37e981028d68e64f236a4e86790a897af5b1150cb9282f6b8baa",
+    "title": "64.pdf",
+    "doi": "10.1007/s00408-010-9251-6",
+    "url": "https://doi.org/10.1007/s00408-010-9251-6",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "65.pdf": {
+    "sha256": "60a29488f7013903bf89048d10c6cbdc8eebe285426e9b69fe8a942d6d2465c4",
+    "title": "65.pdf",
+    "doi": "10.1177/17534666251326743",
+    "url": "https://doi.org/10.1177/17534666251326743",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "66.pdf": {
+    "sha256": "07a086eeb2a5ca009af94041ddae736da5f210cc73ab70502068b14215d2e0bb",
+    "title": "Effects of Breathing Exercises in Patients With Chronic Obstructive Pulmonary Disease: Systematic Review and Meta-Analysis",
+    "doi": "10.5535/arm.2019.43.4.509",
+    "url": "https://doi.org/10.5535/arm.2019.43.4.509",
+    "source_type": "systematic_review",
+    "verified": true
+  },
+  "67.pdf": {
+    "sha256": "5cab80ba290d35a14f6b6b2c4f8352bb53a7b1c05c932f20915740fa30c623d9",
+    "title": "Upregulation of miR-196b-5p attenuates BCG uptake via targeting SOCS3 and activating STAT3 in macrophages from patients with long-term cigarette smoking-related active pulmonary tuberculosis",
+    "doi": "10.1186/s12967-018-1654-9",
+    "url": "https://doi.org/10.1186/s12967-018-1654-9",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "68.pdf": {
+    "sha256": "e9e10da044bfc9f8e2d423e7b7e0557ee091040db04168d378959e0a1f0547cc",
+    "title": "European Resuscitation Council Guidelines 2025: First Aid",
+    "doi": "10.1016/j.resuscitation.2025.110752",
+    "url": "https://doi.org/10.1016/j.resuscitation.2025.110752",
+    "source_type": "clinical_guideline",
+    "verified": true
+  },
+  "69.pdf": {
+    "sha256": "2f5ddbadca52aac0ab9f3950487b536209670a82a4d8c4a210143319336d9d64",
+    "title": "69.pdf",
+    "doi": "10.1002/14651858.CD003999.pub6",
+    "url": "https://doi.org/10.1002/14651858.CD003999.pub6",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "70.pdf": {
+    "sha256": "aa06d5b307ca8d5fd4c53ece32eab7d2e392c0c94185d2ec8d513c25e452a612",
+    "title": "70.pdf",
+    "doi": "10.2196/45111",
+    "url": "https://doi.org/10.2196/45111",
+    "source_type": "original_research",
+    "verified": true
+  },
+  "71.pdf": {
+    "sha256": "3686f8d26c4b92b30080c4efec4d84a03443a526fc529b3b66d90b3345112106",
+    "title": "Global Strategy for the Diagnosis, Management, and Prevention of Chronic Obstructive Pulmonary Disease (GOLD Report)",
+    "doi": "",
+    "url": "https://goldcopd.org/",
+    "source_type": "clinical_guideline",
+    "verified": true
+  },
+  "72.pdf": {
+    "sha256": "786b5d3966b029588b1accd876b522083f76ffea8d2ccb46896c3409d437a65c",
+    "title": "Cough (acute): antimicrobial prescribing — NICE Guideline NG120",
+    "doi": "",
+    "url": "https://www.nice.org.uk/guidance/ng120",
+    "source_type": "clinical_guideline",
+    "verified": true
+  },
+  "73.pdf": {
+    "sha256": "450a8ecd0f1d58de5a02a086f48d93159de0cedcf955e8375dcc4e754f4f7879",
+    "title": "Chronic Cough Due to Gastroesophageal Reflux in Adults: CHEST Guideline and Expert Panel Report",
+    "doi": "10.1016/j.chest.2016.08.1458",
+    "url": "https://doi.org/10.1016/j.chest.2016.08.1458",
+    "source_type": "clinical_guideline",
+    "verified": true
+  },
+  "74.pdf": {
+    "sha256": "6c95f0b901501b812ac6289fe5e447eb24ef6568342d72f23f3e48ee2331ed5c",
+    "title": "Airway clearance techniques for chronic obstructive pulmonary disease (Cochrane Review)",
+    "doi": "10.1002/14651858.CD008328.pub2",
+    "url": "https://doi.org/10.1002/14651858.CD008328.pub2",
+    "source_type": "systematic_review",
+    "verified": true
+  },
+  "75.pdf": {
+    "sha256": "965b97784be4ba092c3e1d0e846267be922fa0cfd43a9650ea35400ebb91089f",
+    "title": "Tobacco Cessation: A Manual for Nurses, Health Workers and other Health Professionals (WHO SEARO)",
+    "doi": "",
+    "url": "https://www.who.int/southeastasia",
+    "source_type": "patient_education",
+    "verified": true
+  },
+  "76.pdf": {
+    "sha256": "fe6b4fd444dd15ce421f3920311b1786ec48ae94df841d9c03524b2614be51f3",
+    "title": "WHO consolidated guidelines on tuberculosis. Module 2: screening — systematic screening for tuberculosis disease (2021)",
+    "doi": "",
+    "url": "https://www.who.int/publications/i/item/9789240022676",
+    "source_type": "clinical_guideline",
+    "verified": true
+  },
+  "77.pdf": {
+    "sha256": "b0eebe86b6f8358cdbae7a7d63d891b545251b81c26c3e4a554aa9636394de98",
+    "title": "Practical recommendations for exercise training in patients with COPD",
+    "doi": "10.1183/09059180.00000513",
+    "url": "https://doi.org/10.1183/09059180.00000513",
+    "source_type": "clinical_review",
+    "verified": true
+  },
+  "78.pdf": {
+    "sha256": "ddafb41611c530fd3e66234fcc2cecbe90785b372aa2b63de2f83582eefc2fc4",
+    "title": "Learning to Live with Chronic Obstructive Pulmonary Disease (COPD): A Workbook for Patients, Families, and Caregivers",
+    "doi": "",
+    "url": "",
+    "source_type": "patient_education",
+    "verified": true
+  },
+  "79.pdf": {
+    "sha256": "046f832544691e16872fdd9de49a8ce2382840f6b7ef510848eef76b63b9eebe",
+    "title": "European Resuscitation Council Guidelines 2025: Adult Basic Life Support",
+    "doi": "10.1016/j.resuscitation.2025.110771",
+    "url": "https://doi.org/10.1016/j.resuscitation.2025.110771",
+    "source_type": "clinical_guideline",
+    "verified": true
+  },
+  "80.pdf": {
+    "sha256": "2b38b9b33feb9efdc56a0e5433fadaa4df2851e99d29790aa06ed7142706355a",
+    "title": "2024 Guideline for the Primary Prevention of Stroke: A Guideline From the American Heart Association/American Stroke Association",
+    "doi": "10.1161/STR.0000000000000475",
+    "url": "https://doi.org/10.1161/STR.0000000000000475",
+    "source_type": "clinical_guideline",
+    "verified": true
+  }
+}

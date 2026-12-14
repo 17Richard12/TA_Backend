@@ -1,8 +1,9 @@
 import os
 import json
+import re
 import uuid
 from datetime import datetime, timedelta
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 from fastapi import HTTPException
 import google.generativeai as genai
@@ -15,6 +16,97 @@ from schemas.smoke_schema import normalize_smoke_date_str
 
 DAILY_ACT_COL = "dailyActivities"
 ACT_SUB_COL = "activities"
+
+# Bank aktivitas terkurasi berbasis strategi 4D (Delay, Deep Breathing, Drink Water, Distract),
+# substitusi oral/tangan, latihan pernapasan paru, gerak fisik ringan, dan manajemen pemicu.
+CURATED_SMOKING_CESSATION_ACTIVITIES: List[str] = [
+    "Lakukan latihan napas pursed-lip (tarik 2 detik, hembus 4 detik) selama 3 menit saat muncul craving",
+    "Minum segelas air putih dingin secara perlahan setiap kali keinginan merokok datang",
+    "Terapkan teknik Delay: tunda keinginan merokok selama 10 menit hingga dorongan mereda",
+    "Kunyah permen karet bebas gula atau potongan buah segar sebagai pengganti sensasi rokok di mulut",
+    "Jalan kaki santai selama 10 menit di area bebas asap untuk mengalihkan dorongan merokok",
+    "Sikat gigi atau berkumur dengan obat kumur setelah makan untuk memutus pemicu merokok",
+    "Lakukan peregangan leher, bahu, dan dada selama 5 menit agar tubuh lebih rileks",
+    "Latihan pernapasan diafragma sebanyak 10 siklus untuk membantu melatih kapasitas paru",
+    "Singkirkan asbak, korek api, dan sisa rokok dari meja kerja, saku, atau kamar",
+    "Basuh wajah dengan air dingin lalu minum air hangat untuk menyegarkan pikiran saat stres",
+    "Ganti kebiasaan merokok setelah kopi dengan minum teh hangat tanpa gula atau air lemon",
+    "Remas stress ball atau lakukan peregangan jari selama 3 menit agar tangan tetap sibuk",
+]
+
+# Pola aktivitas sepele/gadget/tidak relevan yang TIDAK BOLEH muncul sebagai pengganti merokok
+_BANNED_TRIVIAL_ACTIVITY_RE = re.compile(
+    r"\b(?:"
+    r"wallpaper|layar\s+kunci|lock\s*screen|tema\s+hp|nada\s+dering|ringtone|"
+    r"ikon\s+(?:hp|aplikasi)|galeri\s+foto|hapus\s+foto|bersihkan\s+cache|"
+    r"media\s+sosial|medsos|tiktok|instagram|facebook|twitter|scroll(?:ing)?|"
+    r"main\s+game|bermain\s+game|game\s+hp|belanja\s+online|e-?commerce|"
+    r"ganti\s+foto\s+profil|ubah\s+avatar|nonton\s+tv|menonton\s+film|"
+    r"ubah\s+font|atur\s+notifikasi|chatting\s+acak"
+    r")\b",
+    re.IGNORECASE,
+)
+
+_LEADING_BULLET_RE = re.compile(r"^\s*(?:\d+[\.\)\-:]\s*|[-•*]\s*)")
+
+
+def _compute_target_activity_count(smoke_count_yesterday: int) -> int:
+    """
+    Menentukan jumlah aktivitas harian yang realistis dan berdampak (3–7 aktivitas),
+    menghindari daftar terlalu panjang (mis. 15 item) yang memicu filler tidak relevan.
+    """
+    count = max(0, int(smoke_count_yesterday or 0))
+    if count == 0:
+        return 3
+    if count <= 4:
+        return 4
+    if count <= 9:
+        return 5
+    if count <= 15:
+        return 6
+    return 7
+
+
+def _is_valid_cessation_activity(text: str) -> bool:
+    cleaned = (text or "").strip()
+    if len(cleaned) < 12 or len(cleaned) > 150:
+        return False
+    if _BANNED_TRIVIAL_ACTIVITY_RE.search(cleaned):
+        return False
+    return True
+
+
+def _sanitize_and_validate_activities(raw_items: Any, target_count: int) -> List[str]:
+    """
+    Membersihkan output LLM, menolak aktivitas sepele/gadget/duplikat,
+    dan melengkapi kekurangannya dari bank aktivitas berhenti merokok terkurasi.
+    """
+    valid: List[str] = []
+    seen = set()
+
+    if isinstance(raw_items, list):
+        for item in raw_items:
+            text = _LEADING_BULLET_RE.sub("", str(item or "").strip()).strip(" \"'")
+            text = re.sub(r"\s+", " ", text)
+            if not _is_valid_cessation_activity(text):
+                continue
+            norm = re.sub(r"\W+", " ", text.lower()).strip()
+            if not norm or norm in seen:
+                continue
+            seen.add(norm)
+            valid.append(text)
+            if len(valid) >= target_count:
+                break
+
+    for fallback in CURATED_SMOKING_CESSATION_ACTIVITIES:
+        if len(valid) >= target_count:
+            break
+        norm = re.sub(r"\W+", " ", fallback.lower()).strip()
+        if norm not in seen:
+            seen.add(norm)
+            valid.append(fallback)
+
+    return valid[:target_count]
 
 
 def _new_id() -> str:
@@ -116,41 +208,62 @@ def get_or_create_daily_activities(payload: GenerateActivitySchema) -> dict:
         print(f"Error fetching smokeCount: {e}")
         smoke_count_yesterday = 0
 
-    target_activities_count = min(max(1, smoke_count_yesterday + 1), 15)
+    target_activities_count = _compute_target_activity_count(smoke_count_yesterday)
+
+    # Ambil riwayat medis singkat pengguna (jika ada) untuk memastikan aktivitas aman & relevan
+    medical_history = ""
+    try:
+        user_snap = db.collection("accounts").document(user_uid).get()
+        if user_snap.exists:
+            medical_history = str((user_snap.to_dict() or {}).get("history") or "").strip()
+    except Exception:
+        medical_history = ""
+
+    history_note = (
+        f"Riwayat kesehatan pengguna: {medical_history}. Pastikan seluruh aktivitas aman bagi kondisi ini."
+        if medical_history
+        else "Riwayat kesehatan khusus tidak tercatat."
+    )
 
     genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
     model = genai.GenerativeModel("gemini-2.5-flash")
 
     prompt = f"""
-    Pengguna ini sedang mencoba berhenti merokok.
-    Kemarin, mereka telah mengonsumsi total {smoke_count_yesterday} batang rokok.
-    Berikan tepat {target_activities_count} aktivitas harian spesifik, praktis, dan sehat yang dapat dilakukan hari ini untuk menggantikan kebiasaan merokok dan mengatasi rasa ingin merokok (craving).
-    
-    Format output HARUS HANYA berupa array JSON berisi {target_activities_count} string, tanpa markdown, tanpa penjelasan tambahan.
-    Contoh output yang valid jika diminta 2 aktivitas: 
-    ["Minum air putih perlahan", "Jalan kaki 15 menit"]
+    Anda adalah konselor klinis berhenti merokok dan kesehatan paru.
+    Pengguna ini sedang dalam program berhenti merokok.
+    Kemarin, pengguna mengonsumsi {smoke_count_yesterday} batang rokok.
+    {history_note}
+
+    Berikan TEPAT {target_activities_count} aktivitas harian dalam Bahasa Indonesia yang:
+    1. EFEKTIF & BERDAMPAK LANGSUNG untuk menggantikan kebiasaan merokok, meredakan craving (keinginan merokok), atau membantu pemulihan fungsi paru.
+    2. MUDAH DIKERJAKAN hari ini oleh siapa saja tanpa alat mahal, dengan durasi/target konkret (sekitar 2–15 menit).
+    3. Beragam dan berbasis metode klinis berhenti merokok (kombinasikan kategori berikut):
+       - Strategi 4D: Delay (menunda 5–10 menit), Deep Breathing (pernapasan pursed-lip / diafragma), Drink Water (minum air putih perlahan), Distract sehat.
+       - Substitusi oral & tangan (mis. permen karet bebas gula, potongan buah, sikat gigi setelah makan, meremas stress ball).
+       - Gerak fisik ringan & relaksasi (mis. jalan kaki santai 10 menit, peregangan dada/bahu 5 menit, membasuh wajah dengan air dingin).
+       - Manajemen pemicu/lingkungan (mis. menyingkirkan asbak/korek, mengganti rutinitas kopi-rokok dengan teh hangat tanpa gula, menjauhi area berasap).
+    4. LARANGAN KERAS: JANGAN PERNAH menyarankan aktivitas sepele, tidak relevan, atau berbasis layar/gadget seperti mengganti wallpaper HP, merapikan foto/ikon HP, bermain game HP, scrolling media sosial, belanja online, menonton TV/film acak, atau aktivitas pasif lain yang tidak membantu mengatasi kebiasaan merokok.
+    5. Setiap item maksimal 16 kata, jelas, operasional, dan tanpa nomor urut di awal kalimat.
+
+    Format output HARUS HANYA berupa array JSON valid berisi tepat {target_activities_count} string, tanpa markdown dan tanpa penjelasan tambahan.
+    Contoh output valid untuk 3 aktivitas:
+    ["Lakukan napas pursed-lip (tarik 2 detik, hembus 4 detik) selama 3 menit saat craving", "Minum segelas air putih dingin perlahan ketika dorongan merokok muncul", "Jalan kaki santai 10 menit di luar ruangan setelah makan"]
     """
 
     try:
-        response = model.generate_content(prompt)
-        raw_text = response.text.strip().strip("```json").strip("```").strip()
-        activities_list = json.loads(raw_text)
-        if not isinstance(activities_list, list):
+        response = model.generate_content(
+            prompt,
+            generation_config={"temperature": 0.4},
+        )
+        raw_text = response.text.strip()
+        raw_text = re.sub(r"^```(?:json)?|```$", "", raw_text, flags=re.M).strip()
+        parsed = json.loads(raw_text)
+        if not isinstance(parsed, list):
             raise ValueError("Invalid JSON list from Gemini")
+        activities_list = _sanitize_and_validate_activities(parsed, target_activities_count)
     except Exception as e:
         print(f"Error calling Gemini or parsing JSON: {e}")
-        default_acts = [
-            "Latihan Napas Dalam (Deep Breathing)",
-            "Minum segelas air putih perlahan",
-            "Jalan kaki singkat selama 10 menit",
-            "Mengunyah permen karet bebas gula",
-            "Mencuci muka dengan air dingin",
-            "Mendengarkan musik relaksasi",
-            "Membaca buku 15 menit",
-        ]
-        activities_list = default_acts[:target_activities_count]
-        while len(activities_list) < target_activities_count:
-            activities_list.append("Minum air putih tambahan")
+        activities_list = _sanitize_and_validate_activities([], target_activities_count)
 
     # Gunakan deterministic ID agar tidak terjadi duplikasi dokumen harian
     daily_activity_id = f"{user_uid}_{timestamp}"

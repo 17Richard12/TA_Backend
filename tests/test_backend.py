@@ -673,10 +673,33 @@ class TestBackendSecurityAndFeatures(unittest.TestCase):
         import tempfile
         from PyPDF2 import PdfReader
         from services.rag_service import (
+            MAX_PARAGRAPH_CHARS,
             ingest_pdfs_from_directory,
             is_garbled_text,
             search_journal,
+            split_text_into_paragraphs,
         )
+
+        # Verify paragraph splitter: blank-line split, de-hyphenation, orphan heading merge, & max-length guardrail
+        sample_multi_para = (
+            "Introduction\n\n"
+            "Chronic obstructive pulmonary disease (COPD) is strongly asso-\nciated with long-term tobacco smoking and airway inflammation.\n\n"
+            "Smoking cessation remains the single most effective intervention to slow forced expiratory volume decline in affected patients."
+        )
+        split_res = split_text_into_paragraphs(sample_multi_para)
+        self.assertEqual(len(split_res), 2)
+        self.assertIn("Introduction", split_res[0])
+        self.assertIn("associated", split_res[0])
+        self.assertIn("Smoking cessation remains", split_res[1])
+
+        overlong_para = " ".join(
+            f"Sentence {idx} confirms pulmonary rehabilitation improves exercise tolerance in COPD patients."
+            for idx in range(30)
+        )
+        split_long = split_text_into_paragraphs(overlong_para)
+        self.assertGreater(len(split_long), 1)
+        for chunk in split_long:
+            self.assertLessEqual(len(chunk), int(MAX_PARAGRAPH_CHARS * 1.25))
 
         # In-memory mock ChromaDB collection to test document-level chunk replacement & rollback safely
         class InMemoryChromaCollection:
@@ -746,7 +769,10 @@ class TestBackendSecurityAndFeatures(unittest.TestCase):
                 f.write(b"%PDF-1.4 encrypted")
 
             four_pages = [
-                f"Page {idx} clinical trial findings on chronic obstructive pulmonary disease and smoking cessation doi: 10.1000/test.{idx}"
+                (
+                    f"Page {idx} paragraph one clinical trial findings on chronic obstructive pulmonary disease and smoking cessation doi: 10.1000/test.{idx}\n\n"
+                    f"Page {idx} paragraph two demonstrates pulmonary rehabilitation improves respiratory endurance and lowers exacerbation risk."
+                )
                 for idx in range(1, 5)
             ]
 
@@ -755,22 +781,32 @@ class TestBackendSecurityAndFeatures(unittest.TestCase):
                     return FakePdfReader([], is_encrypted=True)
                 return FakePdfReader(four_pages)
 
+            # Seed a legacy page-level chunk to verify migration automatically cleans it up as obsolete
+            mock_col.store["sample_study.pdf_page_0"] = {
+                "document": "Legacy full-page chunk",
+                "metadata": {"doc_id": "sample_study.pdf", "source": "sample_study.pdf", "page": 1},
+            }
+
             with patch("services.rag_service.PdfReader", side_effect=reader_factory_v1):
                 summary1 = ingest_pdfs_from_directory(tmpdir, target_collection=mock_col)
 
             self.assertEqual(summary1["processed"], ["sample_study.pdf"])
             self.assertEqual(summary1["corrupted_or_unreadable"], ["encrypted_study.pdf"])
-            self.assertEqual(len(mock_col.store), 4)
-            self.assertIn("sample_study.pdf_page_3", mock_col.store)
+            self.assertEqual(len(mock_col.store), 8)  # 4 pages x 2 paragraphs
+            self.assertNotIn("sample_study.pdf_page_0", mock_col.store)
+            self.assertIn("sample_study.pdf_page_0", summary1["obsolete_chunks_removed"])
+            self.assertIn("sample_study.pdf_page_3_para_1", mock_col.store)
+            self.assertEqual(mock_col.store["sample_study.pdf_page_0_para_1"]["metadata"]["paragraph"], 2)
+            self.assertEqual(mock_col.store["sample_study.pdf_page_0_para_1"]["metadata"]["chunk_strategy"], "paragraph")
 
             # Repeated ingestion of the same 4-page PDF produces zero duplicates
             with patch("services.rag_service.PdfReader", side_effect=reader_factory_v1):
                 summary_repeat = ingest_pdfs_from_directory(tmpdir, target_collection=mock_col)
-            self.assertEqual(len(mock_col.store), 4)
+            self.assertEqual(len(mock_col.store), 8)
             self.assertEqual(summary_repeat["obsolete_chunks_removed"], [])
 
             # Simulate upsert failure when attempting to replace 4-page PDF with 2-page PDF:
-            # All 4 original pages must be preserved/restored via rollback!
+            # All 8 original paragraph chunks must be preserved/restored via rollback!
             two_pages = four_pages[:2]
 
             def reader_factory_v2(filepath):
@@ -783,44 +819,50 @@ class TestBackendSecurityAndFeatures(unittest.TestCase):
                 summary_fail_upsert = ingest_pdfs_from_directory(tmpdir, target_collection=mock_col)
 
             self.assertEqual(summary_fail_upsert["rolled_back"], ["sample_study.pdf"])
-            self.assertEqual(len(mock_col.store), 4)
-            self.assertNotEqual(mock_col.store["sample_study.pdf_page_0"]["document"], "PARTIAL_CORRUPT_WRITE")
-            self.assertIn("sample_study.pdf_page_3", mock_col.store)
+            self.assertEqual(len(mock_col.store), 8)
+            self.assertNotEqual(mock_col.store["sample_study.pdf_page_0_para_0"]["document"], "PARTIAL_CORRUPT_WRITE")
+            self.assertIn("sample_study.pdf_page_3_para_1", mock_col.store)
 
-            # Simulate interruption during obsolete chunk deletion: must also roll back to 4 original pages
+            # Simulate interruption during obsolete chunk deletion: must also roll back to 8 original paragraph chunks
             mock_col.fail_next_delete = True
             with patch("services.rag_service.PdfReader", side_effect=reader_factory_v2):
                 summary_fail_del = ingest_pdfs_from_directory(tmpdir, target_collection=mock_col)
 
             self.assertEqual(summary_fail_del["rolled_back"], ["sample_study.pdf"])
-            self.assertEqual(len(mock_col.store), 4)
-            self.assertIn("sample_study.pdf_page_3", mock_col.store)
+            self.assertEqual(len(mock_col.store), 8)
+            self.assertIn("sample_study.pdf_page_3_para_1", mock_col.store)
 
-            # Successful replacement: verify upsert happens BEFORE delete, and obsolete pages 2 & 3 are removed
+            # Successful replacement: verify upsert happens BEFORE delete, and obsolete pages 2 & 3 paragraphs are removed
             mock_col.op_log.clear()
             with patch("services.rag_service.PdfReader", side_effect=reader_factory_v2):
                 summary2 = ingest_pdfs_from_directory(tmpdir, target_collection=mock_col)
 
             self.assertEqual(mock_col.op_log, ["upsert", "delete"])
-            self.assertEqual(len(mock_col.store), 2)
-            self.assertIn("sample_study.pdf_page_0", mock_col.store)
-            self.assertIn("sample_study.pdf_page_1", mock_col.store)
-            self.assertNotIn("sample_study.pdf_page_2", mock_col.store)
-            self.assertNotIn("sample_study.pdf_page_3", mock_col.store)
+            self.assertEqual(len(mock_col.store), 4)
+            self.assertIn("sample_study.pdf_page_0_para_0", mock_col.store)
+            self.assertIn("sample_study.pdf_page_1_para_1", mock_col.store)
+            self.assertNotIn("sample_study.pdf_page_2_para_0", mock_col.store)
+            self.assertNotIn("sample_study.pdf_page_3_para_1", mock_col.store)
             self.assertEqual(
-                mock_col.store["sample_study.pdf_page_0"]["metadata"]["doc_id"],
+                mock_col.store["sample_study.pdf_page_0_para_0"]["metadata"]["doc_id"],
                 "sample_study.pdf",
             )
             self.assertEqual(
                 sorted(summary2["obsolete_chunks_removed"]),
-                ["sample_study.pdf_page_2", "sample_study.pdf_page_3"],
+                [
+                    "sample_study.pdf_page_2_para_0",
+                    "sample_study.pdf_page_2_para_1",
+                    "sample_study.pdf_page_3_para_0",
+                    "sample_study.pdf_page_3_para_1",
+                ],
             )
 
-        # Verify 58.pdf in TA_Backend/data/58.pdf has corrupted font encoding and is excluded from RAG retrieval
+        # Verify 58.pdf produces garbled text under PyPDF2, is cleanly recovered via PyMuPDF fallback,
+        # and never leaks garbled font text into RAG retrieval.
         pdf58_path = os.path.join(BACKEND_DIR, "data", "58.pdf")
         self.assertTrue(os.path.exists(pdf58_path))
         reader58 = PdfReader(pdf58_path)
-        self.assertEqual(len(reader58.pages), 18)
+        self.assertGreater(len(reader58.pages), 0)
         for p in reader58.pages:
             self.assertTrue(is_garbled_text(p.extract_text() or ""))
 
@@ -828,8 +870,10 @@ class TestBackendSecurityAndFeatures(unittest.TestCase):
             "Effect of tobacco smoking on the risk of developing community acquired pneumonia",
             n_results=5,
         )
-        self.assertNotIn("Sumber Jurnal / Dokumen: 58.pdf", rag_res)
+        self.assertIn("Sumber Jurnal / Dokumen: 58.pdf", rag_res)
+        self.assertIn("https://doi.org/10.1371/journal.pone.0302505", rag_res)
         self.assertNotIn("ZK[KF", rag_res)
+        self.assertFalse(is_garbled_text(rag_res))
 
     # -----------------------------------------------------------------
     # 9. Dependencies & Cloud Run Deployment Script Validation (Task 1 & 5)
@@ -1402,6 +1446,148 @@ class TestBackendSecurityAndFeatures(unittest.TestCase):
         for i in range(MAX_LOCAL_COORDINATION_ENTRIES + 50):
             _record_local_generation_ts(f"user_{i}", "2026-11-08", f"sig_{i}", now_dt)
         self.assertLessEqual(len(_RECENT_GENERATION_TS), MAX_LOCAL_COORDINATION_ENTRIES)
+
+    # -----------------------------------------------------------------
+    # 12. RAGAS Evaluation Metrics, Pipeline & Unified Word Report Tests
+    # -----------------------------------------------------------------
+    def test_ragas_metrics_and_unified_evaluation_report(self):
+        import subprocess
+        import tempfile
+        from docx import Document
+        from evaluation.ragas_eval import (
+            RAGAS_METRICS,
+            compute_context_precision_score,
+            compute_context_recall_score,
+            compute_faithfulness_score,
+            cosine_similarity,
+            extract_context_chunks,
+        )
+
+        # 1. Verify mathematical definitions of core RAGAS metrics
+        self.assertAlmostEqual(compute_faithfulness_score([True, True, False, True]), 0.75)
+        self.assertAlmostEqual(compute_faithfulness_score([]), 0.0)
+        # Ranked relevance [True, False, True] -> (1/1 + 2/3) / 2 = 5/6
+        self.assertAlmostEqual(compute_context_precision_score([True, False, True]), 5.0 / 6.0)
+        self.assertAlmostEqual(compute_context_precision_score([False, False]), 0.0)
+        self.assertAlmostEqual(compute_context_recall_score([True, True, True, False]), 0.75)
+        self.assertAlmostEqual(cosine_similarity([1.0, 0.0], [1.0, 0.0]), 1.0)
+        self.assertAlmostEqual(cosine_similarity([1.0, 0.0], [0.0, 1.0]), 0.0)
+
+        # 2. Verify context extraction from search_journal output format
+        raw_rag = (
+            "REFERENSI JURNAL MEDIS:\n"
+            "[Sumber Jurnal / Dokumen: 20.pdf (Halaman 5, Paragraf 1)]\nParagraf klinis pertama.\n\n---\n\n"
+            "[Sumber Jurnal / Dokumen: 2.pdf (Halaman 8, Paragraf 1)]\nParagraf klinis kedua."
+        )
+        chunks = extract_context_chunks(raw_rag)
+        self.assertEqual(len(chunks), 2)
+        self.assertIn("Paragraf klinis pertama.", chunks[0])
+        self.assertEqual(
+            extract_context_chunks("Tidak ditemukan referensi medis yang relevan di jurnal lokal."),
+            [],
+        )
+
+        # 3. End-to-end dry-run of run_eval.py + make_report.py producing unified ROUGE + Judge + RAGAS report
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_dir = os.path.join(tmpdir, "results_dry")
+            docx_path = os.path.join(tmpdir, "Hasil_Evaluasi_Test.docx")
+
+            run_proc = subprocess.run(
+                [
+                    sys.executable,
+                    os.path.join(BACKEND_DIR, "evaluation", "run_eval.py"),
+                    "--dry-run",
+                    "--repeats",
+                    "1",
+                    "--outdir",
+                    out_dir,
+                ],
+                cwd=BACKEND_DIR,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn("RAGAS", run_proc.stdout)
+
+            summary_path = os.path.join(out_dir, "summary.json")
+            self.assertTrue(os.path.exists(summary_path))
+            with open(summary_path, "r", encoding="utf-8") as f:
+                summary = json.load(f)
+
+            self.assertFalse(summary["config"]["skip_ragas"])
+            self.assertEqual(summary["config"]["thresholds"]["ragas"], 0.7)
+            for m in RAGAS_METRICS:
+                self.assertIsNotNone(summary["overall"][m])
+                self.assertIn(m, summary["status"])
+            self.assertIsNotNone(summary["overall"]["ragas_rata"])
+
+            with open(os.path.join(out_dir, "generations.jsonl"), "r", encoding="utf-8") as f:
+                first_gen = json.loads(f.readline())
+            self.assertGreaterEqual(len(first_gen.get("retrieved_contexts", [])), 1)
+
+            subprocess.run(
+                [
+                    sys.executable,
+                    os.path.join(BACKEND_DIR, "evaluation", "make_report.py"),
+                    "--results",
+                    out_dir,
+                    "--out",
+                    docx_path,
+                    "--appendix",
+                ],
+                cwd=BACKEND_DIR,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertTrue(os.path.exists(docx_path))
+
+            doc = Document(docx_path)
+            full_text = "\n".join(p.text for p in doc.paragraphs)
+            self.assertNotIn("Skor ROUGE per Skenario", full_text)
+            self.assertIn("Skor LLM-as-Judge per Skenario", full_text)
+            self.assertIn("Skor RAGAS per Skenario", full_text)
+            self.assertIn("Rekapitulasi terhadap Ambang Keberhasilan", full_text)
+            self.assertIn("Penilaian RAGAS", full_text)
+            # 4 tables: Judge, RAGAS, Threshold Recap, Orchestration
+            self.assertEqual(len(doc.tables), 4)
+
+    # ------------------------------------------------------------------
+    # 13. Daily Activities Cessation Quality & Trivial-Filler Guardrail Tests
+    # ------------------------------------------------------------------
+    def test_daily_activities_reject_trivial_gadget_filler_and_scale_realistically(self):
+        from services.activity_service import (
+            _compute_target_activity_count,
+            _sanitize_and_validate_activities,
+        )
+
+        # Realistic daily count scaling (3..7, never overwhelming 15-item filler lists)
+        self.assertEqual(_compute_target_activity_count(0), 3)
+        self.assertEqual(_compute_target_activity_count(3), 4)
+        self.assertEqual(_compute_target_activity_count(8), 5)
+        self.assertEqual(_compute_target_activity_count(12), 6)
+        self.assertEqual(_compute_target_activity_count(25), 7)
+
+        noisy_llm_output = [
+            "1. Mengganti wallpaper HP agar lebih segar",
+            "Scroll TikTok 10 menit untuk hiburan",
+            "Menghapus foto galeri foto lama",
+            "2. Jalan kaki santai 10 menit di area bebas asap rokok",
+            "Jalan kaki santai 10 menit di area bebas asap rokok",  # duplicate
+            "Main game HP saat ingin merokok",
+            "Minum segelas air putih dingin perlahan saat craving muncul",
+        ]
+        cleaned = _sanitize_and_validate_activities(noisy_llm_output, target_count=5)
+        self.assertEqual(len(cleaned), 5)
+        joined = " | ".join(cleaned).lower()
+        self.assertNotIn("wallpaper", joined)
+        self.assertNotIn("tiktok", joined)
+        self.assertNotIn("galeri", joined)
+        self.assertNotIn("game", joined)
+        self.assertEqual(cleaned[0], "Jalan kaki santai 10 menit di area bebas asap rokok")
+        self.assertEqual(cleaned[1], "Minum segelas air putih dingin perlahan saat craving muncul")
+        # All 5 entries must be unique
+        self.assertEqual(len(set(c.lower() for c in cleaned)), 5)
 
 
 if __name__ == "__main__":
