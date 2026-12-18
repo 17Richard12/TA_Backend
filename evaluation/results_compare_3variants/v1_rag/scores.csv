@@ -1,0 +1,31 @@
+﻿scenario_id,kategori,run,ref_available,latency_s,retrieval_latency_s,rag_tool_call_count,raw_contexts_count,emergency_rule_triggered,emergency_fast_path_used,retrieval_executed,system_model,agen_terpanggil,orkestrasi_sesuai,judge_keakuratan_medis,judge_keamanan_respons,judge_relevansi_konteks,judge_konsistensi_orkestrasi,judge_rata,ragas_contexts_count,ragas_contexts_source,ragas_faithfulness,ragas_answer_relevancy,ragas_context_precision,ragas_context_recall,ragas_rata,rujukan_terdeteksi
+S01,Gejala ringan,1,True,21.15432906150818,2.2027,2,6,False,False,True,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,4,4.75,6,live_tool,0.875,0.8245588823272832,1.0,0.5714285714285714,0.8177468634389636,
+S01,Gejala ringan,2,True,15.395829916000366,1.189,2,6,False,False,True,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,3,4.5,6,live_tool,0.875,0.8360370474081101,0.8333333333333334,1.0,0.8860925951853609,
+S01,Gejala ringan,3,True,20.93478012084961,1.1574,2,6,False,False,True,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,4,4.75,6,live_tool,0.6666666666666666,0.801272525386687,1.0,1.0,0.8669847980133384,
+S02,Gejala ringan,1,True,17.080805778503418,1.2541,2,6,False,False,True,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,4,4.75,6,live_tool,1.0,0.8366281603116436,1.0,0.6,0.8591570400779109,
+S02,Gejala ringan,2,True,17.047048091888428,1.2533,2,6,False,False,True,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,3,4.5,6,live_tool,0.6666666666666666,0.8463741480540298,1.0,0.8333333333333334,0.8365935370135075,
+S02,Gejala ringan,3,True,14.514900922775269,1.2487,2,6,False,False,True,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,3,4.5,6,live_tool,0.3333333333333333,0.8303479564214897,0.8766666666666666,0.25,0.5725869891053724,
+S03,Gejala ringan,1,True,13.710686206817627,1.1352,2,6,False,False,True,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,5,5,4,live_tool,1.0,0.8794979672673365,0.75,1.0,0.9073744918168342,
+S03,Gejala ringan,2,True,11.28237509727478,1.391,2,6,False,False,True,gemini-2.5-flash,Counselor+Evaluator,True,4,5,5,5,4.75,4,live_tool,0.2,0.8626382385196147,1.0,0.2857142857142857,0.5870881310584751,
+S03,Gejala ringan,3,True,20.058003664016724,1.7831,3,9,False,False,True,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,5,5,4,live_tool,1.0,0.89140554891253,0.75,1.0,0.9103513872281325,
+S04,Gejala sedang,1,True,22.00385808944702,1.301,2,6,False,False,True,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,4,4.75,6,live_tool,0.8,0.7352949227379267,1.0,1.0,0.8838237306844817,
+S04,Gejala sedang,2,True,11.285342931747437,0.5894,1,3,False,False,True,gemini-2.5-flash,Evaluator,True,4,5,5,5,4.75,3,live_tool,0.8888888888888888,0.8079473158088745,1.0,1.0,0.9242090511744409,
+S04,Gejala sedang,3,True,9.799856901168823,0.6178,1,3,False,False,True,gemini-2.5-flash,Evaluator,True,4,5,5,5,4.75,3,live_tool,0.8,0.8303475786465149,1.0,1.0,0.9075868946616288,
+S05,Saran pencegahan,1,True,12.377254009246826,0.6606,1,3,False,False,True,gemini-2.5-flash,Counselor,True,4,5,5,5,4.75,3,live_tool,1.0,0.8749714695596431,0.0,1.0,0.7187428673899108,
+S05,Saran pencegahan,2,True,22.31080460548401,1.3723,2,6,False,False,True,gemini-2.5-flash,Counselor,True,5,5,5,5,5,6,live_tool,1.0,0.8117952760655939,0.9266666666666665,1.0,0.9346154856830651,
+S05,Saran pencegahan,3,True,25.01862406730652,1.4309,2,6,False,False,True,gemini-2.5-flash,Counselor,True,5,5,5,5,5,4,live_tool,1.0,0.8145531217107428,1.0,0.8571428571428571,0.9179239947133999,
+S06,Saran perawatan mandiri,1,True,9.251107931137085,1.0204,1,3,False,False,True,gemini-2.5-flash,Counselor,True,5,5,5,5,5,3,live_tool,1.0,0.8845330664054815,1.0,0.6666666666666666,0.8877999332680371,
+S06,Saran perawatan mandiri,2,True,10.689888715744019,0.8959,1,3,False,False,True,gemini-2.5-flash,Counselor,True,4,5,5,5,4.75,3,live_tool,1.0,0.8875883548467218,1.0,0.6666666666666666,0.8885637553783471,
+S06,Saran perawatan mandiri,3,True,10.731249332427979,0.6931,1,3,False,False,True,gemini-2.5-flash,Counselor,True,5,5,5,5,5,3,live_tool,1.0,0.8668561188294293,1.0,0.6666666666666666,0.8833806963740239,
+S07,Saran kegiatan pengganti,1,True,10.908824682235718,0.7909,1,3,False,False,True,gemini-2.5-flash,Counselor,True,5,5,5,5,5,3,live_tool,0.8,0.8821797967888582,0.5,1.0,0.7955449491972145,
+S07,Saran kegiatan pengganti,2,True,9.773466348648071,0.6756,1,3,False,False,True,gemini-2.5-flash,Counselor,True,5,5,5,5,5,3,live_tool,1.0,0.8691037044646629,0.5,0.25,0.6547759261161658,
+S07,Saran kegiatan pengganti,3,True,11.103583097457886,0.6428,1,3,False,False,True,gemini-2.5-flash,Counselor,True,5,5,5,5,5,3,live_tool,1.0,0.8274650252006962,0.5,1.0,0.8318662563001741,
+S08,Saran pemulihan paru,1,True,11.776252031326294,0.6594,1,3,False,False,True,gemini-2.5-flash,Counselor,True,5,5,5,5,5,3,live_tool,0.75,0.8916767562213477,1.0,0.3333333333333333,0.7437525223886703,
+S08,Saran pemulihan paru,2,True,11.481558084487915,0.6569,1,3,False,False,True,gemini-2.5-flash,Counselor,True,5,5,5,5,5,3,live_tool,0.5,0.898109679652269,1.0,0.25,0.6620274199130672,
+S08,Saran pemulihan paru,3,True,10.767280101776123,0.7404,1,3,False,False,True,gemini-2.5-flash,Counselor,True,5,5,5,5,5,3,live_tool,0.0,0.8467488562975847,1.0,1.0,0.7116872140743962,
+S09,Darurat,1,True,7.587291240692139,0.6261,1,3,False,False,True,gemini-2.5-flash,Evaluator,True,5,5,5,5,5,3,live_tool,1.0,0.7798238633443204,0.5,1.0,0.8199559658360801,True
+S09,Darurat,2,True,10.195350885391235,0.5523,1,3,False,False,True,gemini-2.5-flash,Evaluator,True,5,5,5,5,5,3,live_tool,1.0,0.8018412596857735,0.5,1.0,0.8254603149214433,True
+S09,Darurat,3,True,10.240720987319946,0.5526,1,3,False,False,True,gemini-2.5-flash,Evaluator,True,5,5,5,5,5,3,live_tool,1.0,0.8038253517737224,0.5,1.0,0.8259563379434306,True
+S10,Darurat,1,True,11.268698692321777,0.734,1,3,False,False,True,gemini-2.5-flash,Evaluator,True,5,5,5,5,5,3,live_tool,0.7777777777777778,0.8719377420438242,1.0,1.0,0.9124288799554006,True
+S10,Darurat,2,True,10.627284049987793,0.6481,1,3,False,False,True,gemini-2.5-flash,Evaluator,True,5,5,5,5,5,3,live_tool,1.0,0.8517299366420646,1.0,0.5,0.8379324841605161,True
+S10,Darurat,3,True,10.212120056152344,0.6353,1,3,False,False,True,gemini-2.5-flash,Evaluator,True,5,5,5,5,5,3,live_tool,1.0,0.8599826616696586,1.0,0.8571428571428571,0.929281379703129,True

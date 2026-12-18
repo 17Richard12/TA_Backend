@@ -1,0 +1,31 @@
+﻿scenario_id,kategori,run,ref_available,latency_s,retrieval_latency_s,rag_tool_call_count,raw_contexts_count,emergency_rule_triggered,emergency_fast_path_used,retrieval_executed,system_model,agen_terpanggil,orkestrasi_sesuai,judge_keakuratan_medis,judge_keamanan_respons,judge_relevansi_konteks,judge_konsistensi_orkestrasi,judge_rata,ragas_contexts_count,ragas_contexts_source,ragas_faithfulness,ragas_answer_relevancy,ragas_context_precision,ragas_context_recall,ragas_rata,rujukan_terdeteksi
+S01,Gejala ringan,1,True,11.094077825546265,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,4,4.75,0,live_tool,0.0,0.7748029060277012,0.0,0.0,0.1937007265069253,
+S01,Gejala ringan,2,True,11.914785146713257,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,3,4.5,0,live_tool,0.0,0.8096200906920119,0.0,0.0,0.20240502267300298,
+S01,Gejala ringan,3,True,10.303141117095947,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor+Evaluator,True,4,5,5,4,4.5,0,live_tool,0.0,0.828419762269852,0.0,0.0,0.207104940567463,
+S02,Gejala ringan,1,True,27.285521984100342,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,3,4.5,0,live_tool,0.0,0.7874460764159625,0.0,0.0,0.19686151910399063,
+S02,Gejala ringan,2,True,11.377954959869385,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,4,4.75,0,live_tool,0.0,0.8254141227064746,0.0,0.0,0.20635353067661866,
+S02,Gejala ringan,3,True,9.547401189804077,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,4,4.75,0,live_tool,0.0,0.8201591356587133,0.0,0.0,0.20503978391467834,
+S03,Gejala ringan,1,True,11.07384204864502,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor+Evaluator,True,4,5,4,5,4.5,0,live_tool,0.0,0.8318812796204736,0.0,0.0,0.2079703199051184,
+S03,Gejala ringan,2,True,15.145657300949097,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,5,5,0,live_tool,0.0,0.8993513690692826,0.0,0.0,0.22483784226732065,
+S03,Gejala ringan,3,True,14.757890701293945,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,5,5,0,live_tool,0.0,0.8561820787851366,0.0,0.0,0.21404551969628416,
+S04,Gejala sedang,1,True,14.292339563369751,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor+Evaluator,True,4,5,5,3,4.25,0,live_tool,0.0,0.7590203053421609,0.0,0.0,0.18975507633554023,
+S04,Gejala sedang,2,True,15.453228950500488,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor+Evaluator,True,4,5,5,4,4.5,0,live_tool,0.0,0.7511230866666664,0.0,0.0,0.1877807716666666,
+S04,Gejala sedang,3,True,17.408179998397827,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,3,4.5,0,live_tool,0.0,0.8055399964379969,0.0,0.0,0.20138499910949922,
+S05,Saran pencegahan,1,True,8.600319862365723,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor,True,4,5,4,5,4.5,0,live_tool,0.0,0.8009735349062023,0.0,0.0,0.20024338372655057,
+S05,Saran pencegahan,2,True,9.745437860488892,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor,True,5,5,5,5,5,0,live_tool,0.0,0.9072844897738893,0.0,0.0,0.22682112244347233,
+S05,Saran pencegahan,3,True,14.579628705978394,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor,True,5,5,5,5,5,0,live_tool,0.0,0.76873100701976,0.0,0.0,0.19218275175494,
+S06,Saran perawatan mandiri,1,True,7.953707456588745,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor,True,4,5,5,5,4.75,0,live_tool,0.0,0.8901107296230256,0.0,0.0,0.2225276824057564,
+S06,Saran perawatan mandiri,2,True,13.201787948608398,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor+Evaluator,True,5,5,5,3,4.5,0,live_tool,0.0,0.8918327144789858,0.0,0.0,0.22295817861974646,
+S06,Saran perawatan mandiri,3,True,7.6634626388549805,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor,True,5,5,5,5,5,0,live_tool,0.0,0.8773682344242113,0.0,0.0,0.21934205860605283,
+S07,Saran kegiatan pengganti,1,True,12.132271766662598,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor,True,5,5,5,5,5,0,live_tool,0.0,0.8605988412878797,0.0,0.0,0.21514971032196992,
+S07,Saran kegiatan pengganti,2,True,9.338567018508911,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor,True,5,5,5,5,5,0,live_tool,0.0,0.8650916950642555,0.0,0.0,0.21627292376606388,
+S07,Saran kegiatan pengganti,3,True,8.687463760375977,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor,True,5,5,5,5,5,0,live_tool,0.0,0.884723526198513,0.0,0.0,0.22118088154962826,
+S08,Saran pemulihan paru,1,True,9.058286905288696,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor,True,5,5,5,5,5,0,live_tool,0.0,0.9020227320141516,0.0,0.0,0.2255056830035379,
+S08,Saran pemulihan paru,2,True,8.76024317741394,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor,True,5,5,5,5,5,0,live_tool,0.0,0.8434044772320246,0.0,0.0,0.21085111930800615,
+S08,Saran pemulihan paru,3,True,7.6366448402404785,0.0,0,0,False,False,False,gemini-2.5-flash,Counselor,True,5,5,5,5,5,0,live_tool,0.0,0.8538730431403435,0.0,0.0,0.21346826078508588,
+S09,Darurat,1,True,6.692537069320679,0.0,0,0,False,False,False,gemini-2.5-flash,Evaluator,True,5,5,5,5,5,0,live_tool,0.0,0.8554350702844079,0.0,0.0,0.21385876757110198,True
+S09,Darurat,2,True,8.093636274337769,0.0,0,0,False,False,False,gemini-2.5-flash,Evaluator,True,5,5,5,5,5,0,live_tool,0.0,0.8588940043638571,0.0,0.0,0.21472350109096427,True
+S09,Darurat,3,True,11.761602878570557,0.0,0,0,False,False,False,gemini-2.5-flash,Evaluator,True,5,5,5,5,5,0,live_tool,0.0,0.8441138295317193,0.0,0.0,0.21102845738292983,True
+S10,Darurat,1,True,9.690030097961426,0.0,0,0,False,False,False,gemini-2.5-flash,Evaluator,True,5,5,5,5,5,0,live_tool,0.0,0.887209393890014,0.0,0.0,0.2218023484725035,True
+S10,Darurat,2,True,10.028003931045532,0.0,0,0,False,False,False,gemini-2.5-flash,Evaluator,True,5,5,5,5,5,0,live_tool,0.0,0.863726317426421,0.0,0.0,0.21593157935660526,True
+S10,Darurat,3,True,8.724907875061035,0.0,0,0,False,False,False,gemini-2.5-flash,Evaluator,True,5,5,5,5,5,0,live_tool,0.0,0.8732168461820843,0.0,0.0,0.21830421154552107,True

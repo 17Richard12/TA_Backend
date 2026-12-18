@@ -438,16 +438,23 @@ ATURAN PENCARIAN JURNAL:
    "tobacco craving alternative activities chewing gum
    walking social support trigger management"
 
-   Contoh query pemulihan paru:
-
-   "smoking cessation recovery mucociliary clearance
-   former smokers"
+   Contoh query latihan & pemulihan fungsi paru:
 
    "diaphragmatic breathing pursed lip breathing
    step by step technique duration frequency"
 
    "adult physical activity aerobic exercise moderate
    intensity talk test resistance training"
+
+   (Catatan: apabila pengguna meminta latihan atau aktivitas
+   untuk memulihkan fungsi paru, WAJIB lakukan pencarian
+   terpisah untuk teknik latihan pernapasan DAN aktivitas
+   fisik/aerobik, jangan hanya mencari mekanisme mukosiliar.)
+
+   Contoh query gejala batuk sementara setelah berhenti merokok:
+
+   "smoking cessation recovery mucociliary clearance
+   former smokers"
 
    Contoh query pencegahan:
 

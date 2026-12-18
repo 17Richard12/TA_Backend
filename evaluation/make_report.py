@@ -86,9 +86,11 @@ def main():
     has_ragas = (not cfg.get("skip_ragas", True)) and any(ov.get(m) is not None for m, _ in RAGAS_DIMS)
     ragas_model = cfg.get("ragas_model") or cfg.get("judge_model") or "-"
 
+    chunk_strategy = (cfg.get("retrieval_config") or {}).get("chunk_strategy", "paragraph")
+    chunk_label = "dokumen teks penuh (full-text)" if chunk_strategy == "full_text" else "chunk paragraf"
     para(doc, "Hasil Evaluasi Kualitas Output AI", bold=True, align="center")
     para(doc, "Evaluasi dilakukan menggunakan dua metode yang saling melengkapi, yaitu LLM-as-Judge (penilaian semantik oleh model bahasa terpisah pada empat dimensi klinis) "
-              "dan RAGAS (Retrieval Augmented Generation Assessment untuk mengukur kualitas retrieval berbasis chunk paragraf serta kesetiaan jawaban terhadap literatur medis pada empat metrik: Faithfulness, Answer Relevancy, Context Precision, dan Context Recall). "
+              f"dan RAGAS (Retrieval Augmented Generation Assessment untuk mengukur kualitas retrieval berbasis {chunk_label} serta kesetiaan jawaban terhadap literatur medis pada empat metrik: Faithfulness, Answer Relevancy, Context Precision, dan Context Recall). "
               f"Pengujian mencakup {cfg['n_scenarios']} skenario klinis, masing-masing dijalankan {cfg['repeats']} kali karena keluaran LLM tidak deterministik. "
               f"Model juri yang digunakan adalah {cfg['judge_model']}; model evaluator RAGAS adalah {ragas_model} (dengan embedding multilingual gemini-embedding-001 untuk Answer Relevancy); model sistem yang diuji: {', '.join(cfg['system_models']) or '-'}.")
 

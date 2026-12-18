@@ -190,12 +190,13 @@ class BM25CorpusIndex:
             for cid, doc, meta in zip(all_ids, all_docs, all_metas):
                 txt = (doc or "").strip()
                 m = dict(meta) if isinstance(meta, dict) else {}
+                is_full_text = m.get("chunk_strategy") == "full_text"
                 if (
                     not txt
                     or m.get("is_garbled") is True
                     or m.get("corrupted_font") is True
                     or is_garbled_fn(txt)
-                    or is_ref_only_fn(txt)
+                    or (not is_full_text and is_ref_only_fn(txt))
                 ):
                     excluded += 1
                     continue

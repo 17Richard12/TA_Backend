@@ -153,10 +153,12 @@ KNOWN_SOURCE_CITATIONS: Dict[str, Dict[str, str]] = {
 
 _ALLOWED_UNICODE_TYPOGRAPHY = set("–—‘’“”•·±×÷≤≥≠≈°µαβγδ™©®‑（），。：；")
 
-# Parameter chunking per paragraf (baseline yang dapat dikonfigurasi via env)
+# Parameter chunking (default: full_text per dokumen PDF; paragraph tetap didukung untuk kompatibilitas)
 MIN_CHUNK_CHARS = 50
 MIN_PARAGRAPH_CHARS = 80
 MAX_PARAGRAPH_CHARS = 1200
+_VALID_CHUNK_STRATEGIES = {"full_text", "paragraph"}
+DEFAULT_CHUNK_STRATEGY = "full_text"
 _CHROMA_WRITE_BATCH_SIZE = 250
 
 _BULLET_START_RE = re.compile(
@@ -243,18 +245,18 @@ def _parse_bool_env(name: str, default: bool) -> bool:
 
 @dataclass(frozen=True)
 class RetrievalConfig:
-    top_k: int = 5
+    top_k: int = 3
     fetch_multiplier: int = 8
     min_candidates: int = 25
-    max_distance: float = 1.25
+    max_distance: float = 1.6
     semantic_weight: float = 0.65
     keyword_weight: float = 0.35
     prose_bonus: float = 0.0
     near_dup_threshold: float = 0.85
-    retrieval_mode: str = "vector"
+    retrieval_mode: str = "hybrid"
     vector_candidates: int = 40
     bm25_candidates: int = 40
-    rrf_k: int = 60
+    rrf_k: int = 10
     cross_encoder_enabled: bool = False
     cross_encoder_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     rerank_candidates: int = 20
@@ -262,8 +264,9 @@ class RetrievalConfig:
     mmr_lambda: float = 0.75
     query_planning_enabled: bool = False
     dedup_queries: bool = True
-    neighbor_window: int = 1
+    neighbor_window: int = 0
     max_parent_chars: int = 2400
+    max_doc_chars: int = 120000
     debug: bool = False
 
 
@@ -334,20 +337,22 @@ def validate_retrieval_config(cfg: RetrievalConfig) -> RetrievalConfig:
         raise ValueError(f"neighbor_window harus >= 0, diterima: {cfg.neighbor_window}")
     if cfg.max_parent_chars < 200:
         raise ValueError(f"max_parent_chars harus >= 200, diterima: {cfg.max_parent_chars}")
+    if cfg.max_doc_chars < 0:
+        raise ValueError(f"max_doc_chars harus >= 0, diterima: {cfg.max_doc_chars}")
     return cfg
 
 
 def get_retrieval_config(strict: bool = False) -> RetrievalConfig:
     try:
-        mode = str(os.getenv("RAG_RETRIEVAL_MODE", "vector")).strip().lower() or "vector"
+        mode = str(os.getenv("RAG_RETRIEVAL_MODE", "hybrid")).strip().lower() or "hybrid"
         ce_model = str(
             os.getenv("RAG_CROSS_ENCODER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
         ).strip() or "cross-encoder/ms-marco-MiniLM-L-6-v2"
         cfg = RetrievalConfig(
-            top_k=_parse_int_env("RAG_TOP_K", 5, min_val=1),
+            top_k=_parse_int_env("RAG_TOP_K", 3, min_val=1),
             fetch_multiplier=_parse_int_env("RAG_FETCH_MULTIPLIER", 8, min_val=1),
             min_candidates=_parse_int_env("RAG_MIN_CANDIDATES", 25, min_val=1),
-            max_distance=_parse_float_env("RAG_MAX_DISTANCE", 1.25, min_val=0.0, allow_zero=False),
+            max_distance=_parse_float_env("RAG_MAX_DISTANCE", 1.6, min_val=0.0, allow_zero=False),
             semantic_weight=_parse_float_env("RAG_SEMANTIC_WEIGHT", 0.65, min_val=0.0, allow_zero=True),
             keyword_weight=_parse_float_env("RAG_KEYWORD_WEIGHT", 0.35, min_val=0.0, allow_zero=True),
             prose_bonus=_parse_float_env("RAG_PROSE_BONUS", 0.0, min_val=0.0, allow_zero=True),
@@ -355,7 +360,7 @@ def get_retrieval_config(strict: bool = False) -> RetrievalConfig:
             retrieval_mode=mode,
             vector_candidates=_parse_int_env("RAG_VECTOR_CANDIDATES", 40, min_val=1),
             bm25_candidates=_parse_int_env("RAG_BM25_CANDIDATES", 40, min_val=1),
-            rrf_k=_parse_int_env("RAG_RRF_K", 60, min_val=1),
+            rrf_k=_parse_int_env("RAG_RRF_K", 10, min_val=1),
             cross_encoder_enabled=_parse_bool_env("RAG_CROSS_ENCODER_ENABLED", False),
             cross_encoder_model=ce_model,
             rerank_candidates=_parse_int_env("RAG_RERANK_CANDIDATES", 20, min_val=1),
@@ -363,8 +368,9 @@ def get_retrieval_config(strict: bool = False) -> RetrievalConfig:
             mmr_lambda=_parse_float_env("RAG_MMR_LAMBDA", 0.75, min_val=0.0, allow_zero=True),
             query_planning_enabled=_parse_bool_env("RAG_QUERY_PLANNING_ENABLED", False),
             dedup_queries=_parse_bool_env("RAG_DEDUP_QUERIES", True),
-            neighbor_window=_parse_int_env("RAG_NEIGHBOR_WINDOW", 1, min_val=0),
+            neighbor_window=_parse_int_env("RAG_NEIGHBOR_WINDOW", 0, min_val=0),
             max_parent_chars=_parse_int_env("RAG_MAX_PARENT_CHARS", 2400, min_val=200),
+            max_doc_chars=_parse_int_env("RAG_MAX_DOC_CHARS", 120000, min_val=0),
             debug=_parse_bool_env("RAG_DEBUG", False),
         )
         return validate_retrieval_config(cfg)
@@ -748,6 +754,13 @@ def _is_reference_only_chunk(text: str) -> bool:
     if not s:
         return True
 
+    # Dokumen full-text panjang (> 2500 karakter) tidak boleh dibuang hanya karena mengandung
+    # beberapa kutipan tahun;vol atau strategi pencarian di tengah artikel medis yang substansial.
+    if len(s) > 2500:
+        has_prose = bool(_CLINICAL_PROSE_VERB_RE.search(s) or _has_clinical_instruction(s))
+        if has_prose:
+            return False
+
     # Baris daftar isi dengan titik-titik atau garis bawah panjang yang teks intinya terlalu pendek
     without_leaders = _DOT_OR_UNDERLINE_RE.sub(" ", s).strip()
     if len(without_leaders) <= MIN_CHUNK_CHARS:
@@ -953,6 +966,119 @@ def split_text_into_paragraphs(
         c for c in final_chunks
         if len(c.strip()) > min_chunk_chars or (_has_clinical_instruction(c) and len(c.strip()) >= 35)
     ]
+
+
+def build_full_document_text(
+    pages: List[str],
+    title: str = "",
+    filename: str = "",
+) -> Tuple[str, int, int]:
+    """
+    Menggabungkan seluruh halaman PDF yang terbaca menjadi satu teks penuh (full-text per dokumen):
+    - Melewati halaman kosong (<= MIN_CHUNK_CHARS) atau garbled.
+    - Membersihkan header/footer copyright dan fragmen daftar pustaka murni pada tiap halaman
+      sebelum digabungkan agar indeks BM25/vektor dan konteks LLM tetap fokus pada konten klinis.
+    - Menyertakan penanda [Halaman N] agar sitasi halaman tetap akurat.
+    - Menempatkan judul dokumen di awal teks agar 256 token pertama embedding (all-MiniLM-L6-v2)
+      merepresentasikan topik utama dokumen.
+    Mengembalikan (full_text, readable_pages_used, garbled_pages).
+    """
+    page_sections: List[str] = []
+    garbled_pages = 0
+
+    for i, raw_text in enumerate(pages):
+        page_num = i + 1
+        if len((raw_text or "").strip()) <= MIN_CHUNK_CHARS:
+            continue
+        if is_garbled_text(raw_text):
+            garbled_pages += 1
+            continue
+
+        page_paragraphs = split_text_into_paragraphs(raw_text)
+        clean_paras = [
+            p for p in page_paragraphs
+            if not is_garbled_text(p) and not _is_reference_only_chunk(p)
+        ]
+        if not clean_paras:
+            continue
+
+        page_sections.append(f"[Halaman {page_num}]\n" + "\n\n".join(clean_paras))
+
+    if not page_sections:
+        return "", 0, garbled_pages
+
+    clean_title = (title or "").strip()
+    header = f"Title: {clean_title}\n\n" if (clean_title and clean_title != filename) else ""
+    full_text = header + "\n\n".join(page_sections)
+    return full_text, len(page_sections), garbled_pages
+
+
+def _trim_oversized_full_text(doc: str, query: str, max_chars: int) -> str:
+    """
+    Apabila satu dokumen full-text melebihi batas `max_chars` (mis. buku pedoman 150+ halaman),
+    pertahankan judul + halaman pembuka (~15% anggaran) lalu pilih halaman dengan kecocokan
+    istilah query tertinggi hingga mencapai batas `max_chars` sambil mempertahankan urutan halaman.
+    Jika `max_chars <= 0` atau `len(doc) <= max_chars`, kembalikan teks penuh tanpa pemotongan.
+    """
+    if max_chars <= 0 or len(doc) <= max_chars:
+        return doc
+
+    parts = re.split(r"(?=\[Halaman \d+\]\n)", doc)
+    if len(parts) <= 2:
+        return doc[:max_chars]
+
+    header = ""
+    page_blocks: List[Tuple[int, str]] = []
+    for idx, part in enumerate(parts):
+        if idx == 0 and not part.startswith("[Halaman "):
+            header = part
+        elif part.strip():
+            page_blocks.append((len(page_blocks), part))
+
+    if not page_blocks:
+        return doc[:max_chars]
+
+    q_tokens = set(tokenize_medical_text(query))
+    budget = max_chars - len(header)
+    selected_indices: set = set()
+    used_chars = 0
+
+    # Selalu prioritaskan halaman pembuka (abstrak/ringkasan) hingga ~15% anggaran
+    intro_limit = max(2000, int(budget * 0.15))
+    for idx, blk in page_blocks:
+        if used_chars + len(blk) <= intro_limit or not selected_indices:
+            if used_chars + len(blk) <= budget:
+                selected_indices.add(idx)
+                used_chars += len(blk)
+            else:
+                break
+        else:
+            break
+
+    # Skor halaman tersisa berdasarkan kecocokan token query (unique coverage + frekuensi)
+    scored_rest: List[Tuple[float, int, str]] = []
+    for idx, blk in page_blocks:
+        if idx in selected_indices:
+            continue
+        if q_tokens:
+            blk_tokens = tokenize_medical_text(blk)
+            blk_set = set(blk_tokens)
+            overlap = len(q_tokens & blk_set)
+            tf_hits = sum(1 for t in blk_tokens if t in q_tokens)
+            score = overlap * 3.0 + math.log1p(tf_hits)
+        else:
+            score = 0.0
+        scored_rest.append((score, idx, blk))
+
+    scored_rest.sort(key=lambda x: (x[0], -x[1]), reverse=True)
+    for _, idx, blk in scored_rest:
+        if used_chars + len(blk) <= budget:
+            selected_indices.add(idx)
+            used_chars += len(blk)
+
+    chosen_blocks = [blk for idx, blk in page_blocks if idx in selected_indices]
+    out = header + "".join(chosen_blocks)
+    return out[:max_chars] if len(out) > max_chars else out
 
 
 def _batched_upsert(col, ids: List[str], documents: List[str], metadatas: List[dict]) -> None:
@@ -1238,12 +1364,15 @@ def ingest_pdfs_from_directory(
     directory_path: Optional[str] = None,
     target_collection=None,
     manifest_path: Optional[str] = None,
+    chunk_strategy: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
-    Membaca PDF dari directory_path, memecah teks per paragraf, dan menyimpannya ke Vector DB:
+    Membaca PDF dari directory_path dan menyimpannya ke Vector DB sesuai `chunk_strategy`:
+    - `full_text` (default): 1 chunk = seluruh teks klinis bersih 1 dokumen PDF (per text).
+    - `paragraph`: memecah teks per paragraf (mode sebelumnya untuk kompatibilitas/perbandingan).
     - Menggunakan parser utama PyPDF2 dengan fallback umum (PyMuPDF -> pdfplumber) bila rusak/garbled.
     - Menggunakan metadata tingkat dokumen (bukan DOI per paragraf) terverifikasi SHA-256.
-    - Mencatat `parser_used` pada metadata setiap chunk.
+    - Mencatat `parser_used` dan `chunk_strategy` pada metadata setiap chunk.
     - Melakukan snapshot terverifikasi sebelum menulis, upsert terlebih dahulu, lalu hapus chunk usang,
       serta rollback otomatis bila terjadi kegagalan.
     - Tidak menandai PDF berhasil apabila tidak ada chunk klinis valid yang tersimpan.
@@ -1251,8 +1380,12 @@ def ingest_pdfs_from_directory(
     dir_path = directory_path or _DEFAULT_DATA_DIR
     col = target_collection if target_collection is not None else collection
     manifest = load_source_metadata_manifest(manifest_path or os.path.join(dir_path, "source_metadata.json"))
+    strategy = str(chunk_strategy or os.getenv("RAG_CHUNK_STRATEGY", DEFAULT_CHUNK_STRATEGY)).strip().lower()
+    if strategy not in _VALID_CHUNK_STRATEGIES:
+        raise ValueError(f"chunk_strategy harus salah satu dari {_VALID_CHUNK_STRATEGIES}, diterima: {strategy!r}")
 
     summary: Dict[str, Any] = {
+        "chunk_strategy": strategy,
         "processed": [],
         "corrupted_or_unreadable": [],
         "skipped_empty": [],
@@ -1300,29 +1433,24 @@ def ingest_pdfs_from_directory(
             metadatas: List[dict] = []
             garbled_pages = 0
 
-            for i, text in enumerate(pages):
-                page_num = i + 1  # 1-indexed page number
-                if len((text or "").strip()) <= MIN_CHUNK_CHARS:
-                    continue
-
-                if is_garbled_text(text):
-                    garbled_pages += 1
-                    continue
-
-                page_paragraphs = split_text_into_paragraphs(text)
-                for p_idx, para_text in enumerate(page_paragraphs):
-                    if is_garbled_text(para_text) or _is_reference_only_chunk(para_text):
-                        continue
-
-                    text_chunks.append(para_text)
-                    ids.append(f"{filename}_page_{i}_para_{p_idx}")
+            if strategy == "full_text":
+                full_text, readable_pages_used, garbled_pages = build_full_document_text(
+                    pages=pages,
+                    title=doc_meta["title"],
+                    filename=filename,
+                )
+                if full_text and not is_garbled_text(full_text):
+                    text_chunks.append(full_text)
+                    ids.append(f"{filename}_full_text")
                     metadatas.append({
                         "doc_id": doc_meta["doc_id"],
                         "source": doc_meta["source"],
                         "sha256": doc_meta["sha256"],
-                        "page": int(page_num),
-                        "paragraph": int(p_idx + 1),
-                        "chunk_strategy": "paragraph",
+                        "page": 1,
+                        "total_pages": int(len(pages)),
+                        "readable_pages": int(readable_pages_used),
+                        "char_length": int(len(full_text)),
+                        "chunk_strategy": "full_text",
                         "parser_used": parser_used,
                         "doi": doc_meta["doi"],
                         "url": doc_meta["url"],
@@ -1330,6 +1458,37 @@ def ingest_pdfs_from_directory(
                         "source_type": doc_meta["source_type"],
                         "is_garbled": False,
                     })
+            else:
+                for i, text in enumerate(pages):
+                    page_num = i + 1  # 1-indexed page number
+                    if len((text or "").strip()) <= MIN_CHUNK_CHARS:
+                        continue
+
+                    if is_garbled_text(text):
+                        garbled_pages += 1
+                        continue
+
+                    page_paragraphs = split_text_into_paragraphs(text)
+                    for p_idx, para_text in enumerate(page_paragraphs):
+                        if is_garbled_text(para_text) or _is_reference_only_chunk(para_text):
+                            continue
+
+                        text_chunks.append(para_text)
+                        ids.append(f"{filename}_page_{i}_para_{p_idx}")
+                        metadatas.append({
+                            "doc_id": doc_meta["doc_id"],
+                            "source": doc_meta["source"],
+                            "sha256": doc_meta["sha256"],
+                            "page": int(page_num),
+                            "paragraph": int(p_idx + 1),
+                            "chunk_strategy": "paragraph",
+                            "parser_used": parser_used,
+                            "doi": doc_meta["doi"],
+                            "url": doc_meta["url"],
+                            "title": doc_meta["title"],
+                            "source_type": doc_meta["source_type"],
+                            "is_garbled": False,
+                        })
 
             if not text_chunks and garbled_pages > 0:
                 summary["corrupted_or_unreadable"].append(filename)
@@ -1385,7 +1544,13 @@ def ingest_pdfs_from_directory(
             summary["processed"].append(filename)
             summary["parsers_used"][filename] = parser_used
             fb_note = f" [fallback={parser_used}]" if extracted["fallback_triggered"] else ""
-            print(f"Berhasil memproses jurnal: {filename} ({len(text_chunks)} chunk paragraf valid, parser={parser_used}){fb_note}")
+            if strategy == "full_text":
+                print(
+                    f"Berhasil memproses jurnal: {filename} "
+                    f"(1 dokumen full-text, {len(text_chunks[0]):,} karakter, parser={parser_used}){fb_note}"
+                )
+            else:
+                print(f"Berhasil memproses jurnal: {filename} ({len(text_chunks)} chunk paragraf valid, parser={parser_used}){fb_note}")
         except Exception as e:
             summary["corrupted_or_unreadable"].append(filename)
             print(f"Gagal memproses {filename}. Error: {str(e)}")
@@ -1472,6 +1637,14 @@ def enrich_existing_collection_metadata(
         if para_num is not None:
             updated_meta["paragraph"] = int(para_num)
             updated_meta["chunk_strategy"] = str(meta_dict.get("chunk_strategy") or "paragraph")
+        elif meta_dict.get("chunk_strategy"):
+            updated_meta["chunk_strategy"] = str(meta_dict["chunk_strategy"])
+            if meta_dict.get("total_pages") is not None:
+                updated_meta["total_pages"] = int(meta_dict["total_pages"])
+            if meta_dict.get("readable_pages") is not None:
+                updated_meta["readable_pages"] = int(meta_dict["readable_pages"])
+            if meta_dict.get("char_length") is not None:
+                updated_meta["char_length"] = int(meta_dict["char_length"])
         if meta_dict.get("parser_used"):
             updated_meta["parser_used"] = str(meta_dict["parser_used"])
         new_metas.append(updated_meta)
@@ -1529,7 +1702,10 @@ def _format_chunk_citation(
     url = sanitize_url(str(meta_dict.get("url") or ""))
     title = str(meta_dict.get("title") or "").strip()
 
-    if page and paragraph_range:
+    if meta_dict.get("chunk_strategy") == "full_text":
+        total_pages = meta_dict.get("total_pages")
+        page_info = f" (Teks Penuh, {total_pages} Halaman)" if total_pages else " (Teks Penuh)"
+    elif page and paragraph_range:
         page_info = f" (Halaman {page}, Paragraf {paragraph_range})"
     elif page and paragraph:
         page_info = f" (Halaman {page}, Paragraf {paragraph})"
@@ -1638,11 +1814,12 @@ def _fetch_vector_candidates(
             continue
 
         meta_dict = dict(meta) if isinstance(meta, dict) else {}
+        is_full_text = meta_dict.get("chunk_strategy") == "full_text"
         if (
             meta_dict.get("is_garbled") is True
             or meta_dict.get("corrupted_font") is True
             or is_garbled_text(doc)
-            or _is_reference_only_chunk(doc)
+            or (not is_full_text and _is_reference_only_chunk(doc))
         ):
             continue
 
@@ -1963,8 +2140,11 @@ def _execute_single_retrieval(
 
     selected: List[Dict[str, Any]] = []
     for cand in chosen:
+        doc_text = cand["document"]
+        if cand.get("meta", {}).get("chunk_strategy") == "full_text" and cfg.max_doc_chars > 0:
+            doc_text = _trim_oversized_full_text(doc_text, cleaned_query, cfg.max_doc_chars)
         formatted_ctx = _format_chunk_citation(
-            cand["document"],
+            doc_text,
             cand["meta"],
             paragraph_range=cand.get("paragraph_range"),
         )
@@ -1979,7 +2159,7 @@ def _execute_single_retrieval(
             "title": cand["title"],
             "doi": cand["doi"],
             "url": cand["url"],
-            "document": cand["document"],
+            "document": doc_text,
             "formatted_context": formatted_ctx,
             "distance": cand["distance"],
             "semantic_score": cand["semantic_score"],
@@ -2066,6 +2246,7 @@ def search_journal_detailed(
                 "query_planning_enabled": cfg.query_planning_enabled,
                 "neighbor_window": cfg.neighbor_window,
                 "max_parent_chars": cfg.max_parent_chars,
+                "max_doc_chars": cfg.max_doc_chars,
             },
         }
         trace_state = _RETRIEVAL_TRACE_CTX.get()

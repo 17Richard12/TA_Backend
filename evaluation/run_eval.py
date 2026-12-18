@@ -165,7 +165,8 @@ async def generate_real(
                             "cross_encoder_score": ch.get("cross_encoder_score"),
                             "selection_reason": ch.get("selection_reason"),
                             "final_score": ch.get("final_score"),
-                            "document": ch.get("document"),
+                            "document_chars": len(ch.get("document") or ""),
+                            "document_preview": (ch.get("document") or "")[:300],
                         }
                         for ch in (e.get("chunks") or [])
                     ],
@@ -183,7 +184,7 @@ async def generate_real(
                 "rag_queries": agg_ctx["rag_queries"],
                 "rag_tool_call_count": agg_ctx["tool_call_count"],
                 "retrieval_latency_s": round(agg_ctx["total_retrieval_latency_ms"] / 1000.0, 4),
-                "raw_retrieved_contexts": agg_ctx["raw_retrieved_contexts"],
+                "raw_retrieved_contexts_count": len(agg_ctx["raw_retrieved_contexts"]),
                 "retrieved_contexts": agg_ctx["deduplicated_contexts"],
                 "retrieval_trace": compact_trace,
                 "latency_s": sum(latencies),
@@ -276,7 +277,10 @@ class RealJudge:
         from google import genai
         from google.genai import types
         self.types, self.model = types, model
-        self.client = genai.Client(api_key=os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY"))
+        self.client = genai.Client(
+            api_key=os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY"),
+            http_options=types.HttpOptions(timeout=120_000),
+        )
     def __call__(self, sc, rec, ref):
         prompt = build_judge_prompt(sc, rec, ref)
         last = None
@@ -321,7 +325,7 @@ def score_all(
                "latency_s": rec["latency_s"],
                "retrieval_latency_s": rec.get("retrieval_latency_s"),
                "rag_tool_call_count": rec.get("rag_tool_call_count", len(rec.get("rag_queries") or [])),
-               "raw_contexts_count": len(rec.get("raw_retrieved_contexts") or rec.get("retrieved_contexts") or []),
+               "raw_contexts_count": rec.get("raw_retrieved_contexts_count", len(rec.get("raw_retrieved_contexts") or rec.get("retrieved_contexts") or [])),
                "emergency_rule_triggered": bool(rec.get("emergency_rule_triggered", False)),
                "emergency_fast_path_used": bool(rec.get("emergency_fast_path_used", False)),
                "retrieval_executed": bool(rec.get("retrieval_executed", bool(rec.get("retrieved_contexts")))),
@@ -456,6 +460,8 @@ def summarize(rows, args, scenarios):
                            "dedup_queries": rcfg.dedup_queries,
                            "neighbor_window": rcfg.neighbor_window,
                            "max_parent_chars": rcfg.max_parent_chars,
+                           "max_doc_chars": rcfg.max_doc_chars,
+                           "chunk_strategy": os.getenv("RAG_CHUNK_STRATEGY", "full_text"),
                        },
                        "n_scenarios": len(scenarios), "n_with_reference": sum(1 for s in scenarios if (s.get("reference_answer") or "").strip()),
                        "system_models": sorted({r["system_model"] for r in flat if r.get("system_model")}),

@@ -111,12 +111,54 @@ def retrieve_fallback_contexts(query: str, n_results: int = 3) -> List[str]:
         return []
 
 
-def _format_numbered_contexts(contexts: Sequence[str], max_chars_per_ctx: int = 2600) -> str:
+def _format_numbered_contexts(
+    contexts: Sequence[str],
+    max_chars_per_ctx: Optional[int] = None,
+    max_total_chars: Optional[int] = None,
+) -> str:
     if not contexts:
         return "(tidak ada konteks yang diambil)"
+    eff_per_ctx = (
+        int(max_chars_per_ctx)
+        if max_chars_per_ctx is not None
+        else int(os.getenv("RAGAS_MAX_CHARS_PER_CTX", "120000"))
+    )
+    eff_total = (
+        int(max_total_chars)
+        if max_total_chars is not None
+        else int(os.getenv("RAGAS_MAX_TOTAL_CONTEXT_CHARS", "360000"))
+    )
+    cleaned = [(ctx or "").strip() for ctx in contexts]
+    # Water-filling budget allocation: konteks pendek tetap utuh 100%, konteks raksasa berbagi sisa anggaran
+    lengths = [min(len(c), eff_per_ctx) if eff_per_ctx > 0 else len(c) for c in cleaned]
+    if eff_total > 0 and sum(lengths) > eff_total:
+        alloc = [0] * len(lengths)
+        remaining_indices = list(range(len(lengths)))
+        remaining_budget = eff_total
+        while remaining_indices and remaining_budget > 0:
+            fair_share = max(1, remaining_budget // len(remaining_indices))
+            progressed = False
+            next_remaining = []
+            for i in remaining_indices:
+                need = lengths[i] - alloc[i]
+                if need <= fair_share:
+                    alloc[i] += need
+                    remaining_budget -= need
+                    progressed = True
+                else:
+                    next_remaining.append(i)
+            if not progressed:
+                for i in next_remaining:
+                    grant = min(lengths[i] - alloc[i], remaining_budget // max(len(next_remaining), 1))
+                    alloc[i] += grant
+                    remaining_budget -= grant
+                break
+            remaining_indices = next_remaining
+        lengths = alloc
+
     parts = []
-    for idx, ctx in enumerate(contexts, start=1):
-        clipped = (ctx or "").strip()[:max_chars_per_ctx]
+    for idx, (ctx_text, limit) in enumerate(zip(cleaned, lengths), start=1):
+        clipped = ctx_text[:limit] if limit > 0 else ctx_text
         parts.append(f"[Konteks {idx}]\n{clipped}")
     return "\n\n".join(parts)
 
@@ -146,7 +188,8 @@ class RealRagasEvaluator:
         self.embedding_model = embedding_model
         self.n_relevancy_questions = n_relevancy_questions
         self.client = genai.Client(
-            api_key=os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")
+            api_key=os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY"),
+            http_options=types.HttpOptions(timeout=120_000),
         )
         self._embed_fn = embed_fn
 
@@ -171,7 +214,7 @@ class RealRagasEvaluator:
 
     def _call_json(self, prompt: str) -> Any:
         last_err: Optional[Exception] = None
-        for _ in range(3):
+        for attempt in range(5):
             try:
                 resp = self.client.models.generate_content(
                     model=self.model,
@@ -194,7 +237,11 @@ class RealRagasEvaluator:
                     raise
             except Exception as exc:
                 last_err = exc
-                time.sleep(2)
+                err_s = str(exc).lower()
+                if "429" in err_s or "resource_exhausted" in err_s or "quota" in err_s:
+                    time.sleep(min(60, 10 * (attempt + 1)))
+                else:
+                    time.sleep(3 * (attempt + 1))
         raise RuntimeError(f"RAGAS LLM call gagal: {last_err}")
 
     def eval_faithfulness(self, response: str, contexts: Sequence[str]) -> Dict[str, Any]:

@@ -15,7 +15,9 @@ if BACKEND_DIR not in sys.path:
 from services.rag_service import (
     RetrievalConfig,
     _is_reference_only_chunk,
+    _trim_oversized_full_text,
     aggregate_retrieval_contexts,
+    build_full_document_text,
     compute_file_sha256,
     compute_semantic_similarity,
     enrich_existing_collection_metadata,
@@ -182,19 +184,19 @@ class TestRagPipelineComprehensive(unittest.TestCase):
             with self.assertRaises(ValueError):
                 get_retrieval_config(strict=True)
             fallback = get_retrieval_config(strict=False)
-            self.assertEqual(fallback.top_k, 5)
+            self.assertEqual(fallback.top_k, 3)
             self.assertEqual(fallback.fetch_multiplier, 8)
             self.assertEqual(fallback.min_candidates, 25)
-            self.assertEqual(fallback.max_distance, 1.25)
+            self.assertEqual(fallback.max_distance, 1.6)
             self.assertEqual(fallback.semantic_weight, 0.65)
             self.assertEqual(fallback.keyword_weight, 0.35)
             self.assertEqual(fallback.prose_bonus, 0.0)
-            self.assertEqual(fallback.retrieval_mode, "vector")
+            self.assertEqual(fallback.retrieval_mode, "hybrid")
             self.assertFalse(fallback.cross_encoder_enabled)
             self.assertFalse(fallback.coverage_selection)
             self.assertFalse(fallback.query_planning_enabled)
             self.assertTrue(fallback.dedup_queries)
-            self.assertEqual(fallback.neighbor_window, 1)
+            self.assertEqual(fallback.neighbor_window, 0)
             self.assertEqual(fallback.max_parent_chars, 2400)
 
     # 5. Duplicate & near-duplicate chunks
@@ -347,7 +349,7 @@ class TestRagPipelineComprehensive(unittest.TestCase):
             )
             mock_col = MockChromaCollection()
             with patch("services.rag_service.PdfReader", return_value=reader):
-                summary = ingest_pdfs_from_directory(tmpdir, target_collection=mock_col)
+                summary = ingest_pdfs_from_directory(tmpdir, target_collection=mock_col, chunk_strategy="paragraph")
 
             self.assertEqual(summary["processed"], ["study.pdf"])
             self.assertGreaterEqual(len(mock_col.store), 2)
@@ -651,14 +653,14 @@ class TestRagPipelineComprehensive(unittest.TestCase):
         ])
         res_vec = search_journal_detailed(
             "adult cardiac arrest CPR chest compression rate 100-120",
-            config=RetrievalConfig(top_k=5, retrieval_mode="vector", dedup_queries=False),
+            config=RetrievalConfig(top_k=5, retrieval_mode="vector", max_distance=1.25, dedup_queries=False),
             target_collection=col,
         )
         self.assertEqual([c["chunk_id"] for c in res_vec["chunks"]], ["c_gen"])
 
         res_hyb = search_journal_detailed(
             "adult cardiac arrest CPR chest compression rate 100-120",
-            config=RetrievalConfig(top_k=5, retrieval_mode="hybrid", rrf_k=60, dedup_queries=False),
+            config=RetrievalConfig(top_k=5, retrieval_mode="hybrid", max_distance=1.25, rrf_k=60, dedup_queries=False),
             target_collection=col,
         )
         ids = [c["chunk_id"] for c in res_hyb["chunks"]]
@@ -847,6 +849,54 @@ class TestRagPipelineComprehensive(unittest.TestCase):
         self.assertEqual(ch0["neighbor_chunk_ids"], [])
         self.assertIn("Halaman 10, Paragraf 2)", ch0["formatted_context"])
         self.assertNotIn("Preparation before breathing", ch0["document"])
+
+    # 31. Full-text per-document ingestion, citation formatting, and oversized query-aware trimming
+    def test_31_full_text_ingestion_and_oversized_trimming(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fp = os.path.join(tmpdir, "guideline.pdf")
+            with open(fp, "wb") as f:
+                f.write(b"%PDF-1.4 guideline full text")
+            reader = FakePdfReader(
+                [
+                    "Front page overview of smoking cessation and lung health DOI: 10.1016/j.chest.2017.10.016\n\nSmoking causes chronic cough and airway inflammation in adults.",
+                    "Page two clinical instructions for four Ds craving management: delay five minutes, take deep breaths, drink water slowly, and distract with walking.\n\n24. Khan BA, Sodhi JS, et al. Prospective evaluation of smoking cessation counseling outcomes in outpatient clinics. Chest 2020; 150: 10-15.",
+                ],
+                metadata={"/Title": "Adult Lung Health Guideline"},
+            )
+            mock_col = MockChromaCollection()
+            with patch("services.rag_service.PdfReader", return_value=reader):
+                summary = ingest_pdfs_from_directory(tmpdir, target_collection=mock_col)
+
+            self.assertEqual(summary["chunk_strategy"], "full_text")
+            self.assertEqual(summary["processed"], ["guideline.pdf"])
+            self.assertEqual(len(mock_col.store), 1)
+            entry = mock_col.store["guideline.pdf_full_text"]
+            self.assertEqual(entry["metadata"]["chunk_strategy"], "full_text")
+            self.assertEqual(entry["metadata"]["total_pages"], 2)
+            self.assertIn("Title: Adult Lung Health Guideline", entry["document"])
+            self.assertIn("[Halaman 1]", entry["document"])
+            self.assertIn("[Halaman 2]", entry["document"])
+            self.assertIn("four Ds craving management", entry["document"])
+            self.assertNotIn("Khan BA", entry["document"])
+
+            res = search_journal_detailed(
+                "four Ds craving management delay deep breaths drink water",
+                config=RetrievalConfig(top_k=1, retrieval_mode="hybrid", dedup_queries=False),
+                target_collection=mock_col,
+            )
+            self.assertEqual(res["status"], "ok")
+            self.assertEqual(len(res["chunks"]), 1)
+            self.assertIn("Teks Penuh, 2 Halaman", res["chunks"][0]["formatted_context"])
+
+            # Oversized doc trimming preserves intro + highest-matching page within budget
+            pages = [f"[Halaman {i}]\nGeneral background text on page {i}. " + ("filler " * 80) for i in range(1, 25)]
+            pages[19] = "[Halaman 20]\nPursed-lip breathing technique: inhale through nose for 2 seconds and exhale slowly through pursed lips for 4 seconds."
+            big_doc = "Title: Large Manual\n\n" + "\n\n".join(pages)
+            trimmed = _trim_oversized_full_text(big_doc, "pursed-lip breathing inhale exhale", max_chars=2500)
+            self.assertLessEqual(len(trimmed), 2500)
+            self.assertIn("[Halaman 1]", trimmed)
+            self.assertIn("[Halaman 20]", trimmed)
+            self.assertIn("Pursed-lip breathing technique", trimmed)
 
 
 if __name__ == "__main__":
